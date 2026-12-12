@@ -1,54 +1,69 @@
 # Deploying EXA Engineering
 
-Laravel 13 + Inertia (React) + SQLite — same stack and server layout as the
-sister Laravel site already running on the Hostinger VPS.
+Laravel 13 + Inertia (React) + SQLite, running on the Hostinger VPS next to the
+other Laravel site on that server.
 
-## Server layout (planned)
+## Server layout (as deployed 2026-12-12)
 
 - Host: Hostinger VPS `72.60.234.218` (Ubuntu 22.04), app user `deploy`
-- Path: `/var/www/exa-engineering`
-- Web: nginx + php8.4-fpm, `root /var/www/exa-engineering/public`
-- Queue worker: systemd unit `exa-queue` (`php artisan queue:work --tries=3`)
-- Scheduler: `* * * * * cd /var/www/exa-engineering && php artisan schedule:run >> /dev/null 2>&1` in `deploy`'s crontab
-- Domain: `exaengineering.org` + `www.exaengineering.org` → VPS, SSL via certbot
+- Path: `/var/www/exa-engineering`, a git checkout of branch `exa-laravel`
+- Web: nginx site `/etc/nginx/sites-available/exa-engineering` (`server_name
+  exaengineering.org www.exaengineering.org`), php8.4-fpm (pool runs as `deploy`)
+- Queue worker: systemd unit `exa-queue` (`php artisan queue:work`)
+- Scheduler: `schedule:run` every minute in `deploy`'s crontab
+- Database: SQLite at `database/database.sqlite` (not in git — back it up)
 
-## First-time setup
+## Domain and SSL
+
+Point `exaengineering.org` and `www.exaengineering.org` (A records) at
+`72.60.234.218`. Once DNS has updated, run this once on the server as root:
 
 ```bash
-sudo mkdir -p /var/www/exa-engineering && sudo chown deploy:www-data /var/www/exa-engineering
-cd /var/www/exa-engineering && git clone https://github.com/sheraz7355/exa-engineering.git .
-cp .env.example .env            # set APP_URL=https://exaengineering.org, APP_ENV=production, APP_DEBUG=false
-composer install --no-dev --optimize-autoloader
-php artisan key:generate
-touch database/database.sqlite
-php artisan migrate --force && php artisan db:seed --force
-php artisan storage:link
-php artisan webpush:vapid       # append the printed VAPID keys to .env
-npm ci && npm run build
-php artisan config:cache && php artisan route:cache && php artisan view:cache
-sudo chown -R deploy:www-data storage bootstrap/cache database
-sudo chmod -R 775 storage bootstrap/cache database
+exa-enable-ssl
 ```
 
-nginx server block: copy the sister site's block, change `server_name` to
-`exaengineering.org www.exaengineering.org` and `root` to
-`/var/www/exa-engineering/public`, then `sudo certbot --nginx -d exaengineering.org -d www.exaengineering.org`.
+It checks DNS, issues the Let's Encrypt certificate, turns on the HTTPS
+redirect, and switches `APP_URL` to `https://exaengineering.org`. Until then
+the site answers over plain HTTP only.
+
+To preview before DNS moves:
+
+```bash
+curl -H 'Host: exaengineering.org' http://72.60.234.218/
+```
+
+## Updating the site
+
+On the server, as `deploy`:
+
+```bash
+cd /var/www/exa-engineering
+git pull origin exa-laravel
+composer install --no-dev --optimize-autoloader --no-interaction
+npm ci && npm run build
+php artisan migrate --force
+php artisan config:cache && php artisan route:cache && php artisan view:cache
+sudo systemctl restart php8.4-fpm
+php artisan queue:restart
+```
+
+`.github/workflows/deploy.yml` runs the same steps from GitHub Actions
+(manual trigger). It needs a `HOSTINGER_SSH_KEY` repository secret holding the
+`deploy` user's SSH key; without it the workflow cannot connect.
 
 ## Admin
 
-- Admin panel: `/admin/login` (any `users` row is an admin). Create one with
-  `php artisan tinker` → `User::create([...])`. The seeder creates
-  `test@example.com` / `password` — change or delete it in production.
+- Admin panel: `/admin/login`. Sign in with the admin's name or email.
+- The admin account is created by the seeder from `ADMIN_NAME`, `ADMIN_EMAIL`
+  and `ADMIN_PASSWORD` in `.env` (see `config/admin.php`) on first setup. To
+  change the password later, run `php artisan tinker` and then
+  `App\Models\User::where('name', 'admin')->first()->update(['password' => 'new-password']);`
+- Website inquiries (contact forms) appear under **Inquiries** in the admin.
 - Client portal: `/portal/login` (credentials are issued from the admin CRM).
 
-## Certificates
+## Still to supply
 
-Certificate signatory details live in `config/certificate.php` (overridable via
-`CERT_*` env vars). Set `CERT_PEC_LICENSE` to EXA's company PEC licence and
-place EXA's company stamp at `public/certificate/stamp.png`.
-
-## CI deploys
-
-`.github/workflows/deploy.yml` is manual-only (`workflow_dispatch`) until the
-server above exists. Once it does, add the `HOSTINGER_SSH_KEY` secret and switch
-the trigger back to `push: branches: [main]` if you want auto-deploys.
+- Certificates: set `CERT_PEC_LICENSE` to EXA's company PEC licence and place
+  the company stamp at `public/certificate/stamp.png` (`config/certificate.php`).
+- Analytics: set `GA_MEASUREMENT_ID` to EXA's own GA4 property.
+- Mail: `MAIL_MAILER` is `log`; configure SMTP if inquiry emails are wanted.
