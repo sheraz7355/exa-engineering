@@ -12,13 +12,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Admin account comes from the environment so no password is ever
-        // committed: set ADMIN_PASSWORD (and optionally ADMIN_NAME / ADMIN_EMAIL)
-        // in .env before seeding. Without it, no admin is created.
-        if ($password = env('ADMIN_PASSWORD')) {
+        // Admin account comes from config/admin.php (ADMIN_* in .env), so no
+        // password is ever committed. Without ADMIN_PASSWORD, none is created.
+        if ($password = config('admin.password')) {
             User::updateOrCreate(
-                ['email' => env('ADMIN_EMAIL', 'admin@exaengineering.com')],
-                ['name' => env('ADMIN_NAME', 'admin'), 'password' => $password],
+                ['email' => config('admin.email')],
+                ['name' => config('admin.name'), 'password' => $password],
             );
         }
 
