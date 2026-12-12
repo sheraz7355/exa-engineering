@@ -8,6 +8,7 @@ import Process from "../components/home/Process";
 import MetricsBand from "../components/home/MetricsBand";
 import PartnerLogos from "../components/home/PartnerLogos";
 import FeaturedProject from "../components/projects/FeaturedProject";
+import SolarCalculator from "../components/solar/SolarCalculator";
 import FAQSection from "../components/faq/FAQSection";
 import CTA from "../components/home/CTA";
 import Blog from "../components/home/Blog";
@@ -89,6 +90,8 @@ export default function Solar() {
           })}
         </div>
       </section>
+
+      <SolarCalculator brand="EXA Engineering" whatsappNumber="923141444880" />
 
       <MetricsBand badge="Solar Track Record" title="Arrays That Perform as Modelled" metrics={solarStats} />
 

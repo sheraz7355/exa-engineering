@@ -12,6 +12,7 @@ import Team from "../components/about/Team";
 import CTA from "../components/home/CTA";
 import Blog from "../components/home/Blog";
 import Testimonials from "../components/projects/Testimonials";
+import SolarCalculator from "../components/solar/SolarCalculator";
 
 export default function Home() {
   return (
@@ -26,6 +27,11 @@ export default function Home() {
       <MetricsBand />
       <Projects />
       <CaseStudies />
+      <SolarCalculator
+        brand="EXA Engineering"
+        whatsappNumber="923141444880"
+        title="Thinking Solar? Run the Numbers"
+      />
       <Team />
       <Testimonials />
       <CTA />
