@@ -26,11 +26,13 @@ It checks DNS, issues the Let's Encrypt certificate, turns on the HTTPS
 redirect, and switches `APP_URL` to `https://exaengineering.org`. Until then
 the site answers over plain HTTP only.
 
-To preview before DNS moves:
+## Preview address (client review)
 
-```bash
-curl -H 'Host: exaengineering.org' http://72.60.234.218/
-```
+Until the domain is pointed, the site is reachable at
+<https://srv2242383.hstgr.cloud> (the server's own hostname, with its own
+certificate). It sends `X-Robots-Tag: noindex` so search engines skip it. The
+nginx site is `/etc/nginx/sites-available/exa-preview`; remove it and its
+symlink in `sites-enabled` once exaengineering.org is live.
 
 ## Updating the site
 
