@@ -1,17 +1,11 @@
 import { Landmark } from "lucide-react";
 import { financingOptions } from "../../data/solutionsData";
+import useSiteMedia from "../../lib/useSiteMedia";
 
-const financePartners = [
-  { name: "Askari Bank", logo: "/bank-logos/askari-bank.png" },
-  { name: "Meezan Bank", logo: "/bank-logos/meezan-bank.png" },
-  { name: "Faysal Bank", logo: "/bank-logos/faysal-bank-seeklogo.png" },
-  { name: "Allied Bank", logo: "/bank-logos/allied-bank.png" },
-  { name: "Bank of Punjab", logo: "/bank-logos/Bank-of-punjab-Logo.png" },
-  { name: "Habib Metro Bank", logo: "/bank-logos/HABIBMETRO_Bank_idQddlJcJI_0.png" },
-  { name: "Bank Alfalah", logo: "/bank-logos/bank-alfalah-seeklogo.png" },
-];
 
 export default function Financing() {
+  const { bankLogos } = useSiteMedia();
+
   return (
     <section id="financing" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-10 sm:px-6">
       <div className="rounded-[2rem] sm:rounded-[3rem] bg-dark-card p-6 sm:p-10 lg:p-12 text-white">
@@ -50,15 +44,15 @@ export default function Financing() {
             Bank Financing In Partnership With
           </p>
           <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
-            {financePartners.map((p) => (
+            {bankLogos.map((p, i) => (
               <div
-                key={p.name}
+                key={`${p.logo}-${i}`}
                 className="flex h-20 w-[calc(50%-0.375rem)] items-center justify-center rounded-2xl bg-white px-4 shadow-md transition-transform duration-300 hover:-translate-y-1 sm:w-40"
                 title={p.name}
               >
                 <img
                   src={p.logo}
-                  alt={`${p.name} logo`}
+                  alt={p.name ? `${p.name} logo` : "Bank logo"}
                   loading="lazy"
                   className="max-h-11 w-auto max-w-[85%] object-contain"
                 />

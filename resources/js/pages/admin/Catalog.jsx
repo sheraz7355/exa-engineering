@@ -58,7 +58,7 @@ function CatalogCard({
             <Icon className="w-5 h-5 text-emerald-600" />
           </span>
           <div>
-            <h2 className="font-black text-lg text-[#0a1a2f]">{title}</h2>
+            <h2 className="font-black text-lg text-[#0b3c82]">{title}</h2>
             <p className="text-xs text-gray-400 mt-0.5 leading-snug">{description}</p>
           </div>
         </div>
@@ -228,7 +228,7 @@ export default function Catalog() {
     <div>
       <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-black text-[#0a1a2f]">Brands &amp; Categories</h1>
+          <h1 className="text-2xl font-black text-[#0b3c82]">Brands &amp; Categories</h1>
           <p className="text-sm text-gray-500 mt-0.5 max-w-2xl">
             Manage your store&apos;s brands and categories. These power the dropdowns in the
             product editor, store filters and import validation.

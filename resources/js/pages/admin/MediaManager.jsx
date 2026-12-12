@@ -39,7 +39,7 @@ export default function MediaManager({ onSelect, isModalMode = false }) {
     if (files.length === 0) return;
 
     setUploading(true);
-    const MAX_SIZE_MB = 20;
+    const MAX_SIZE_MB = 30;
 
     for (let i = 0; i < files.length; i++) {
       let file = files[i];
@@ -60,7 +60,7 @@ export default function MediaManager({ onSelect, isModalMode = false }) {
       }
 
       if (fileSizeMB > MAX_SIZE_MB) {
-        alert(`"${file.name}" is ${fileSizeMB.toFixed(1)}MB. Max is 20MB.`);
+        alert(`"${file.name}" is ${fileSizeMB.toFixed(1)}MB. Max is ${MAX_SIZE_MB}MB.`);
         continue;
       }
 
@@ -123,7 +123,7 @@ export default function MediaManager({ onSelect, isModalMode = false }) {
     <div className="flex flex-col h-full">
       {/* Header */}
       <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
-        <h2 className="text-xl font-black text-[#0a1a2f]">Media Library</h2>
+        <h2 className="text-xl font-black text-[#0b3c82]">Media Library</h2>
         <div className="flex items-center gap-3">
           {/* Compress toggle */}
           <label className="flex items-center gap-2 text-sm text-gray-600 cursor-pointer select-none">
@@ -134,7 +134,7 @@ export default function MediaManager({ onSelect, isModalMode = false }) {
                 onChange={(e) => setCompressEnabled(e.target.checked)}
                 className="sr-only peer"
               />
-              <div className="w-10 h-5 bg-gray-200 rounded-full peer-checked:bg-[#ff4d1c] transition-colors" />
+              <div className="w-10 h-5 bg-gray-200 rounded-full peer-checked:bg-[#f5821f] transition-colors" />
               <div className="absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow peer-checked:translate-x-5 transition-transform" />
             </div>
             <span className="text-xs font-medium">Compress</span>
@@ -152,7 +152,7 @@ export default function MediaManager({ onSelect, isModalMode = false }) {
           <button
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading}
-            className="flex items-center gap-2 bg-[#ff4d1c] text-[#0a1a2f] px-4 py-2 rounded-xl text-sm font-bold hover:bg-[#e8470f] transition-colors disabled:opacity-50"
+            className="flex items-center gap-2 bg-[#f5821f] text-[#0b3c82] px-4 py-2 rounded-xl text-sm font-bold hover:bg-[#dd6f0e] transition-colors disabled:opacity-50"
           >
             {uploading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -182,7 +182,7 @@ export default function MediaManager({ onSelect, isModalMode = false }) {
               onClick={() => setFilter(tab.key)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 filter === tab.key
-                  ? "bg-[#0a1a2f] text-white"
+                  ? "bg-[#0b3c82] text-white"
                   : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
               }`}
             >
@@ -212,7 +212,7 @@ export default function MediaManager({ onSelect, isModalMode = false }) {
               return (
                 <div
                   key={file.id}
-                  className="relative group aspect-square bg-gray-50 rounded-xl border border-gray-200 overflow-hidden cursor-pointer hover:border-[#ff4d1c] transition-colors"
+                  className="relative group aspect-square bg-gray-50 rounded-xl border border-gray-200 overflow-hidden cursor-pointer hover:border-[#f5821f] transition-colors"
                   onClick={() => handleItemClick(file)}
                 >
                   {type === "image" ? (
@@ -255,7 +255,7 @@ export default function MediaManager({ onSelect, isModalMode = false }) {
                   </div>
 
                   {isModalMode && (
-                    <div className="absolute inset-x-0 bottom-0 bg-[#ff4d1c]/90 text-[#0a1a2f] text-[10px] font-bold text-center py-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="absolute inset-x-0 bottom-0 bg-[#f5821f]/90 text-[#0b3c82] text-[10px] font-bold text-center py-1 opacity-0 group-hover:opacity-100 transition-opacity">
                       Select
                     </div>
                   )}

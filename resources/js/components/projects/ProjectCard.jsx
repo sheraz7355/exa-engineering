@@ -59,7 +59,7 @@ export default function ProjectCard({
     <article ref={cardRef} style={cardStyle} className="group flex w-full flex-col">
       <div
         className={`relative h-[280px] w-full overflow-hidden rounded-[1.75rem] border-[3px] shadow-xl sm:h-[340px] ${
-          isDark ? "border-[#ff8a52]" : "border-[#060e1a]"
+          isDark ? "border-[#ffa94d]" : "border-[#072b61]"
         }`}
       >
         <Link href={`/projects/${slug}`} className="block h-full w-full">
@@ -73,10 +73,10 @@ export default function ProjectCard({
         {status && (
           <span
             className={`absolute right-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-wide shadow-md ${
-              status === "Ongoing" ? "bg-[#ff4d1c] text-[#060e1a]" : "bg-white text-[#060e1a]"
+              status === "Ongoing" ? "bg-[#f5821f] text-[#072b61]" : "bg-white text-[#072b61]"
             }`}
           >
-            <span className={`h-1.5 w-1.5 rounded-full bg-[#060e1a] ${status === "Ongoing" ? "animate-pulse" : ""}`} />
+            <span className={`h-1.5 w-1.5 rounded-full bg-[#072b61] ${status === "Ongoing" ? "animate-pulse" : ""}`} />
             {status}
           </span>
         )}
@@ -84,7 +84,7 @@ export default function ProjectCard({
         <div
           style={tagOverlayStyle}
           className={`absolute bottom-0 left-0 z-20 flex max-w-full flex-wrap items-center gap-x-5 gap-y-1 rounded-tr-[1.5rem] px-5 py-3 ${
-            isDark ? "bg-[#ff8a52] text-[#060e1a]" : "bg-[#060e1a] text-white"
+            isDark ? "bg-[#ffa94d] text-[#072b61]" : "bg-[#072b61] text-white"
           }`}
         >
           {tags.map((tag, idx) => {
@@ -94,11 +94,11 @@ export default function ProjectCard({
                 {Icon && (
                   <Icon
                     className={`h-4 w-4 shrink-0 stroke-[2.5] ${
-                      isDark ? "text-[#060e1a]" : "text-[#ff8a52]"
+                      isDark ? "text-[#072b61]" : "text-[#ffa94d]"
                     }`}
                   />
                 )}
-                <span className={isDark ? "font-bold text-[#060e1a]" : "text-white/90"}>{tag.text}</span>
+                <span className={isDark ? "font-bold text-[#072b61]" : "text-white/90"}>{tag.text}</span>
               </div>
             );
           })}
@@ -110,14 +110,14 @@ export default function ProjectCard({
           <Link href={`/projects/${slug}`}>
             <h3
               className={`text-2xl font-extrabold leading-tight tracking-tight transition-colors duration-300 sm:text-[1.75rem] ${
-                isDark ? "text-white hover:text-[#ff8a52]" : "text-[#060e1a] hover:text-[#1f5596]"
+                isDark ? "text-white hover:text-[#ffa94d]" : "text-[#072b61] hover:text-[#0850a1]"
               }`}
             >
               {title}
             </h3>
           </Link>
-          <span className={`text-sm font-light ${isDark ? "text-[#ff8a52]/60" : "text-gray-400"}`}>|</span>
-          <span className={`text-sm font-medium ${isDark ? "text-[#ff8a52]" : "text-gray-500"}`}>
+          <span className={`text-sm font-light ${isDark ? "text-[#ffa94d]/60" : "text-gray-400"}`}>|</span>
+          <span className={`text-sm font-medium ${isDark ? "text-[#ffa94d]" : "text-gray-500"}`}>
             Location: {loc}
           </span>
         </div>
@@ -130,8 +130,8 @@ export default function ProjectCard({
           href={`/projects/${slug}`}
           className={`inline-flex w-fit items-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 ${
             isDark
-              ? "bg-[#ff8a52] text-[#060e1a] shadow-lg shadow-[#ff8a52]/20 hover:bg-[#ffa070]"
-              : "bg-[#060e1a] text-[#ff8a52] shadow-md hover:bg-[#0c1d33]"
+              ? "bg-[#ffa94d] text-[#072b61] shadow-lg shadow-[#ffa94d]/20 hover:bg-[#ffbe7a]"
+              : "bg-[#072b61] text-[#ffa94d] shadow-md hover:bg-[#0c1d33]"
           }`}
         >
           More Detail

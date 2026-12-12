@@ -46,15 +46,15 @@ export default function AdminLayout() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 w-64 h-screen bg-[#0a1a2f] text-white flex flex-col transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed lg:sticky top-0 left-0 z-50 w-64 h-screen bg-[#0b3c82] text-white flex flex-col transition-transform duration-300 lg:translate-x-0 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         <div className="p-5 border-b border-white/10">
           <div className="flex items-center justify-between">
             <Link to="/dashboard" className="flex items-center gap-2.5 text-xl font-black tracking-tight font-display">
-              <ExaMark size={30} tone="light" />
-              <span>EXA<span className="text-[#ff4d1c]">.</span></span>
+              <ExaMark size={44} tone="light" />
+              <span>EXA<span className="text-[#f5821f]">.</span></span>
             </Link>
             <button
               onClick={() => setSidebarOpen(false)}
@@ -76,7 +76,7 @@ export default function AdminLayout() {
                 onClick={() => setSidebarOpen(false)}
                 className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                   isActive(item.to)
-                    ? "bg-[#ff4d1c] text-[#0a1a2f]"
+                    ? "bg-[#f5821f] text-[#0b3c82]"
                     : "text-white/70 hover:bg-white/10 hover:text-white"
                 }`}
               >

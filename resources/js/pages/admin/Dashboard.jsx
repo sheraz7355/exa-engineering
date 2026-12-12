@@ -40,7 +40,7 @@ function KpiCard({ icon: Icon, color, value, label, current, previous, days, loa
           <Icon className="w-5 h-5 text-white" />
         </div>
         <div className="min-w-0">
-          <div className="text-2xl font-black text-[#0a1a2f] leading-none">
+          <div className="text-2xl font-black text-[#0b3c82] leading-none">
             {loading ? <div className="w-10 h-6 bg-gray-200 rounded animate-pulse" /> : value}
           </div>
           <p className="text-xs text-gray-500 font-medium mt-1 truncate">{label}</p>
@@ -90,7 +90,7 @@ function ActivityChart({ daily }) {
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto select-none">
         {ticks.map((t) => (
           <g key={t.value}>
-            <line x1={PADL} x2={W - PADR} y1={t.y} y2={t.y} stroke="#eef2f6" strokeWidth="1" />
+            <line x1={PADL} x2={W - PADR} y1={t.y} y2={t.y} stroke="#e8f1fb" strokeWidth="1" />
             <text x={PADL - 8} y={t.y + 3.5} textAnchor="end" fontSize="11" fill="#9ca3af" fontWeight="600">
               {t.value}
             </text>
@@ -98,19 +98,19 @@ function ActivityChart({ daily }) {
         ))}
         <defs>
           <linearGradient id="dash-views" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ff4d1c" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#ff4d1c" stopOpacity="0" />
+            <stop offset="0%" stopColor="#f5821f" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#f5821f" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path d={viewsArea} fill="url(#dash-views)" />
-        <path d={viewsPath} fill="none" stroke="#ff4d1c" strokeWidth="2" strokeLinejoin="round" />
-        <path d={callsPath} fill="none" stroke="#1b3a5c" strokeWidth="2" strokeLinejoin="round" />
+        <path d={viewsPath} fill="none" stroke="#f5821f" strokeWidth="2" strokeLinejoin="round" />
+        <path d={callsPath} fill="none" stroke="#0850a1" strokeWidth="2" strokeLinejoin="round" />
         {points.map((p) => (
           <g key={p.day}>
-            <circle cx={p.x} cy={p.yv} r="2.4" fill="#ff4d1c">
+            <circle cx={p.x} cy={p.yv} r="2.4" fill="#f5821f">
               <title>{`${p.day}: ${p.views} views`}</title>
             </circle>
-            <circle cx={p.x} cy={p.yc} r="2.4" fill="#1b3a5c">
+            <circle cx={p.x} cy={p.yc} r="2.4" fill="#0850a1">
               <title>{`${p.day}: ${p.calls} contacts`}</title>
             </circle>
           </g>
@@ -124,8 +124,8 @@ function ActivityChart({ daily }) {
         )}
       </svg>
       <div className="flex items-center gap-5 mt-3 text-xs text-gray-500 font-medium">
-        <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#ff4d1c] inline-block" /> Product views</span>
-        <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#1b3a5c] inline-block" /> WhatsApp + calls</span>
+        <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#f5821f] inline-block" /> Product views</span>
+        <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#0850a1] inline-block" /> WhatsApp + calls</span>
       </div>
     </div>
   );
@@ -135,7 +135,7 @@ function TopList({ title, hint, rows, valueLabel, empty, viewAll }) {
   const max = rows?.length ? Math.max(...rows.map((r) => r.count ?? r.n)) : 0;
   return (
     <div className="bg-white rounded-2xl border border-gray-100 p-5 flex flex-col">
-      <h3 className="font-black text-sm text-[#0a1a2f]">{title}</h3>
+      <h3 className="font-black text-sm text-[#0b3c82]">{title}</h3>
       <p className="text-xs text-gray-400 mb-3">{hint}</p>
       {!rows?.length ? (
         <p className="text-sm text-gray-300 italic py-4 flex-1">{empty}</p>
@@ -149,13 +149,13 @@ function TopList({ title, hint, rows, valueLabel, empty, viewAll }) {
                   <span className="font-bold text-gray-700 truncate pr-3">
                     {row.value ?? row.name}
                   </span>
-                  <span className="font-black text-[#0a1a2f] shrink-0">
+                  <span className="font-black text-[#0b3c82] shrink-0">
                     {count} <span className="text-[10px] text-gray-400 font-medium">{valueLabel}</span>
                   </span>
                 </div>
                 <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-[#ff4d1c] rounded-full"
+                    className="h-full bg-[#f5821f] rounded-full"
                     style={{ width: `${max ? (count / max) * 100 : 0}%` }}
                   />
                 </div>
@@ -219,7 +219,7 @@ export default function Dashboard() {
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
-          <h1 className="text-2xl font-black text-[#0a1a2f]">Dashboard</h1>
+          <h1 className="text-2xl font-black text-[#0b3c82]">Dashboard</h1>
           <p className="text-sm text-gray-500 mt-0.5">
             Welcome back! Here&apos;s what&apos;s happening with your store today.
           </p>
@@ -258,7 +258,7 @@ export default function Dashboard() {
 
       {/* Daily activity */}
       <div className="bg-white rounded-2xl border border-gray-100 p-5 sm:p-6 mb-6">
-        <h3 className="font-black text-sm text-[#0a1a2f]">Store activity — last {days} days</h3>
+        <h3 className="font-black text-sm text-[#0b3c82]">Store activity — last {days} days</h3>
         <p className="text-xs text-gray-400 mb-4">Daily product views vs contact taps.</p>
         <ActivityChart daily={analytics?.daily} />
       </div>
@@ -315,7 +315,7 @@ export default function Dashboard() {
               <div className={`w-10 h-10 ${card.color} rounded-xl flex items-center justify-center mb-3`}>
                 <Icon className="w-5 h-5 text-white" />
               </div>
-              <div className="text-3xl font-black text-[#0a1a2f]">{card.count}</div>
+              <div className="text-3xl font-black text-[#0b3c82]">{card.count}</div>
               <p className="text-sm text-gray-500 font-medium mt-1">{card.label}</p>
             </Link>
           );

@@ -21,7 +21,7 @@ const Settings = lazy(() => import("./Settings"));
 
 const AdminLoader = () => (
   <div className="flex items-center justify-center min-h-screen bg-gray-50">
-    <div className="animate-spin w-8 h-8 border-4 border-[#ff4d1c] border-t-transparent rounded-full" />
+    <div className="animate-spin w-8 h-8 border-4 border-[#f5821f] border-t-transparent rounded-full" />
   </div>
 );
 

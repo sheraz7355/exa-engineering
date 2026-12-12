@@ -19,7 +19,7 @@ createInertiaApp({
     },
     title: (title) => (title ? `${title} - ${appName}` : appName),
     progress: {
-        color: "#ff4d1c",
+        color: "#f5821f",
     },
     layout: () => Layout,
 });

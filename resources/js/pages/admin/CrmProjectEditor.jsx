@@ -9,11 +9,11 @@ import {
 import { CRM_STATUSES, statusMeta } from "../../lib/crmStatus";
 
 const inputCls =
-  "w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-[#ff4d1c] focus:ring-2 focus:ring-[#ff4d1c]/20 outline-none bg-white";
+  "w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-[#f5821f] focus:ring-2 focus:ring-[#f5821f]/20 outline-none bg-white";
 
 function IconInput({ icon: Icon, textarea = false, ...props }) {
   const cls =
-    "w-full pl-10 pr-3 py-3 rounded-xl border border-gray-200 text-sm focus:border-[#ff4d1c] focus:ring-2 focus:ring-[#ff4d1c]/20 outline-none bg-white";
+    "w-full pl-10 pr-3 py-3 rounded-xl border border-gray-200 text-sm focus:border-[#f5821f] focus:ring-2 focus:ring-[#f5821f]/20 outline-none bg-white";
   return (
     <div className="relative">
       <Icon className={`absolute left-3.5 ${textarea ? "top-3.5" : "top-1/2 -translate-y-1/2"} w-4 h-4 text-gray-400 pointer-events-none`} />
@@ -31,7 +31,7 @@ function IconSelect({ icon: Icon, dot, children, ...props }) {
         <Icon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
       )}
       <select
-        className="w-full pl-10 pr-3 py-3 rounded-xl border border-gray-200 text-sm focus:border-[#ff4d1c] focus:ring-2 focus:ring-[#ff4d1c]/20 outline-none bg-white appearance-none"
+        className="w-full pl-10 pr-3 py-3 rounded-xl border border-gray-200 text-sm focus:border-[#f5821f] focus:ring-2 focus:ring-[#f5821f]/20 outline-none bg-white appearance-none"
         {...props}
       >
         {children}
@@ -53,7 +53,7 @@ function CardTitle({ icon: Icon, title, sub, right }) {
           <Icon className="w-5 h-5 text-emerald-600" />
         </span>
         <div className="min-w-0">
-          <h3 className="font-black text-[#0a1a2f] text-[15px]">{title}</h3>
+          <h3 className="font-black text-[#0b3c82] text-[15px]">{title}</h3>
           {sub && <p className="text-xs text-gray-400 mt-0.5">{sub}</p>}
         </div>
       </div>
@@ -206,11 +206,11 @@ export default function CrmProjectEditor() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <Link to="/crm" className="w-11 h-11 rounded-2xl bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-[#0a1a2f]">
+          <Link to="/crm" className="w-11 h-11 rounded-2xl bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-[#0b3c82]">
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <h1 className="text-xl font-black text-[#0a1a2f]">
+            <h1 className="text-xl font-black text-[#0b3c82]">
               {isEditing ? "Edit Client Project" : "New Client Project"}
             </h1>
             <p className="text-xs text-gray-400 mt-0.5">What you save here is exactly what the assigned client sees in their portal.</p>
@@ -219,7 +219,7 @@ export default function CrmProjectEditor() {
         <button
           onClick={save}
           disabled={saving || !form.title.trim()}
-          className="flex items-center gap-2 bg-[#0a1a2f] hover:bg-[#132c47] text-white px-6 py-3 rounded-xl text-sm font-bold disabled:opacity-40"
+          className="flex items-center gap-2 bg-[#0b3c82] hover:bg-[#114a96] text-white px-6 py-3 rounded-xl text-sm font-bold disabled:opacity-40"
         >
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
           {isEditing ? "Save Project" : "Create Project"}
@@ -233,13 +233,13 @@ export default function CrmProjectEditor() {
         <CardTitle icon={ClipboardList} title="Project Details" sub="Define the core information about this project." />
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-bold text-[#0a1a2f] mb-1.5">Title *</label>
+            <label className="block text-sm font-bold text-[#0b3c82] mb-1.5">Title *</label>
             <IconInput icon={FileText} value={form.title} onChange={set("title")}
               placeholder="e.g. 25kW Commercial Installation — Gulberg" />
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-bold text-[#0a1a2f] mb-1.5">Assigned Client</label>
+              <label className="block text-sm font-bold text-[#0b3c82] mb-1.5">Assigned Client</label>
               <IconSelect icon={User} value={form.client_id} onChange={set("client_id")}>
                 <option value="">— Not assigned yet —</option>
                 {clients.map((c) => (
@@ -249,7 +249,7 @@ export default function CrmProjectEditor() {
               <Hint>Only the assigned client sees this project in their portal.</Hint>
             </div>
             <div>
-              <label className="block text-sm font-bold text-[#0a1a2f] mb-1.5">Status</label>
+              <label className="block text-sm font-bold text-[#0b3c82] mb-1.5">Status</label>
               <IconSelect dot={statusMeta(form.status).dot} value={form.status} onChange={set("status")}>
                 {CRM_STATUSES.map((s) => (
                   <option key={s.id} value={s.id}>{s.label}</option>
@@ -260,22 +260,22 @@ export default function CrmProjectEditor() {
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-bold text-[#0a1a2f] mb-1.5">Location</label>
+              <label className="block text-sm font-bold text-[#0b3c82] mb-1.5">Location</label>
               <IconInput icon={MapPin} value={form.location} onChange={set("location")} placeholder="e.g. Lahore" />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm font-bold text-[#0a1a2f] mb-1.5">Start Date</label>
+                <label className="block text-sm font-bold text-[#0b3c82] mb-1.5">Start Date</label>
                 <IconInput icon={Calendar} type="date" value={form.start_date} onChange={set("start_date")} />
               </div>
               <div>
-                <label className="block text-sm font-bold text-[#0a1a2f] mb-1.5">Expected End</label>
+                <label className="block text-sm font-bold text-[#0b3c82] mb-1.5">Expected End</label>
                 <IconInput icon={Calendar} type="date" value={form.expected_end_date} onChange={set("expected_end_date")} />
               </div>
             </div>
           </div>
           <div>
-            <label className="block text-sm font-bold text-[#0a1a2f] mb-1.5">Description</label>
+            <label className="block text-sm font-bold text-[#0b3c82] mb-1.5">Description</label>
             <IconInput icon={FileText} textarea rows={3} value={form.description} onChange={set("description")}
               placeholder="Scope summary the client sees — system size, panels, inverter, etc." />
           </div>
@@ -297,11 +297,11 @@ export default function CrmProjectEditor() {
 
         {/* Live overall progress */}
         <div className="flex items-center gap-3 mb-4 bg-gray-50 rounded-2xl px-4 py-3.5">
-          <span className="text-sm font-bold text-[#0a1a2f] whitespace-nowrap">Overall progress</span>
+          <span className="text-sm font-bold text-[#0b3c82] whitespace-nowrap">Overall progress</span>
           <div className="flex-1 h-2.5 bg-gray-200 rounded-full overflow-hidden">
-            <div className="h-full bg-[#0a1a2f] rounded-full transition-all" style={{ width: `${totalProgress}%` }} />
+            <div className="h-full bg-[#0b3c82] rounded-full transition-all" style={{ width: `${totalProgress}%` }} />
           </div>
-          <span className="text-lg font-black text-[#0a1a2f] w-14 text-right">{totalProgress}%</span>
+          <span className="text-lg font-black text-[#0b3c82] w-14 text-right">{totalProgress}%</span>
         </div>
 
         {stages.length > 0 && weightSum !== 100 && (
@@ -322,9 +322,9 @@ export default function CrmProjectEditor() {
               <div key={s.id ?? `new-${i}`} className="flex flex-wrap items-end gap-2.5 bg-gray-50 rounded-2xl p-3.5">
                 <div className="flex flex-col gap-0.5">
                   <button type="button" onClick={() => moveStage(i, -1)} disabled={i === 0}
-                    className="text-gray-300 hover:text-[#0a1a2f] disabled:opacity-30"><ChevronUp className="w-4 h-4" /></button>
+                    className="text-gray-300 hover:text-[#0b3c82] disabled:opacity-30"><ChevronUp className="w-4 h-4" /></button>
                   <button type="button" onClick={() => moveStage(i, 1)} disabled={i === stages.length - 1}
-                    className="text-gray-300 hover:text-[#0a1a2f] disabled:opacity-30"><ChevronDown className="w-4 h-4" /></button>
+                    className="text-gray-300 hover:text-[#0b3c82] disabled:opacity-30"><ChevronDown className="w-4 h-4" /></button>
                 </div>
                 <div className="flex-1 min-w-[180px]">
                   <label className="block text-[10px] font-bold text-gray-400 mb-1">Stage {i + 1} name</label>
@@ -340,7 +340,7 @@ export default function CrmProjectEditor() {
                   <label className="block text-[10px] font-bold text-gray-400 mb-1">Progress: {s.progress}%</label>
                   <input type="range" min="0" max="100" step="5" value={s.progress}
                     onChange={(e) => setStage(i, "progress", e.target.value)}
-                    className="w-full accent-[#0a1a2f] h-2.5 mt-2.5" />
+                    className="w-full accent-[#0b3c82] h-2.5 mt-2.5" />
                 </div>
                 <div className="flex-1 min-w-[160px]">
                   <label className="block text-[10px] font-bold text-gray-400 mb-1">Note (client sees this)</label>

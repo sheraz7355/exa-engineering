@@ -25,32 +25,32 @@ export default function Login() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#0a1a2f] flex items-center justify-center p-4 overflow-hidden">
+    <div className="relative min-h-screen bg-[#0b3c82] flex items-center justify-center p-4 overflow-hidden">
       <Head title="Client Portal" />
 
       {/* Ambient background */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-[480px] h-[480px] rounded-full border border-[#ff4d1c]/15" />
-        <div className="absolute -top-24 -right-24 w-[320px] h-[320px] rounded-full border border-[#ff4d1c]/10" />
-        <div className="absolute -bottom-52 -left-32 w-[520px] h-[520px] rounded-full bg-[#ff4d1c]/5 blur-3xl" />
+        <div className="absolute -top-40 -right-40 w-[480px] h-[480px] rounded-full border border-[#f5821f]/15" />
+        <div className="absolute -top-24 -right-24 w-[320px] h-[320px] rounded-full border border-[#f5821f]/10" />
+        <div className="absolute -bottom-52 -left-32 w-[520px] h-[520px] rounded-full bg-[#f5821f]/5 blur-3xl" />
         <div className="absolute bottom-10 right-16 grid grid-cols-4 gap-2 opacity-20">
           {Array.from({ length: 16 }).map((_, i) => (
-            <span key={i} className="w-1 h-1 rounded-full bg-[#ff4d1c]" />
+            <span key={i} className="w-1 h-1 rounded-full bg-[#f5821f]" />
           ))}
         </div>
       </div>
 
       <div className="relative w-full max-w-3xl grid md:grid-cols-[300px_1fr] bg-white rounded-3xl overflow-hidden shadow-2xl">
         {/* Brand panel */}
-        <div className="hidden md:flex flex-col items-center justify-center gap-5 bg-gradient-to-b from-[#1b3a5c] to-[#0a1a2f] p-8 text-center">
-          <ExaMark size={96} tone="light" />
+        <div className="hidden md:flex flex-col items-center justify-center gap-5 bg-gradient-to-b from-[#0850a1] to-[#0b3c82] p-8 text-center">
+          <ExaMark size={128} tone="light" />
           <div>
             <p className="font-display text-2xl font-extrabold tracking-tight text-white leading-none">EXA <span className="font-medium text-white/70">Engineering</span></p>
             <p className="text-[10px] font-normal tracking-[0.18em] uppercase text-white/70 mt-1.5">Structural · Civil · Solar</p>
           </div>
-          <span className="w-12 h-px bg-[#ff4d1c]/50" />
+          <span className="w-12 h-px bg-[#f5821f]/50" />
           <p className="text-sm text-white/80 leading-relaxed">
-            Engineering the <span className="text-[#ff4d1c] font-bold">Future</span> of Infrastructure
+            Engineering the <span className="text-[#f5821f] font-bold">Future</span> of Infrastructure
           </p>
         </div>
 
@@ -58,16 +58,16 @@ export default function Login() {
         <div className="p-8 sm:p-10">
           {/* Mobile logo */}
           <div className="flex md:hidden items-center gap-3 mb-6">
-            <ExaMark size={48} />
+            <ExaMark size={56} />
             <div>
-              <p className="font-display text-lg font-extrabold tracking-tight text-[#0a1a2f] leading-none">EXA <span className="font-medium text-gray-500">Engineering</span></p>
+              <p className="font-display text-lg font-extrabold tracking-tight text-[#0b3c82] leading-none">EXA <span className="font-medium text-gray-500">Engineering</span></p>
               <p className="text-[10px] text-gray-400 tracking-[0.18em] uppercase mt-1">Structural · Civil · Solar</p>
             </div>
           </div>
 
-          <h1 className="text-2xl font-black text-[#0a1a2f]">Welcome Back!</h1>
-          <span className="block w-10 h-1 bg-[#ff4d1c] rounded-full mt-2 mb-5" />
-          <p className="text-sm font-black text-[#0a1a2f]">Client Portal</p>
+          <h1 className="text-2xl font-black text-[#0b3c82]">Welcome Back!</h1>
+          <span className="block w-10 h-1 bg-[#f5821f] rounded-full mt-2 mb-5" />
+          <p className="text-sm font-black text-[#0b3c82]">Client Portal</p>
           <p className="text-sm text-gray-500 mb-6">Track the progress of your projects</p>
 
           {error && (
@@ -85,7 +85,7 @@ export default function Login() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#ff4d1c] focus:ring-2 focus:ring-[#ff4d1c]/20 outline-none transition-all"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-[#f5821f] focus:ring-2 focus:ring-[#f5821f]/20 outline-none transition-all"
                   placeholder="you@email.com"
                   required
                 />
@@ -99,7 +99,7 @@ export default function Login() {
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-11 py-3 rounded-xl border border-gray-200 focus:border-[#ff4d1c] focus:ring-2 focus:ring-[#ff4d1c]/20 outline-none transition-all"
+                  className="w-full pl-10 pr-11 py-3 rounded-xl border border-gray-200 focus:border-[#f5821f] focus:ring-2 focus:ring-[#f5821f]/20 outline-none transition-all"
                   placeholder="Enter password"
                   required
                 />
@@ -120,7 +120,7 @@ export default function Login() {
                   type="checkbox"
                   checked={remember}
                   onChange={(e) => setRemember(e.target.checked)}
-                  className="w-4 h-4 accent-[#0a1a2f]"
+                  className="w-4 h-4 accent-[#0b3c82]"
                 />
                 Remember me
               </label>
@@ -141,7 +141,7 @@ export default function Login() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full flex items-center justify-center gap-2 bg-[#ff4d1c] text-[#0a1a2f] font-bold py-3.5 rounded-xl hover:bg-[#e8470f] transition-colors disabled:opacity-60"
+              className="w-full flex items-center justify-center gap-2 bg-[#f5821f] text-[#0b3c82] font-bold py-3.5 rounded-xl hover:bg-[#dd6f0e] transition-colors disabled:opacity-60"
             >
               <LogIn className="w-4 h-4" />
               {busy ? "Signing in…" : "Sign In"}

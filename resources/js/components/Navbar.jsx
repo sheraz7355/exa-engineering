@@ -24,8 +24,8 @@ export default function Navbar() {
 
     const linkClass = (path) =>
         (path === '/' ? url === '/' : url.split('?')[0].startsWith(path))
-            ? 'font-bold text-[#ff8a52]'
-            : 'font-bold text-white hover:text-[#ff8a52]';
+            ? 'font-bold text-[#ffa94d]'
+            : 'font-bold text-white hover:text-[#ffa94d]';
 
     return (
         <>
@@ -33,15 +33,8 @@ export default function Navbar() {
                 <div className="flex items-center justify-between gap-4">
                     <div>
                         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="EXA Engineering — home">
-                            <ExaMark tone="light" className="size-12 sm:size-14 2xl:size-16" />
-                            <div className="text-white flex flex-col justify-center">
-                                <p className="font-display text-xl font-bold tracking-tight sm:text-2xl 2xl:text-3xl leading-none whitespace-nowrap">
-                                    EXA <span className="font-medium text-white/70">Engineering</span>
-                                </p>
-                                <p className="text-[10px] font-normal tracking-[0.18em] uppercase sm:text-xs mt-1.5 leading-none text-white/80 whitespace-nowrap">
-                                    Structural · Civil · Solar
-                                </p>
-                            </div>
+                            {/* The logo carries its own "EXA Engineering" lettering, so it stands alone. */}
+                            <ExaMark tone="light" className="!size-[4.5rem] sm:!size-20 2xl:!size-24" />
                         </Link>
                     </div>
 
@@ -62,11 +55,11 @@ export default function Navbar() {
                     </nav>
 
                     <div className="flex items-center gap-3">
-                        <div className="relative hidden xl:inline-flex group items-center justify-center rounded-full p-[2px] overflow-hidden shadow-[0_0_20px_rgba(255,138,82,0.25)] transition-shadow hover:shadow-[0_0_30px_rgba(255,138,82,0.45)]">
-                            <span className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#2b67ad_30%,#ff8a52_50%,transparent_70%)] opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
+                        <div className="relative hidden xl:inline-flex group items-center justify-center rounded-full p-[2px] overflow-hidden shadow-[0_0_20px_rgba(255,169,77,0.25)] transition-shadow hover:shadow-[0_0_30px_rgba(255,169,77,0.45)]">
+                            <span className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#4c91df_30%,#ffa94d_50%,transparent_70%)] opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
                             <Link
                                 href="/contact"
-                                className="relative inline-flex h-full w-full items-center justify-center whitespace-nowrap rounded-full bg-[#060e1a] px-6 py-2.5 text-base font-bold text-white transition-colors group-hover:bg-black/90 z-10 2xl:px-8 2xl:py-3 2xl:text-lg"
+                                className="relative inline-flex h-full w-full items-center justify-center whitespace-nowrap rounded-full bg-[#072b61] px-6 py-2.5 text-base font-bold text-white transition-colors group-hover:bg-black/90 z-10 2xl:px-8 2xl:py-3 2xl:text-lg"
                             >
                                 Request Consultation
                             </Link>
@@ -108,7 +101,7 @@ export default function Navbar() {
             {open && createPortal(
                 <div className="fixed inset-0 z-[100] lg:hidden">
                     <div
-                        className="absolute inset-0 bg-[#060e1a]/60 backdrop-blur-md"
+                        className="absolute inset-0 bg-[#072b61]/60 backdrop-blur-md"
                         onClick={() => setOpen(false)}
                     />
                     <nav
@@ -141,12 +134,12 @@ export default function Navbar() {
                                 </li>
                             ))}
                             <li className="pt-6 mt-2 border-t border-white/10">
-                                <div className="relative inline-flex w-full group items-center justify-center rounded-full p-[2px] overflow-hidden shadow-[0_0_20px_rgba(255,138,82,0.25)]">
-                                    <span className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#2b67ad_30%,#ff8a52_50%,transparent_70%)]" />
+                                <div className="relative inline-flex w-full group items-center justify-center rounded-full p-[2px] overflow-hidden shadow-[0_0_20px_rgba(255,169,77,0.25)]">
+                                    <span className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#4c91df_30%,#ffa94d_50%,transparent_70%)]" />
                                     <Link
                                         href="/contact"
                                         onClick={() => setOpen(false)}
-                                        className="relative inline-flex w-full justify-center items-center bg-[#060e1a] text-white px-8 py-4 rounded-full text-lg font-bold z-10"
+                                        className="relative inline-flex w-full justify-center items-center bg-[#072b61] text-white px-8 py-4 rounded-full text-lg font-bold z-10"
                                     >
                                         Request Consultation
                                     </Link>

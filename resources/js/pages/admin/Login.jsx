@@ -15,12 +15,12 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a1a2f] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#0b3c82] flex items-center justify-center p-4">
       <Head title="Admin Login" />
       <div className="w-full max-w-md bg-white rounded-3xl p-8 shadow-2xl">
         <div className="text-center mb-8">
-          <ExaMark size={56} className="mx-auto mb-3" />
-          <h1 className="text-2xl font-black text-[#0a1a2f]">Admin Login</h1>
+          <ExaMark size={96} className="mx-auto mb-3" />
+          <h1 className="text-2xl font-black text-[#0b3c82]">Admin Login</h1>
           <p className="text-gray-500 text-sm mt-1">EXA Engineering Management Panel</p>
         </div>
 
@@ -38,7 +38,7 @@ export default function Login() {
               autoComplete="username"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#ff4d1c] focus:ring-2 focus:ring-[#ff4d1c]/20 outline-none transition-all"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#f5821f] focus:ring-2 focus:ring-[#f5821f]/20 outline-none transition-all"
               placeholder="admin"
               required
             />
@@ -49,14 +49,14 @@ export default function Login() {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#ff4d1c] focus:ring-2 focus:ring-[#ff4d1c]/20 outline-none transition-all"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#f5821f] focus:ring-2 focus:ring-[#f5821f]/20 outline-none transition-all"
               placeholder="Enter password"
               required
             />
           </div>
           <button
             type="submit"
-            className="w-full bg-[#ff4d1c] text-[#0a1a2f] font-bold py-3 rounded-xl hover:bg-[#e8470f] transition-colors"
+            className="w-full bg-[#f5821f] text-[#0b3c82] font-bold py-3 rounded-xl hover:bg-[#dd6f0e] transition-colors"
           >
             Sign In
           </button>

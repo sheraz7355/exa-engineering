@@ -18,16 +18,16 @@ export default function PageHero({ title, subtitle, crumb, image }) {
   }, []);
 
   return (
-    <section className="relative w-full min-h-[360px] md:min-h-[440px] overflow-hidden bg-[#0a1a2f]">
+    <section className="relative w-full min-h-[360px] md:min-h-[440px] overflow-hidden bg-[#0b3c82]">
 
-      <div className="absolute inset-0 bg-gradient-to-br from-[#1b3a5c] via-[#11263f] to-[#0a1a2f] pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#0850a1] via-[#0f4c9f] to-[#0b3c82] pointer-events-none" />
       {/* Blueprint grid — EXA's engineering-drawing signature */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.18]"
         aria-hidden
         style={{
           backgroundImage:
-            "linear-gradient(rgba(143,169,196,0.55) 1px, transparent 1px), linear-gradient(90deg, rgba(143,169,196,0.55) 1px, transparent 1px), linear-gradient(rgba(143,169,196,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(143,169,196,0.25) 1px, transparent 1px)",
+            "linear-gradient(rgba(156,199,242,0.55) 1px, transparent 1px), linear-gradient(90deg, rgba(156,199,242,0.55) 1px, transparent 1px), linear-gradient(rgba(156,199,242,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(156,199,242,0.25) 1px, transparent 1px)",
           backgroundSize: "120px 120px, 120px 120px, 24px 24px, 24px 24px",
         }}
       />
@@ -65,22 +65,22 @@ export default function PageHero({ title, subtitle, crumb, image }) {
       >
         <defs>
           <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%"   stopColor="#ff8a52" stopOpacity="0"/>
-            <stop offset="30%"  stopColor="#ff8a52" stopOpacity="0.9"/>
-            <stop offset="70%"  stopColor="#ff8a52" stopOpacity="0.9"/>
-            <stop offset="100%" stopColor="#ff8a52" stopOpacity="0"/>
+            <stop offset="0%"   stopColor="#ffa94d" stopOpacity="0"/>
+            <stop offset="30%"  stopColor="#ffa94d" stopOpacity="0.9"/>
+            <stop offset="70%"  stopColor="#ffa94d" stopOpacity="0.9"/>
+            <stop offset="100%" stopColor="#ffa94d" stopOpacity="0"/>
           </linearGradient>
           <linearGradient id="lg2" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%"   stopColor="#8fa9c4" stopOpacity="0"/>
-            <stop offset="35%"  stopColor="#8fa9c4" stopOpacity="0.6"/>
-            <stop offset="70%"  stopColor="#8fa9c4" stopOpacity="0.6"/>
-            <stop offset="100%" stopColor="#8fa9c4" stopOpacity="0"/>
+            <stop offset="0%"   stopColor="#9cc7f2" stopOpacity="0"/>
+            <stop offset="35%"  stopColor="#9cc7f2" stopOpacity="0.6"/>
+            <stop offset="70%"  stopColor="#9cc7f2" stopOpacity="0.6"/>
+            <stop offset="100%" stopColor="#9cc7f2" stopOpacity="0"/>
           </linearGradient>
           <linearGradient id="lg3" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%"   stopColor="#ff8a52" stopOpacity="0"/>
-            <stop offset="40%"  stopColor="#ff8a52" stopOpacity="0.35"/>
-            <stop offset="75%"  stopColor="#ff8a52" stopOpacity="0.35"/>
-            <stop offset="100%" stopColor="#ff8a52" stopOpacity="0"/>
+            <stop offset="0%"   stopColor="#ffa94d" stopOpacity="0"/>
+            <stop offset="40%"  stopColor="#ffa94d" stopOpacity="0.35"/>
+            <stop offset="75%"  stopColor="#ffa94d" stopOpacity="0.35"/>
+            <stop offset="100%" stopColor="#ffa94d" stopOpacity="0"/>
           </linearGradient>
           <filter id="glow" x="-20%" y="-400%" width="140%" height="900%">
             <feGaussianBlur stdDeviation="3" result="blur"/>
@@ -119,9 +119,9 @@ export default function PageHero({ title, subtitle, crumb, image }) {
         <div className="flex flex-1 items-start justify-center px-6 md:px-16 lg:px-20 py-12 md:py-16">
           <div className="max-w-3xl text-center">
             <nav aria-label="Breadcrumb" className="mb-5 flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-white/60 animate-fade-in-up">
-              <Link href="/" className="transition-colors hover:text-[#ff8a52]">Home</Link>
-              <span aria-hidden className="h-1 w-1 rounded-full bg-[#ff4d1c]" />
-              <span className="text-[#ff8a52]">{crumb ?? title}</span>
+              <Link href="/" className="transition-colors hover:text-[#ffa94d]">Home</Link>
+              <span aria-hidden className="h-1 w-1 rounded-full bg-[#f5821f]" />
+              <span className="text-[#ffa94d]">{crumb ?? title}</span>
             </nav>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight drop-shadow-lg animate-fade-in-up">
               {title}

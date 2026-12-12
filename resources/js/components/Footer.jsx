@@ -32,7 +32,7 @@ const linkClass =
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0a1a2f] text-white pt-24 pb-8 mt-20 relative overflow-hidden">
+    <footer className="bg-[#0b3c82] text-white pt-24 pb-8 mt-20 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-1 bg-primary"></div>
       <div aria-hidden className="blueprint-grid pointer-events-none absolute inset-0 opacity-[0.05]" />
       <div className="relative max-w-7xl mx-auto px-6">
@@ -41,7 +41,7 @@ export default function Footer() {
           {/* Column 1: About */}
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-6" aria-label="EXA Engineering — home">
-              <ExaMark size={40} tone="light" />
+              <ExaMark size={64} tone="light" />
               <span className="font-display text-2xl font-bold tracking-tight">EXA <span className="font-medium text-white/60">Engineering</span></span>
             </Link>
             <p className="text-sm leading-relaxed mb-2 font-medium text-primary">

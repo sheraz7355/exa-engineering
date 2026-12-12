@@ -110,7 +110,7 @@ export default function Store() {
     <div>
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-black text-[#0a1a2f]">Products</h1>
+          <h1 className="text-2xl font-black text-[#0b3c82]">Products</h1>
           <p className="text-sm text-gray-500 mt-0.5">
             Manage all products in your store. Add, edit and organize your product listings.
           </p>
@@ -268,7 +268,7 @@ export default function Store() {
                         </div>
                       </td>
                       <td className="px-4 py-3">
-                        <p className="font-bold text-[#0a1a2f] text-sm leading-tight">
+                        <p className="font-bold text-[#0b3c82] text-sm leading-tight">
                           {product.name}
                         </p>
                         {product.unit && (
@@ -298,7 +298,7 @@ export default function Store() {
                           <span className="text-gray-300">—</span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-sm text-right font-semibold text-[#0a1a2f] whitespace-nowrap">
+                      <td className="px-4 py-3 text-sm text-right font-semibold text-[#0b3c82] whitespace-nowrap">
                         {formatRs(product.price, product.unit)}
                       </td>
                       <td className="px-4 py-3 text-sm text-right font-semibold text-gray-500 whitespace-nowrap hidden lg:table-cell">

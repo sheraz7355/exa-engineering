@@ -51,7 +51,7 @@ function CardHeader({ icon: Icon, title, right }) {
         <span className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center">
           <Icon className="w-4 h-4 text-emerald-600" />
         </span>
-        <span className="font-black text-[15px] text-[#0a1a2f]">{title}</span>
+        <span className="font-black text-[15px] text-[#0b3c82]">{title}</span>
       </span>
       {right}
     </div>
@@ -372,7 +372,7 @@ export default function ProductEditor() {
               type="button"
               onClick={() => setPickerFor("main")}
               title="Change main image"
-              className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-[#0a1a2f] text-white flex items-center justify-center shadow hover:bg-emerald-700 transition-colors"
+              className="absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-[#0b3c82] text-white flex items-center justify-center shadow hover:bg-emerald-700 transition-colors"
             >
               <Pencil className="w-3 h-3" />
             </button>
@@ -383,7 +383,7 @@ export default function ProductEditor() {
                 {form.category}
               </p>
             )}
-            <h1 className="text-xl sm:text-2xl font-black text-[#0a1a2f] leading-tight mt-0.5">
+            <h1 className="text-xl sm:text-2xl font-black text-[#0b3c82] leading-tight mt-0.5">
               {form.name || (isEditing ? "…" : "New Product")}
             </h1>
             <div className="flex flex-wrap gap-1.5 mt-2">
@@ -686,7 +686,7 @@ export default function ProductEditor() {
               {isEditing && (
                 <>
                   <div className="flex items-start justify-between gap-3">
-                    <p className="text-3xl font-black text-[#0a1a2f]">
+                    <p className="text-3xl font-black text-[#0b3c82]">
                       {formatRs(form.price, form.unit)}
                     </p>
                     <div className="text-right">
@@ -880,7 +880,7 @@ export default function ProductEditor() {
                                 <td className="px-3 py-2 text-gray-500 whitespace-nowrap">
                                   {formatDateFull(h.recorded_on?.slice(0, 10))}
                                 </td>
-                                <td className="px-3 py-2 font-bold text-[#0a1a2f] whitespace-nowrap">
+                                <td className="px-3 py-2 font-bold text-[#0b3c82] whitespace-nowrap">
                                   {formatRs(h.price, form.unit)}
                                 </td>
                                 <td className="px-3 py-2 text-gray-500 whitespace-nowrap">

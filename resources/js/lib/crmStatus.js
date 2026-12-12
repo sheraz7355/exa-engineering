@@ -5,7 +5,7 @@ export const CRM_STATUSES = [
   { id: "in-progress", label: "In Progress", chip: "bg-emerald-50 text-emerald-700", dot: "bg-emerald-500" },
   { id: "delayed", label: "Delayed", chip: "bg-amber-50 text-amber-700", dot: "bg-amber-500" },
   { id: "called-off", label: "Called Off", chip: "bg-red-50 text-red-600", dot: "bg-red-400" },
-  { id: "completed", label: "Completed", chip: "bg-[#0a1a2f] text-[#ff4d1c]", dot: "bg-[#0a1a2f]" },
+  { id: "completed", label: "Completed", chip: "bg-[#0b3c82] text-[#f5821f]", dot: "bg-[#0b3c82]" },
 ];
 
 export const statusMeta = (id) =>

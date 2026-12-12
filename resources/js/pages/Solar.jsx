@@ -60,7 +60,7 @@ export default function Solar() {
               <Reveal key={item.title} animation="fade-up" delay={`${i * 120}ms`} className="h-full">
                 <article
                   className={`flex h-full flex-col rounded-[2rem] p-7 sm:p-8 shadow-xl transition-transform duration-300 hover:-translate-y-2 ${
-                    dark ? "bg-dark-bg text-white" : "bg-primary text-dark-bg"
+                    dark ? "bg-dark-bg text-white" : "bg-sky-soft text-dark-bg ring-1 ring-sky/40"
                   }`}
                 >
                   <div className="mb-10 flex items-center justify-between">

@@ -13,7 +13,7 @@ function StatCard({ icon: Icon, tile, value, label }) {
       </span>
       <span className="min-w-0">
         <span className="block text-xs text-gray-500 font-medium">{label}</span>
-        <span className="block text-2xl font-black text-[#0a1a2f] leading-tight">{value}</span>
+        <span className="block text-2xl font-black text-[#0b3c82] leading-tight">{value}</span>
       </span>
     </div>
   );
@@ -42,7 +42,7 @@ function TriggerRow({ icon: Icon, label, hint, on, onToggle, children }) {
           <Icon className="w-5 h-5" />
         </span>
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-bold text-[#0a1a2f]">{label}</p>
+          <p className="text-sm font-bold text-[#0b3c82]">{label}</p>
           <p className="text-xs text-gray-500 leading-snug">{hint}</p>
         </div>
         <Toggle on={on} onChange={onToggle} />
@@ -122,7 +122,7 @@ export default function PushAlerts() {
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-[#0a1a2f]">Price Alerts</h1>
+        <h1 className="text-2xl font-black text-[#0b3c82]">Price Alerts</h1>
         <p className="text-sm text-gray-500">
           Web push notifications to store visitors when product prices change.
         </p>
@@ -154,7 +154,7 @@ export default function PushAlerts() {
       {/* delivery triggers */}
       <div className="bg-white rounded-2xl border border-gray-100 p-6 space-y-4">
         <div>
-          <h2 className="font-black text-[#0a1a2f]">When to notify</h2>
+          <h2 className="font-black text-[#0b3c82]">When to notify</h2>
           <p className="text-sm text-gray-500">
             Two independent triggers — turn on either, both, or neither.
           </p>
@@ -208,7 +208,7 @@ export default function PushAlerts() {
       {/* manual send */}
       <div className="bg-white rounded-2xl border border-gray-100 p-6 space-y-5">
         <div>
-          <h2 className="font-black text-[#0a1a2f]">Send now</h2>
+          <h2 className="font-black text-[#0b3c82]">Send now</h2>
           <p className="text-sm text-gray-500">Push immediately, regardless of the schedule above.</p>
         </div>
 
@@ -255,7 +255,7 @@ export default function PushAlerts() {
           <button
             onClick={() => send({ type: "broadcast", title, body }, "broadcast")}
             disabled={!data.configured || !title.trim() || !body.trim() || sending === "broadcast"}
-            className="px-5 py-2.5 rounded-xl bg-[#0a1a2f] text-white text-sm font-bold hover:opacity-90 transition disabled:opacity-40 flex items-center gap-2"
+            className="px-5 py-2.5 rounded-xl bg-[#0b3c82] text-white text-sm font-bold hover:opacity-90 transition disabled:opacity-40 flex items-center gap-2"
           >
             {sending === "broadcast" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Megaphone className="w-4 h-4" />}
             Send to all {data.subscribers} subscribers

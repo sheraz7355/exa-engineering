@@ -5,7 +5,7 @@ export default function BlogCard({ title, img, category, date, readTime, excerpt
   return (
     <Link
       href={slug ? `/blog/${slug}` : "#"}
-      className="group bg-gradient-to-b from-dark-card to-dark-bg/85 text-white rounded-3xl overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.25)] border border-white/5 hover:border-primary/20 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(255, 77, 28,0.06)] transition-all duration-500 flex flex-col h-full"
+      className="group bg-gradient-to-b from-dark-card to-dark-bg/85 text-white rounded-3xl overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.25)] border border-white/5 hover:border-primary/20 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(245,130,31,0.06)] transition-all duration-500 flex flex-col h-full"
     >
       
       {/* Zoomable Image Container */}

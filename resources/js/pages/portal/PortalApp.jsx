@@ -26,9 +26,9 @@ function Ticker({ messages }) {
   if (!messages?.length) return null;
   const line = messages.join("   •   ");
   return (
-    <div className="bg-[#0a1a2f] text-white rounded-2xl overflow-hidden">
+    <div className="bg-[#0b3c82] text-white rounded-2xl overflow-hidden">
       <div className="flex items-center">
-        <span className="flex items-center gap-1.5 bg-[#ff4d1c] text-[#0a1a2f] text-[11px] font-black uppercase tracking-wider px-3 py-2.5 shrink-0">
+        <span className="flex items-center gap-1.5 bg-[#f5821f] text-[#0b3c82] text-[11px] font-black uppercase tracking-wider px-3 py-2.5 shrink-0">
           <Megaphone className="w-3.5 h-3.5" /> Updates
         </span>
         <div className="relative flex-1 overflow-hidden py-2.5">
@@ -67,7 +67,7 @@ function ProgressBar({ value, thick = false }) {
   return (
     <div className={`w-full ${thick ? "h-3" : "h-2"} bg-gray-200/70 rounded-full overflow-hidden`}>
       <div
-        className={`h-full rounded-full transition-all ${value >= 100 ? "bg-emerald-500" : "bg-[#0a1a2f]"}`}
+        className={`h-full rounded-full transition-all ${value >= 100 ? "bg-emerald-500" : "bg-[#0b3c82]"}`}
         style={{ width: `${Math.min(value ?? 0, 100)}%` }}
       />
     </div>
@@ -82,15 +82,15 @@ function ProgressRing({ value }) {
   return (
     <div className="relative w-24 h-24 shrink-0">
       <svg viewBox="0 0 84 84" className="w-full h-full -rotate-90">
-        <circle cx="42" cy="42" r={r} fill="none" stroke="#eef2f6" strokeWidth="7" />
+        <circle cx="42" cy="42" r={r} fill="none" stroke="#e8f1fb" strokeWidth="7" />
         <circle
           cx="42" cy="42" r={r} fill="none"
-          stroke={value >= 100 ? "#2b67ad" : "#ff4d1c"}
+          stroke={value >= 100 ? "#4c91df" : "#f5821f"}
           strokeWidth="7" strokeLinecap="round"
           strokeDasharray={`${filled} ${c - filled}`}
         />
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center text-xl font-black text-[#0a1a2f]">
+      <span className="absolute inset-0 flex items-center justify-center text-xl font-black text-[#0b3c82]">
         {value ?? 0}%
       </span>
     </div>
@@ -105,13 +105,13 @@ function PortalShell({ client, children }) {
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
-      <header className="bg-[#0a1a2f] text-white">
+      <header className="bg-[#0b3c82] text-white">
         <div className="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <ExaMark size={44} tone="light" />
+            <ExaMark size={48} tone="light" />
             <div>
               <p className="text-lg font-extrabold tracking-tight leading-none">
-                <span className="font-display">EXA<span className="text-[#ff4d1c]">.</span></span>
+                <span className="font-display">EXA<span className="text-[#f5821f]">.</span></span>
               </p>
               <p className="text-[11px] text-white/50 mt-0.5">Client Portal</p>
             </div>
@@ -119,7 +119,7 @@ function PortalShell({ client, children }) {
           <div className="flex items-center gap-3">
             {client && (
               <p className="text-sm text-white/70 hidden sm:block">
-                Welcome, <span className="font-bold text-[#ff4d1c]">{client.name}</span>
+                Welcome, <span className="font-bold text-[#f5821f]">{client.name}</span>
               </p>
             )}
             <button
@@ -162,11 +162,11 @@ function ProjectsList() {
     <PortalShell client={data.client}>
       {/* Page header */}
       <div className="flex items-center gap-4 mb-6">
-        <span className="w-14 h-14 rounded-2xl bg-[#0a1a2f] flex items-center justify-center shrink-0">
-          <Briefcase className="w-6 h-6 text-[#ff4d1c]" />
+        <span className="w-14 h-14 rounded-2xl bg-[#0b3c82] flex items-center justify-center shrink-0">
+          <Briefcase className="w-6 h-6 text-[#f5821f]" />
         </span>
         <div>
-          <h1 className="text-2xl font-black text-[#0a1a2f] leading-tight">Your Projects</h1>
+          <h1 className="text-2xl font-black text-[#0b3c82] leading-tight">Your Projects</h1>
           <p className="text-sm text-gray-400">
             {data.projects.length === 0
               ? "No projects have been assigned to your account yet."
@@ -180,7 +180,7 @@ function ProjectsList() {
           <Link
             key={p.id}
             to={`/projects/${p.id}`}
-            className="block bg-white rounded-2xl border border-gray-100 hover:border-[#ff4d1c] hover:shadow-lg hover:shadow-[#ff4d1c]/10 transition-all p-5"
+            className="block bg-white rounded-2xl border border-gray-100 hover:border-[#f5821f] hover:shadow-lg hover:shadow-[#f5821f]/10 transition-all p-5"
           >
             <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
               <div className="flex items-start gap-4 min-w-0">
@@ -188,7 +188,7 @@ function ProjectsList() {
                   <Sun className="w-6 h-6 text-emerald-600" />
                 </span>
                 <div className="min-w-0">
-                  <h2 className="text-lg font-black text-[#0a1a2f] leading-snug">{p.title}</h2>
+                  <h2 className="text-lg font-black text-[#0b3c82] leading-snug">{p.title}</h2>
                   <p className="text-xs text-gray-400 mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
                     {p.location && <span className="inline-flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" />{p.location}</span>}
                     {p.start_date && (
@@ -206,7 +206,7 @@ function ProjectsList() {
 
             <div className="flex items-center gap-3">
               <div className="flex-1"><ProgressBar value={p.total_progress} thick /></div>
-              <span className="text-base font-black text-[#0a1a2f] w-12 text-right">{p.total_progress}%</span>
+              <span className="text-base font-black text-[#0b3c82] w-12 text-right">{p.total_progress}%</span>
               <span className="w-9 h-9 rounded-full bg-gray-50 border border-gray-100 flex items-center justify-center shrink-0">
                 <ChevronRight className="w-4 h-4 text-gray-400" />
               </span>
@@ -214,7 +214,7 @@ function ProjectsList() {
 
             {p.ticker.length > 0 && (
               <p className="text-[11px] text-gray-400 truncate mt-3">
-                <Megaphone className="w-3 h-3 inline-block mr-1.5 text-[#0a1a2f]" />
+                <Megaphone className="w-3 h-3 inline-block mr-1.5 text-[#0b3c82]" />
                 {p.ticker[0]}
               </p>
             )}
@@ -247,7 +247,7 @@ function ProjectDetail() {
     return (
       <PortalShell client={client}>
         <p className="text-sm font-bold text-red-500 py-10 text-center">{error}</p>
-        <button onClick={() => navigate("/")} className="mx-auto block text-sm font-bold text-[#0a1a2f] underline">
+        <button onClick={() => navigate("/")} className="mx-auto block text-sm font-bold text-[#0b3c82] underline">
           Back to your projects
         </button>
       </PortalShell>
@@ -263,7 +263,7 @@ function ProjectDetail() {
 
   return (
     <PortalShell client={client}>
-      <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-800 hover:text-[#0a1a2f] mb-5">
+      <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-800 hover:text-[#0b3c82] mb-5">
         <ArrowLeft className="w-4 h-4" /> All projects
       </Link>
 
@@ -274,7 +274,7 @@ function ProjectDetail() {
             <Sun className="w-7 h-7 text-emerald-600" />
           </span>
           <div className="min-w-0">
-            <h1 className="text-2xl font-black text-[#0a1a2f] leading-snug">{project.title}</h1>
+            <h1 className="text-2xl font-black text-[#0b3c82] leading-snug">{project.title}</h1>
             <p className="text-sm text-gray-400 mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
               {project.location && (
                 <span className="inline-flex items-center gap-1.5"><MapPin className="w-4 h-4" />{project.location}</span>
@@ -299,7 +299,7 @@ function ProjectDetail() {
         <div className="bg-white rounded-2xl border border-gray-100 border-l-4 border-l-emerald-500 p-6">
           <div className="flex flex-wrap items-center gap-6">
             <div className="flex-1 min-w-[220px]">
-              <h2 className="text-lg font-black text-[#0a1a2f]">Overall Progress</h2>
+              <h2 className="text-lg font-black text-[#0b3c82]">Overall Progress</h2>
               <p className="text-sm text-gray-400 mt-1 mb-4">Track the overall progress of your project.</p>
               <ProgressBar value={project.total_progress} thick />
             </div>
@@ -317,7 +317,7 @@ function ProjectDetail() {
               <ClipboardList className="w-5 h-5 text-emerald-600" />
             </span>
             <div>
-              <h2 className="text-lg font-black text-[#0a1a2f]">Project Stages</h2>
+              <h2 className="text-lg font-black text-[#0b3c82]">Project Stages</h2>
               {project.stages.length === 0 && (
                 <p className="text-sm text-gray-400 mt-0.5">Stages will appear here once planning is complete.</p>
               )}
@@ -330,19 +330,19 @@ function ProjectDetail() {
               {project.stages.map((s, i) => (
                 <div key={s.id} className="flex gap-3.5">
                   <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shrink-0 mt-0.5 ${
-                    s.progress >= 100 ? "bg-emerald-500 text-white" : s.progress > 0 ? "bg-[#0a1a2f] text-[#ff4d1c]" : "bg-gray-100 text-gray-400"
+                    s.progress >= 100 ? "bg-emerald-500 text-white" : s.progress > 0 ? "bg-[#0b3c82] text-[#f5821f]" : "bg-gray-100 text-gray-400"
                   }`}>
                     {s.progress >= 100 ? <CircleCheck className="w-4 h-4" /> : i + 1}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <p className="text-sm font-bold text-[#0a1a2f]">
+                      <p className="text-sm font-bold text-[#0b3c82]">
                         {s.name}
                         <span className="ml-2 text-[10px] font-bold text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full align-middle">
                           {s.weight}% of project
                         </span>
                       </p>
-                      <span className="text-sm font-black text-[#0a1a2f]">{s.progress}%</span>
+                      <span className="text-sm font-black text-[#0b3c82]">{s.progress}%</span>
                     </div>
                     <ProgressBar value={s.progress} />
                     {s.note && <p className="text-[11px] text-gray-400 mt-1.5">{s.note}</p>}
@@ -378,7 +378,7 @@ function ProjectDetail() {
 
 const PortalLoader = () => (
   <div className="flex items-center justify-center min-h-screen bg-gray-50">
-    <div className="animate-spin w-8 h-8 border-4 border-[#ff4d1c] border-t-transparent rounded-full" />
+    <div className="animate-spin w-8 h-8 border-4 border-[#f5821f] border-t-transparent rounded-full" />
   </div>
 );
 

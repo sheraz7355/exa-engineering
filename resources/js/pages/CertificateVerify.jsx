@@ -26,7 +26,7 @@ export default function CertificateVerify({ certificate, found }) {
       {/* Brand header */}
       <header className="bg-dark-bg">
         <div className="max-w-3xl mx-auto px-6 py-5 flex items-center gap-3">
-          <span className="bg-white rounded-lg p-1.5"><ExaMark size={34} /></span>
+          <ExaMark size={48} tone="light" />
           <div>
             <p className="text-white font-black leading-tight">EXA ENGINEERING (PRIVATE) LIMITED</p>
             <p className="text-primary text-xs font-medium">Certificate Verification Portal</p>

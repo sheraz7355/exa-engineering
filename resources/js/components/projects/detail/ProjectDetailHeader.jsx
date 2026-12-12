@@ -19,14 +19,14 @@ export default function ProjectDetailHeader({ project }) {
           <div className="absolute bottom-0 left-0 backdrop-blur-xl bg-white/5 text-white px-6 py-4 rounded-tr-3xl flex flex-wrap gap-5 text-sm font-medium border-t border-r border-white/10">
             {project.tags.map((tag) => (
               <div key={tag.text} className="flex items-center gap-2">
-                <span className="text-[#ff8a52]">
+                <span className="text-[#ffa94d]">
                   <tag.icon className="w-4 h-4" />
                 </span>
                 <span>{tag.text}</span>
               </div>
             ))}
             <div className="flex items-center gap-2 border-l border-white/20 pl-5">
-              <Calendar className="w-4 h-4 text-[#ff8a52]" />
+              <Calendar className="w-4 h-4 text-[#ffa94d]" />
               <span>Completion: {project.completionDate}</span>
             </div>
           </div>
