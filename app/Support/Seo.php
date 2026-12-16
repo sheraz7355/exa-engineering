@@ -24,14 +24,11 @@ use Illuminate\Support\Str;
 class Seo
 {
     public const SITE_NAME   = 'EXA Engineering';
-    public const LEGAL_NAME  = 'Exa Engineering (Private) Limited';
+    public const LEGAL_NAME  = 'Exa Engineering (Pvt.) Ltd.';
     public const SITE_URL    = 'https://exaengineering.org';
     public const DEFAULT_IMG = '/og-image.jpg';
     public const LOGO        = '/brand-logos/android-chrome-512x512.png';
-    public const PHONE       = '+92-314-1444880';
-    public const PHONE_ALT   = '+92-314-1444880';
-    public const EMAIL       = 'info@exaengineering.com';
-    public const STREET      = '94-C J1, Johar Town Phase 2';
+    public const STREET      = '94-C J1, Phase 2, Johar Town';
     public const CITY        = 'Lahore';
     public const REGION      = 'Punjab';
     public const POSTAL      = '54000';
@@ -47,7 +44,7 @@ class Seo
      * tag and to seed page-level keyword lists. Kept human-readable so it never
      * reads as spam.
      */
-    public const GLOBAL_KEYWORDS = 'engineering firm Pakistan, engineering company Lahore, structural engineering, civil construction, road and bridge construction, underpass construction, building construction, EPC contractor Pakistan, engineering consulting, feasibility study, energy audit, Exa Engineering, EXA Engineering, solar engineering, utility-scale solar, industrial solar installation, solar company in Pakistan, solar panel installation, solar system installation, solar company Lahore, solar panels price in Pakistan, solar system price in Pakistan, residential solar, home solar system, commercial solar, industrial solar, agricultural solar, off grid solar system, on grid solar system, hybrid solar system, net metering Pakistan, solar net metering, solar financing, solar on installments, solar EMI, bank financed solar, power purchase agreement, PPA solar, rooftop solar, ground mounted solar, solar EPC, solar inverter, solar battery, lithium battery storage, solar panel, mono PERC solar panel, bifacial solar panel, K-Electric net metering, LESCO net metering, solar for factories, solar for mills, solar for homes, renewable energy Pakistan, clean energy, green energy Pakistan, MWp solar plant, KWp solar system, Trina Solar, JinkoSolar, LONGi, Canadian Solar, Huawei solar, GoodWe, Fronius, SMA, Voltronic, solar installation near me';
+    public const GLOBAL_KEYWORDS = 'EXA Engineering, Exa Engineering Pvt Ltd, solar energy company Pakistan, solar EPC Pakistan, solar engineering, industrial solar installation, solar for steel mills, cold storage solar, tube well solar, solar irrigation, solar maintenance, solar repair, solar company in Pakistan, solar panel installation, solar system installation, solar company Lahore, solar panels price in Pakistan, solar system price in Pakistan, residential solar, home solar system, commercial solar, industrial solar, agricultural solar, off grid solar system, on grid solar system, hybrid solar system, net metering Pakistan, solar net metering, solar financing, solar on installments, solar EMI, bank financed solar, power purchase agreement, PPA solar, rooftop solar, ground mounted solar, solar EPC, solar inverter, solar battery, lithium battery storage, solar panel, mono PERC solar panel, bifacial solar panel, K-Electric net metering, LESCO net metering, solar for factories, solar for mills, solar for homes, renewable energy Pakistan, clean energy, green energy Pakistan, MWp solar plant, KWp solar system, Trina Solar, JinkoSolar, LONGi, Canadian Solar, Huawei solar, Sungrow, Growatt, Inverex, INVT, Fronus, HT-SAAE, solar installation near me';
 
     /**
      * Human-readable service areas (drives areaServed schema + copy relevance).
@@ -100,7 +97,7 @@ class Seo
         if ($path === '' ? false : Str::is(['admin*', 'portal*', 'api/*', 'media*', 'verify/*'], $path)) {
             return static::finalize([
                 'title'       => static::title('EXA Engineering'),
-                'description' => 'Exa Engineering (Private) Limited — structural, civil-construction and solar engineering in Pakistan.',
+                'description' => 'Exa Engineering (Pvt.) Ltd. — solar energy solutions in Pakistan.',
                 'robots'      => 'noindex, nofollow',
                 'path'        => $path,
                 'schemas'     => [],
@@ -128,8 +125,8 @@ class Seo
     private static function home(): array
     {
         return static::finalize([
-            'title'       => 'EXA Engineering | Structural, Civil & Solar Engineering in Pakistan',
-            'description' => 'Exa Engineering (Private) Limited delivers structural, civil-construction and utility-scale solar engineering across Pakistan — roads, bridges, underpasses, buildings and megawatt solar arrays. 700+ projects and 150+ MW of solar delivered.',
+            'title'       => 'EXA Engineering | Solar Energy Solutions in Pakistan',
+            'description' => 'EXA Engineering designs, installs and maintains solar energy systems for homes, businesses, industry and agriculture across Pakistan. 100+ solar projects completed, including megawatt-scale industrial plants.',
             'keywords'    => static::GLOBAL_KEYWORDS,
             'path'        => '',
             'breadcrumbs' => [['Home', static::SITE_URL]],
@@ -144,11 +141,11 @@ class Seo
     private static function about(): array
     {
         return static::finalize([
-            'title'       => 'About EXA Engineering | Structural, Civil & Solar Engineering Firm',
-            'description' => 'Learn about Exa Engineering (Private) Limited — certified engineers behind 700+ projects and 150+ MW of solar across Pakistan, with data-driven design, independent peer review and on-site construction oversight.',
+            'title'       => 'About EXA Engineering | Solar Energy Company in Lahore, Pakistan',
+            'description' => 'Meet EXA Engineering: a trusted name in solar energy since 2019, with 100+ completed projects. Read our journey, our vision and mission, the Managing Director’s message, and meet the executive team.',
             'path'        => 'about',
             'breadcrumbs' => [['Home', static::SITE_URL], ['About', static::SITE_URL.'/about']],
-            'schemas'     => [static::organizationSchema(), static::breadcrumbSchema([
+            'schemas'     => [static::organizationSchema(), static::faqSchema(), static::breadcrumbSchema([
                 ['Home', static::SITE_URL], ['About', static::SITE_URL.'/about'],
             ])],
         ]);
@@ -157,13 +154,13 @@ class Seo
     private static function solutions(): array
     {
         return static::finalize([
-            'title'       => 'Engineering Solutions – Structural, Civil, Solar & Consulting | EXA Engineering',
-            'description' => 'Explore EXA Engineering’s practices in Pakistan: structural engineering, civil construction (roads, bridges, underpasses, buildings), solar and renewable energy, and engineering consulting — surveyed, modelled, peer-reviewed and overseen on site.',
+            'title'       => 'Solar Services – Residential, Industrial, Agricultural & Cold Storage | EXA Engineering',
+            'description' => 'EXA Engineering’s solar services in Pakistan: residential, commercial and industrial, agricultural and cold storage solar systems, plus professional maintenance and repair.',
             'path'        => 'solutions',
             'breadcrumbs' => [['Home', static::SITE_URL], ['Solutions', static::SITE_URL.'/solutions']],
             'schemas'     => array_merge(
                 static::serviceSchemas(),
-                [static::faqSchema(), static::breadcrumbSchema([
+                [static::breadcrumbSchema([
                     ['Home', static::SITE_URL], ['Solutions', static::SITE_URL.'/solutions'],
                 ])],
             ),
@@ -173,8 +170,8 @@ class Seo
     private static function solar(): array
     {
         return static::finalize([
-            'title'       => 'Solar Engineering – Industrial, Commercial & Utility-Scale PV | EXA Engineering',
-            'description' => 'EXA Engineering’s solar practice: industrial and utility-scale PV arrays, commercial rooftops, net metering and storage across Pakistan. 150+ MW delivered, with structural racking design, yield modelling, flexible financing and 24/7 monitoring.',
+            'title'       => 'Solar Systems – On-Grid, Hybrid & Off-Grid, Savings and Financing | EXA Engineering',
+            'description' => 'Compare on-grid, hybrid and off-grid solar systems in Pakistan, estimate your savings with our solar calculator, and see financing options from installments to bank-financed EMI and PPA.',
             'path'        => 'solar',
             'breadcrumbs' => [['Home', static::SITE_URL], ['Solar', static::SITE_URL.'/solar']],
             'schemas'     => [static::faqSchema(), static::breadcrumbSchema([
@@ -187,7 +184,7 @@ class Seo
     {
         return static::finalize([
             'title'       => 'Our Projects in Pakistan | EXA Engineering',
-            'description' => 'Browse EXA Engineering’s portfolio of delivered projects across Pakistan — industrial structures, rooftop and ground-mounted solar plants from KWp to multi-MWp for steel mills, flour mills, pharma, food industry and more. 700+ projects delivered.',
+            'description' => 'Browse EXA Engineering’s solar projects in Pakistan: plants from 500 kWp to 7 MWp for steel mills, food and beverage, flour mills, cold storage and schools. 100+ projects completed.',
             'path'        => 'projects',
             'breadcrumbs' => [['Home', static::SITE_URL], ['Projects', static::SITE_URL.'/projects']],
             'schemas'     => [static::projectsItemListSchema(), static::breadcrumbSchema([
@@ -200,7 +197,7 @@ class Seo
     {
         return static::finalize([
             'title'       => 'Contact EXA Engineering | Request a Consultation in Lahore, Pakistan',
-            'description' => 'Contact EXA Engineering for a consultation on your structural, civil or solar project. Call +92 314 1444880, email info@exaengineering.com or visit 94-C J1, Johar Town, Lahore.',
+            'description' => 'Contact EXA Engineering to plan your solar system. Call '.static::company('phone').', email '.static::company('email').' or visit '.static::company('address').'.',
             'path'        => 'contact',
             'breadcrumbs' => [['Home', static::SITE_URL], ['Contact', static::SITE_URL.'/contact']],
             'schemas'     => [static::localBusinessSchema(), static::breadcrumbSchema([
@@ -213,7 +210,7 @@ class Seo
     {
         return static::finalize([
             'title'       => 'Solar Store – Buy Solar Panels, Inverters & Batteries in Pakistan | EXA Engineering',
-            'description' => 'Shop genuine solar products at EXA Engineering: solar panels, inverters, lithium batteries and complete solar systems from Trina, JinkoSolar, LONGi, Canadian Solar, Huawei and GoodWe. Best solar prices in Pakistan with warranty.',
+            'description' => 'Shop genuine solar products at EXA Engineering: solar panels, inverters, lithium batteries and complete solar systems from Trina, JinkoSolar, LONGi, Canadian Solar and Huawei. Best solar prices in Pakistan with warranty.',
             'path'        => 'store',
             'breadcrumbs' => [['Home', static::SITE_URL], ['Store', static::SITE_URL.'/store']],
             'schemas'     => [static::storeSchema(), static::breadcrumbSchema([
@@ -233,7 +230,7 @@ class Seo
         $loc     = $project->location ? " in {$project->location}" : '';
         $title   = "{$project->title}{$loc} | EXA Engineering Project";
         $desc    = $project->description
-            ?: "See how EXA Engineering designed, built and commissioned the {$project->title} project{$loc}, engineered to spec and delivered with on-site oversight in Pakistan.";
+            ?: "See how EXA Engineering designed, installed and commissioned the {$project->title} solar project{$loc}.";
         $image   = static::absoluteImage($project->img);
 
         return static::finalize([
@@ -263,7 +260,7 @@ class Seo
         $post = static::BLOG[$slug] ?? null;
 
         $title = $post['title'] ?? Str::headline($slug);
-        $desc  = $post['description'] ?? 'Engineering insights, guides and project stories from EXA Engineering.';
+        $desc  = $post['description'] ?? 'Solar guides and project stories from EXA Engineering.';
 
         return static::finalize([
             'title'       => "{$title} | EXA Insights",
@@ -300,24 +297,23 @@ class Seo
             'url'         => static::SITE_URL,
             'logo'        => static::SITE_URL.static::LOGO,
             'image'       => static::SITE_URL.static::DEFAULT_IMG,
-            'description' => 'Broad-spectrum engineering firm delivering structural, civil-construction and renewable-energy projects across Pakistan — 700+ projects and 150+ MW of solar delivered across nine industry sectors.',
-            'telephone'   => static::PHONE,
-            'email'       => static::EMAIL,
+            'description' => 'Solar energy company designing, installing, commissioning and maintaining solar systems for residential, commercial, industrial and agricultural clients across Pakistan, with 100+ projects completed.',
+            'telephone'   => static::company('phone'),
+            'email'       => static::company('email'),
             'foundingLocation' => static::CITY.', Pakistan',
             'address'     => static::addressSchema(),
             'areaServed'  => static::SERVICE_AREAS,
             'contactPoint' => [
                 '@type'             => 'ContactPoint',
-                'telephone'         => static::PHONE,
+                'telephone'         => static::company('phone'),
                 'contactType'       => 'sales',
                 'areaServed'        => 'PK',
                 'availableLanguage' => ['en', 'ur'],
             ],
-            'sameAs' => [
-                'https://www.facebook.com/exaengineering',
-                'https://www.linkedin.com/company/exa-engineering',
-                'https://twitter.com/exaengineering',
-            ],
+            'sameAs' => array_values(array_filter(array_map(
+                fn (string $network) => static::company($network),
+                ['facebook', 'linkedin', 'twitter', 'instagram', 'youtube', 'tiktok'],
+            ))),
         ];
     }
 
@@ -325,14 +321,14 @@ class Seo
     {
         return [
             '@context'   => 'https://schema.org',
-            '@type'      => ['LocalBusiness', 'GeneralContractor'],
+            '@type'      => ['LocalBusiness', 'HomeAndConstructionBusiness'],
             '@id'        => static::SITE_URL.'/#localbusiness',
             'name'       => static::LEGAL_NAME,
             'image'      => static::SITE_URL.static::DEFAULT_IMG,
             'logo'       => static::SITE_URL.static::LOGO,
             'url'        => static::SITE_URL,
-            'telephone'  => static::PHONE,
-            'email'      => static::EMAIL,
+            'telephone'  => static::company('phone'),
+            'email'      => static::company('email'),
             'priceRange' => '$$',
             'currenciesAccepted' => 'PKR',
             'address'    => static::addressSchema(),
@@ -374,42 +370,27 @@ class Seo
 
     private static function serviceSchemas(): array
     {
-        $services = [
-            ['Structural Engineering', 'Buildings and load-bearing structures analysed against live seismic, wind and load models, with independent peer review before sign-off.'],
-            ['Civil Construction', 'Roads, bridges and underpasses delivered from geotechnical survey through construction oversight and as-built sign-off.'],
-            ['Solar & Renewable Energy', 'Industrial and utility-scale photovoltaic arrays with grid-tied integration, net metering and 24/7 performance monitoring.'],
-            ['Engineering Consulting', 'Feasibility studies, energy audits and risk-management protocols, with every deliverable peer-reviewed.'],
-        ];
-
         return array_map(fn ($s) => [
             '@context'    => 'https://schema.org',
             '@type'       => 'Service',
-            'serviceType' => $s[0],
-            'name'        => $s[0],
-            'description' => $s[1],
+            'serviceType' => $s['title'],
+            'name'        => $s['title'],
+            'description' => $s['desc'],
             'provider'    => ['@id' => static::SITE_URL.'/#organization'],
             'areaServed'  => static::SERVICE_AREAS,
-        ], $services);
+        ], SiteContent::section('services')['items']);
     }
 
     private static function faqSchema(): array
     {
-        $faqs = [
-            ['Which disciplines does EXA Engineering cover?', 'Structural and civil construction — roads, bridges, underpasses and buildings — alongside industrial and utility-scale solar, plus engineering consulting.'],
-            ['What project sizes do you take on?', 'From single-structure feasibility studies to megawatt-scale solar fields. Every engagement gets the same peer-review process regardless of size.'],
-            ['Do you provide construction-phase oversight?', 'Yes. A field engineer stays on site through commissioning, with regular as-built reconciliation against the approved model.'],
-            ['Do you handle net metering?', 'Yes. EXA Engineering handles net-metering applications and interconnection studies end-to-end for residential, commercial and industrial systems.'],
-            ['Can I finance a solar system?', 'Yes. EXA Engineering offers self-finance, monthly installments, bank-financed EMI plans and zero-investment Power Purchase Agreements.'],
-        ];
-
         return [
             '@context'   => 'https://schema.org',
             '@type'      => 'FAQPage',
             'mainEntity' => array_map(fn ($f) => [
                 '@type'          => 'Question',
-                'name'           => $f[0],
-                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]],
-            ], $faqs),
+                'name'           => $f['question'],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['answer']],
+            ], SiteContent::section('faq')['items']),
         ];
     }
 
@@ -421,7 +402,7 @@ class Seo
             'name'       => 'EXA Engineering Solar Store',
             'url'        => static::SITE_URL.'/store',
             'image'      => static::SITE_URL.static::DEFAULT_IMG,
-            'telephone'  => static::PHONE,
+            'telephone'  => static::company('phone'),
             'priceRange' => '$$',
             'address'    => static::addressSchema(),
             'department' => ['Solar Panels', 'Solar Inverters', 'Solar Batteries', 'Complete Solar Systems'],
@@ -574,6 +555,12 @@ class Seo
         }
 
         return static::SITE_URL.'/'.ltrim($img, '/');
+    }
+
+    /** Contact details as edited in Admin > Website Pages. */
+    private static function company(string $field): string
+    {
+        return SiteContent::section('company')[$field];
     }
 
     private static function title(string $t): string

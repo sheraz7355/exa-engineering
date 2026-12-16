@@ -1,11 +1,10 @@
 import FAQAccordion from "./FAQAccordion";
 import FAQContactCard from "./FAQContactCard";
+import useContent from "../../lib/useContent";
 
-export default function FAQSection({
-  items,
-  title = "Everything You Need to Know",
-  intro = "From disciplines and project sizes to oversight and aftercare, find the key answers in one place.",
-}) {
+export default function FAQSection() {
+  const { title, intro, items } = useContent("faq");
+
   return (
     <section className="py-20 max-w-7xl mx-auto px-6">
       <div className="grid lg:grid-cols-3 gap-12">

@@ -2,7 +2,7 @@
 export default function SectionBadge({ children, tone = "light", className = "" }) {
   const tones = {
     light: "border-[#0b3c82] text-[#0b3c82]",
-    dark: "border-primary/50 bg-white/5 text-primary backdrop-blur-sm",
+    dark: "border-primary/50 bg-white/5 text-primary",
   };
   return (
     <span

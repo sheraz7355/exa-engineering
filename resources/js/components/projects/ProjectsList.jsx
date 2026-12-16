@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useProjects } from "../../data/projectsData";
 import ProjectCard from "./ProjectCard";
+import useContent from "../../lib/useContent";
 import SectionBadge from "../shared/SectionBadge";
 
 const FILTERS = ["All", "Completed", "Ongoing"];
@@ -10,6 +11,7 @@ const statusOf = (project) =>
 
 export default function ProjectsList() {
   const projects = useProjects();
+  const { listBadge, listTitle, listIntro } = useContent("portfolio");
   const [filter, setFilter] = useState("All");
 
   const counts = useMemo(
@@ -29,37 +31,36 @@ export default function ProjectsList() {
         {/* ── Header ── */}
         <div className="mb-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <SectionBadge className="mb-6 !border-gray-300 !text-gray-500">Our Projects</SectionBadge>
+            <SectionBadge className="mb-6 !border-gray-300 !text-gray-500">{listBadge}</SectionBadge>
             <h2 className="text-4xl md:text-5xl font-extrabold text-[#072b61] leading-tight max-w-2xl mb-5 tracking-tight slide-from-left">
-              Engineering Landmarks Across Pakistan
+              {listTitle}
             </h2>
             <p className="max-w-3xl text-base leading-relaxed text-gray-500 animate-fade-in-up-delay-1">
-              <strong className="font-bold text-[#072b61]">EXA Engineering</strong> has
-              successfully delivered 700+ projects across Pakistan. Our portfolio
-              spans industrial structures, ground-mounted and rooftop solar plants,
-              and megawatt-scale arrays, with projects in pipeline over 100 MWp.
+              {listIntro}
             </p>
           </div>
 
-          {/* Status filter */}
-          <div role="group" aria-label="Filter projects by status" className="flex w-max shrink-0 gap-1 rounded-full bg-light-bg p-1.5">
-            {FILTERS.map((f) => (
-              <button
-                key={f}
-                type="button"
-                aria-pressed={filter === f}
-                onClick={() => setFilter(f)}
-                className={`rounded-full px-4 py-2 text-sm font-bold transition-colors sm:px-5 ${
-                  filter === f ? "bg-dark-bg text-white shadow" : "text-dark-bg/70 hover:text-dark-bg"
-                }`}
-              >
-                {f}
-                <span className={`ml-1.5 text-xs ${filter === f ? "text-primary" : "text-dark-bg/40"}`}>
-                  {counts[f]}
-                </span>
-              </button>
-            ))}
-          </div>
+          {/* Status filter, only when there is more than one status to pick from */}
+          {counts.Completed > 0 && counts.Ongoing > 0 && (
+            <div role="group" aria-label="Filter projects by status" className="flex w-max shrink-0 gap-1 rounded-full bg-light-bg p-1.5">
+              {FILTERS.map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  aria-pressed={filter === f}
+                  onClick={() => setFilter(f)}
+                  className={`rounded-full px-4 py-2 text-sm font-bold transition-colors sm:px-5 ${
+                    filter === f ? "bg-dark-bg text-white shadow" : "text-dark-bg/70 hover:text-dark-bg"
+                  }`}
+                >
+                  {f}
+                  <span className={`ml-1.5 text-xs ${filter === f ? "text-primary" : "text-dark-bg/40"}`}>
+                    {counts[f]}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* ── 2-column project grid ── */}

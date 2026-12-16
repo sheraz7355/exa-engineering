@@ -48,12 +48,12 @@ export default function Blog() {
           <h2
             className={`text-4xl md:text-5xl font-extrabold mt-6 mb-4 text-dark-bg tracking-tight leading-tight ${isVisible ? 'slide-from-left' : 'slide-from-left-init'}`}
           >
-            Engineering Insights, Real Impact
+            Solar Insights, Real Impact
           </h2>
           <p
             className={`text-gray-600 max-w-xl font-light text-base md:text-lg ${isVisible ? 'animate-fade-in-up-delay-1' : 'animate-fade-in-up-init'}`}
           >
-            Real projects, engineering know-how, and practical guidance from
+            Real projects, solar know-how, and practical guidance from
             the <strong className="text-dark-bg">EXA Engineering</strong> team
             building across Pakistan.
           </p>

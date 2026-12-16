@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Quote, ArrowLeft, ArrowRight, Building2 } from "lucide-react";
-import { testimonials } from "../../data/companyData";
+import useContent from "../../lib/useContent";
 import SectionBadge from "../shared/SectionBadge";
 
 const ROTATE_MS = 7000;
 
 export default function Testimonials() {
+  const { badge, title, intro, image, items: testimonials } = useContent("testimonials");
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const count = testimonials.length;
@@ -19,6 +20,8 @@ export default function Testimonials() {
     return () => clearInterval(id);
   }, [paused, count]);
 
+  if (count === 0) return null;
+
   const go = (dir) => setIndex((i) => (i + dir + count) % count);
 
   return (
@@ -27,19 +30,19 @@ export default function Testimonials() {
 
         {/* Left: Standard Image */}
         <div className="relative w-full h-[360px] sm:h-[460px] lg:h-[650px] rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden drop-shadow-xl">
-          <img src="/images/solar-team-install.webp" alt="EXA engineering team on site" loading="lazy" className="w-full h-full object-cover" />
+          <img decoding="async" src={image} alt="EXA engineering team on site" loading="lazy" className="w-full h-full object-cover" />
         </div>
 
         {/* Right: Content & Testimonial Card */}
         <div className="flex flex-col pt-4 lg:pr-6">
-          <SectionBadge className="mb-6 !border-gray-500 !text-gray-600">Powered by Trust and Results</SectionBadge>
+          <SectionBadge className="mb-6 !border-gray-500 !text-gray-600">{badge}</SectionBadge>
 
           <h2 className="text-4xl lg:text-[3.5rem] font-black text-[#050505] leading-[1.05] tracking-tight mb-6">
-            What Our Clients Say Matters
+            {title}
           </h2>
 
           <p className="text-gray-600 text-[17px] leading-relaxed mb-12 pr-4">
-            Every <strong className="text-black font-bold">EXA Engineering</strong> client relationship reflects the rigour behind our work. Their voices aren't just validation, they're the standard we hold every structure and every array to.
+            {intro}
           </p>
 
           <div
@@ -87,7 +90,7 @@ export default function Testimonials() {
             <div className="flex items-center gap-2" role="tablist" aria-label="Choose testimonial">
               {testimonials.map((t, i) => (
                 <button
-                  key={t.role}
+                  key={`${t.role}-${i}`}
                   type="button"
                   role="tab"
                   aria-selected={i === index}

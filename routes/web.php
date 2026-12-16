@@ -12,6 +12,7 @@ use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\InquiryController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\ContentController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\ProductImportExportController;
 use App\Http\Controllers\CrmController;
@@ -135,6 +136,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/api/inquiries/{inquiry}', [InquiryController::class, 'destroy'])->name('api.inquiries.destroy');
     Route::get('/api/settings', [SettingController::class, 'index'])->name('api.settings.index');
     Route::put('/api/settings', [SettingController::class, 'update'])->name('api.settings.update');
+    Route::get('/api/content', [ContentController::class, 'index'])->name('api.content.index');
+    Route::put('/api/content/{section}', [ContentController::class, 'update'])->name('api.content.update');
     Route::get('/api/analytics/store', [AnalyticsController::class, 'store'])->name('api.analytics.store');
 
     // Products API

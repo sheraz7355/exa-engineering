@@ -1,13 +1,20 @@
 import { Link } from "@inertiajs/react";
-import { Building2, Construction, SolarPanel, DraftingCompass, ArrowUpRight } from "lucide-react";
-import { serviceOfferings } from "../../data/companyData";
+import { ArrowUpRight } from "lucide-react";
+import useContent from "../../lib/useContent";
+import { contentIcon } from "../../lib/contentIcons";
 import useScrollAnimation from '../../lib/useScrollAnimation';
 import AnimatedCounter from "../ui/AnimatedCounter";
 
-const icons = [Building2, Construction, SolarPanel, DraftingCompass];
-const hrefs = ["/solutions", "/solutions", "/solar", "/solutions"];
+/** Rows of three on a six-column grid; a leftover pair or single fills its row. */
+function cardSpan(index, count) {
+  const rest = count % 3;
+  if (rest === 1 && index === count - 1) return "md:col-span-2 lg:col-span-6";
+  if (rest === 2 && index >= count - 2) return "lg:col-span-3";
+  return "lg:col-span-2";
+}
 
 export default function Services() {
+  const { badge, title, intro, stats, items } = useContent("services");
   const [sectionRef, isVisible] = useScrollAnimation();
 
   return (
@@ -18,63 +25,51 @@ export default function Services() {
         <div className="flex flex-col lg:flex-row justify-between  gap-10 sm:gap-12 mb-13">
           <div className="max-w-2xl overflow-hidden">
             <div className="border border-[#0b3c82] rounded-full px-5 py-1.5 w-max mb-6">
-              <span className="text-[#0b3c82] text-sm font-medium tracking-wide">Our Capabilities</span>
+              <span className="text-[#0b3c82] text-sm font-medium tracking-wide">{badge}</span>
             </div>
             <h2
               className={`text-4xl md:text-5xl lg:text-[48px] font-bold text-text-main leading-[1.1] tracking-tight ${isVisible ? 'slide-from-left' : 'slide-from-left-init'}`}
             >
-              Complete Engineering for Every Sector
+              {title}
             </h2>
             <p
               className={`text-text-muted mt-6 text-lg leading-relaxed ${isVisible ? 'animate-fade-in-up-delay-3' : 'animate-fade-in-up-init'}`}
             >
-              At <strong className="text-dark-bg">EXA Engineering</strong>, we survey, model, build, and oversee structural, civil, and solar projects for industry, business, and the public, engineered against real loads and peer-reviewed at every stage.
+              {intro}
             </p>
           </div>
           
-             {/* Stats */}
+          {/* Stats */}
           <div className="flex items-end lg:self-end gap-8 sm:gap-12 lg:gap-14">
-
-            <div className="flex flex-col basis-auto ">
-              <div className="text-[2.5rem] sm:text-[48px] tracking-[-3px] sm:tracking-[-4px] font-extrabold  text-[#0b3c82]">
-                <AnimatedCounter value="150+" enabled={isVisible} />
+            {stats.slice(0, 2).map((stat, i) => (
+              <div
+                key={i}
+                className={`flex flex-col gap-2.5 ${i > 0 ? "border-l border-gray-300 pl-8 sm:pl-12 lg:pl-14" : ""}`}
+              >
+                <AnimatedCounter
+                  value={stat.value}
+                  enabled={isVisible}
+                  className="whitespace-nowrap text-[2.5rem] font-extrabold leading-none tracking-[-2px] text-dark-bg sm:text-[48px]"
+                />
+                <span className="whitespace-pre-line text-[18px] font-bold leading-5 tracking-tighter text-dark-bg sm:text-[22px] sm:leading-6">
+                  {stat.label}
+                </span>
               </div>
-
-              <div className="text-[18px] sm:text-[22px] tracking-tighter leading-5 font-bold text-[#0b3c82]">
-                Megawatts
-                <br />
-                Delivered
-              </div>
-            </div>
-
-            <div className="w-px h-24 sm:h-32 bg-gray-300" />
-
-            <div className="flex flex-col basis-auto gap-2.5">
-              <div className="text-[2.5rem] sm:text-[48px] tracking-[-2px] font-extrabold  text-[#0b3c82]">
-                <AnimatedCounter value="700+" enabled={isVisible} />
-              </div>
-
-              <div className="text-[18px] sm:text-[22px] tracking-tighter leading-5 font-bold text-[#0b3c82]">
-                Projects
-                <br />
-                Delivered
-              </div>
-            </div>
-
+            ))}
           </div>
         </div>
 
-        {/* 4 Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {serviceOfferings.map((service, idx) => {
-            const Icon = icons[idx];
+        {/* Service cards */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
+          {items.map((service, idx) => {
+            const Icon = contentIcon(service.icon);
             const isDark = idx === 1; 
             
             return (
               <Link
                 key={idx}
-                href={hrefs[idx]}
-                className={`group px-7.5 py-10 rounded-[2rem] flex flex-col justify-between gap-8 min-h-[253px] shadow-xl hover:-translate-y-2 transition-transform duration-300 ${isDark ? 'bg-dark-bg text-white' : 'bg-sky-soft text-dark-bg ring-1 ring-sky/40'}`}
+                href="/solutions"
+                className={`group ${cardSpan(idx, items.length)} px-7.5 py-10 rounded-[2rem] flex flex-col justify-between gap-8 min-h-[253px] shadow-xl hover:-translate-y-2 transition-transform duration-300 ${isDark ? 'bg-dark-bg text-white' : 'bg-sky-soft text-dark-bg ring-1 ring-sky/40'}`}
               >
                 <div className="flex items-center justify-between">
                   <Icon className="w-7 h-7 text-primary" />
@@ -82,7 +77,7 @@ export default function Services() {
                 </div>
                 <div>
                   <h3 className="text-[1.35rem] font-extrabold mb-4 leading-tight tracking-tight">{service.title}</h3>
-                  <p className={`text-sm leading-tight  ${isDark ? 'text-gray-400 font-light' : 'text-dark-bg/90 font-medium'}`}>
+                  <p className={`text-sm leading-relaxed ${isDark ? 'text-gray-300' : 'text-dark-bg/90 font-medium'}`}>
                     {service.desc}
                   </p>
                 </div>

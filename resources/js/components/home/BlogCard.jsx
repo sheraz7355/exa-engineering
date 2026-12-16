@@ -15,7 +15,7 @@ export default function BlogCard({ title, img, category, date, readTime, excerpt
           {category}
         </span>
         
-        <img 
+        <img loading="lazy" decoding="async" 
           src={img} 
           className="w-full h-full object-cover transform group-hover:scale-[1.04] transition-transform duration-700 ease-out" 
           alt={title} 
@@ -49,7 +49,7 @@ export default function BlogCard({ title, img, category, date, readTime, excerpt
           {/* Snippet Description */}
           <p className="text-gray-400 text-sm font-light leading-relaxed mb-6 line-clamp-3">
             {excerpt ??
-              "Insights on structural design, solar engineering, and project delivery from the EXA Engineering team."}
+              "Solar guides and project stories from the EXA Engineering team."}
           </p>
         </div>
 

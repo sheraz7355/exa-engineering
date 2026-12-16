@@ -1,7 +1,7 @@
 import { MapPin, Mail, Phone, ArrowUpRight } from "lucide-react";
 import { Link } from "@inertiajs/react";
 import { ExaMark } from "./brand/ExaLogo";
-import { company, socials } from "../data/companyData";
+import useContent, { useCompany } from "../lib/useContent";
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -13,24 +13,27 @@ const quickLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-const services = [
-  { label: "Structural Engineering", href: "/solutions" },
-  { label: "Civil Construction", href: "/solutions" },
-  { label: "Solar & Renewable Energy", href: "/solar" },
-  { label: "Engineering Consulting", href: "/solutions" },
-  { label: "Solar Financing", href: "/solar#financing" },
-];
-
-const socialLinks = [
-  { label: "fb", name: "Facebook", href: socials.facebook },
-  { label: "in", name: "LinkedIn", href: socials.linkedin },
-  { label: "x", name: "X (Twitter)", href: socials.twitter },
+const SOCIALS = [
+  { key: "facebook", label: "fb", name: "Facebook" },
+  { key: "linkedin", label: "in", name: "LinkedIn" },
+  { key: "twitter", label: "x", name: "X (Twitter)" },
+  { key: "instagram", label: "ig", name: "Instagram" },
+  { key: "youtube", label: "yt", name: "YouTube" },
+  { key: "tiktok", label: "tt", name: "TikTok" },
 ];
 
 const linkClass =
   "text-gray-400 hover:text-primary transition-colors text-sm flex items-center gap-2";
 
 export default function Footer() {
+  const company = useCompany();
+  const { items } = useContent("services");
+  const socialLinks = SOCIALS.filter((s) => company[s.key]);
+  const services = [
+    ...items.map((item) => ({ label: item.title, href: "/solutions" })),
+    { label: "Solar Financing", href: "/solar#financing" },
+  ];
+
   return (
     <footer className="bg-[#0b3c82] text-white pt-24 pb-8 mt-20 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-1 bg-primary"></div>
@@ -48,14 +51,13 @@ export default function Footer() {
               {company.tagline}
             </p>
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
-              Structural, civil-construction, and solar engineering across Pakistan.
-              Roads, bridges, buildings, and megawatt arrays, engineered to spec.
+              {company.footerText}
             </p>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-4">
               {socialLinks.map((s) => (
                 <a
                   key={s.name}
-                  href={s.href}
+                  href={company[s.key]}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`EXA Engineering on ${s.name}`}
@@ -105,8 +107,8 @@ export default function Footer() {
                 </div>
                 <div>
                   <p className="text-sm text-gray-400 font-semibold mb-1">Head Office</p>
-                  <a href={socials.map} target="_blank" rel="noopener noreferrer" className="text-sm text-gray-300 hover:text-primary transition-colors">
-                    94-C J1, Johar Town Phase 2, Lahore
+                  <a href={company.mapUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-gray-300 hover:text-primary transition-colors">
+                    {company.address}
                   </a>
                 </div>
               </li>
@@ -116,7 +118,7 @@ export default function Footer() {
                 </div>
                 <div>
                   <p className="text-sm text-gray-400 font-semibold mb-1">Email</p>
-                  <a href={`mailto:${company.email}`} className="text-sm text-gray-300 hover:text-primary transition-colors">
+                  <a href={company.emailHref} className="text-sm text-gray-300 hover:text-primary transition-colors">
                     {company.email}
                   </a>
                 </div>
@@ -127,7 +129,7 @@ export default function Footer() {
                 </div>
                 <div>
                   <p className="text-sm text-gray-400 font-semibold mb-1">Phone &amp; WhatsApp</p>
-                  <a href="tel:+923141444880" className="text-sm text-gray-300 hover:text-primary transition-colors">
+                  <a href={company.phoneHref} className="text-sm text-gray-300 hover:text-primary transition-colors">
                     {company.phone}
                   </a>
                 </div>
@@ -138,7 +140,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
-          <p>&copy; {new Date().getFullYear()} {company.name}. All Rights Reserved.</p>
+          <p>&copy; {new Date().getFullYear()} {company.name.replace(/\.$/, "")}. All Rights Reserved.</p>
           <Link href="/contact" className="inline-flex items-center gap-1.5 font-medium text-gray-400 hover:text-primary transition-colors">
             Request a consultation <ArrowUpRight className="h-4 w-4" />
           </Link>

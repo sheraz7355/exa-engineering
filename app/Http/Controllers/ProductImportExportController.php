@@ -401,12 +401,13 @@ class ProductImportExportController extends Controller
 
         if ($request->query('format') === 'pdf') {
             $pdf = Pdf::loadView('exports.products-pdf', [
+                'company' => \App\Support\SiteContent::section('company'),
                 'products' => $products,
                 'generatedAt' => now(),
                 'filters' => array_filter($request->only(['q', 'category', 'brand', 'phase', 'kw_min', 'kw_max', 'price_min', 'price_max'])),
             ])->setPaper('a4', 'landscape');
 
-            return $pdf->download("seb-solar-products-{$stamp}.pdf");
+            return $pdf->download("exa-solar-products-{$stamp}.pdf");
         }
 
         $spreadsheet = new Spreadsheet;
@@ -437,7 +438,7 @@ class ProductImportExportController extends Controller
             ->getStartColor()->setRGB('D4FF00');
         $sheet->freezePane('A2');
 
-        return $this->downloadSpreadsheet($spreadsheet, "seb-solar-products-{$stamp}.xlsx");
+        return $this->downloadSpreadsheet($spreadsheet, "exa-solar-products-{$stamp}.xlsx");
     }
 
     // ---- helpers ----

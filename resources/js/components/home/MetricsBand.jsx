@@ -1,13 +1,12 @@
-import { metrics as companyMetrics } from "../../data/companyData";
+import useContent from "../../lib/useContent";
 import useScrollAnimation from "../../lib/useScrollAnimation";
 import AnimatedCounter from "../ui/AnimatedCounter";
 import SectionBadge from "../shared/SectionBadge";
 
-export default function MetricsBand({
-  badge = "By the Numbers",
-  title = "A Track Record You Can Measure",
-  metrics = companyMetrics,
-}) {
+export default function MetricsBand(props) {
+  const copy = useContent("metrics");
+  const { badge = copy.badge, title = copy.title } = props;
+  const metrics = copy.items;
   const [ref, visible] = useScrollAnimation({ threshold: 0.25 });
 
   return (
@@ -17,7 +16,7 @@ export default function MetricsBand({
         className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-dark-bg px-6 py-12 text-white sm:rounded-[3rem] sm:px-12 sm:py-16"
       >
         <div aria-hidden className="blueprint-grid pointer-events-none absolute inset-0 opacity-[0.12]" />
-        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/20 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-primary)_28%,transparent),transparent)]" />
 
         <div className="relative z-10">
           <div className="max-w-xl overflow-hidden">
@@ -29,10 +28,10 @@ export default function MetricsBand({
             </h2>
           </div>
 
-          <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/15 pt-10 lg:grid-cols-4 lg:gap-x-0">
+          <dl className={`mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/15 pt-10 lg:gap-x-0 ${metrics.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
             {metrics.map((m, i) => (
               <div
-                key={m.label}
+                key={`${m.label}-${i}`}
                 className={`flex flex-col gap-2 ${i > 0 ? "lg:border-l lg:border-white/15 lg:pl-8" : ""} lg:pr-6`}
               >
                 <dt className="order-2 text-sm font-medium leading-snug text-white/75">{m.label}</dt>

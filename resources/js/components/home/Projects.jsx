@@ -2,9 +2,11 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@inertiajs/react";
 import { useProjects } from "../../data/projectsData";
+import useContent from "../../lib/useContent";
 
 export default function Projects() {
   const projects = useProjects();
+  const { listBadge, listTitle } = useContent("portfolio");
   const [visible, setVisible] = useState(false);
   const headingRef = useRef(null);
 
@@ -28,7 +30,7 @@ export default function Projects() {
     <section className="relative py-16 sm:py-24 overflow-hidden text-white rounded-none sm:rounded-[3rem] sm:mx-6 my-10">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
-        <img src="/background.webp" alt="" className="w-full h-full object-cover" />
+        <img loading="lazy" decoding="async" src="/background.webp" alt="" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-[#0b3c82]/70" />
       </div>
 
@@ -36,15 +38,15 @@ export default function Projects() {
         
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16">
           <div ref={headingRef} className="max-w-3xl overflow-hidden">
-            <div className="border border-[#f5821f]/50 rounded-full px-5 py-1.5 w-max mb-6 backdrop-blur-sm bg-white/5">
-              <span className="text-[#f5821f] text-sm font-bold tracking-wide">Our Projects</span>
+            <div className="border border-[#f5821f]/50 rounded-full px-5 py-1.5 w-max mb-6 bg-white/5">
+              <span className="text-[#f5821f] text-sm font-bold tracking-wide">{listBadge}</span>
             </div>
             <h2
               className={`text-4xl md:text-[3.5rem] font-black mb-6 leading-[1.05] tracking-tight text-white ${
                 visible ? "slide-from-left" : "slide-from-left-init"
               }`}
             >
-              Engineering Landmarks <br className="hidden md:block" /> Across Pakistan
+              {listTitle}
             </h2>
           </div>
           <div>
@@ -58,11 +60,11 @@ export default function Projects() {
           {projects.slice(0, 4).map((project, idx) => (
             <article key={idx} className="flex flex-col w-full h-full group">
               
-              <div className="relative w-full rounded-[2rem] border border-white/20 bg-white/5 backdrop-blur-xl flex flex-col flex-1 mb-6 shadow-2xl overflow-hidden">
+              <div className="relative w-full rounded-[2rem] border border-white/20 bg-white/5 flex flex-col flex-1 mb-6 shadow-2xl overflow-hidden">
                 
                 {/* IMAGE WITH FOLDER TAB OVERLAY */}
                 <div className="relative w-full h-[320px] rounded-[1.75rem] overflow-hidden bg-gray-900 flex-shrink-0 m-1.5">
-                  <img src={project.img} alt={project.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <img decoding="async" src={project.img} alt={project.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   
                   {/* SIGNAL-ORANGE FOLDER TAB */}
                   <div className="absolute bottom-0 left-0 bg-[#f5821f] text-[#0b3c82] rounded-tr-[1.5rem] pl-5 pr-6 py-3 z-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold shadow-md">

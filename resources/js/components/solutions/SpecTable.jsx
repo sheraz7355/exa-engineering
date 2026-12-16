@@ -28,7 +28,7 @@ export default function SpecTable({ columns, rows, caption }) {
         <tbody>
           {rows.map((row, i) => (
             <tr
-              key={row[head.key]}
+              key={`${row[head.key]}-${i}`}
               className={`transition-colors hover:bg-primary/10 ${i % 2 ? "bg-light-bg" : "bg-white"}`}
             >
               <th scope="row" className="px-7 py-5 font-display text-base font-bold text-dark-bg">
@@ -46,8 +46,8 @@ export default function SpecTable({ columns, rows, caption }) {
 
       {/* Mobile cards */}
       <ul className="divide-y divide-gray-200 md:hidden">
-        {rows.map((row) => (
-          <li key={row[head.key]} className="p-6">
+        {rows.map((row, i) => (
+          <li key={`${row[head.key]}-${i}`} className="p-6">
             <h3 className="mb-4 font-display text-lg font-bold text-dark-bg">{row[head.key]}</h3>
             <dl className="space-y-2.5">
               {rest.map((col) => (

@@ -46,7 +46,7 @@ export default function Login() {
           <ExaMark size={128} tone="light" />
           <div>
             <p className="font-display text-2xl font-extrabold tracking-tight text-white leading-none">EXA <span className="font-medium text-white/70">Engineering</span></p>
-            <p className="text-[10px] font-normal tracking-[0.18em] uppercase text-white/70 mt-1.5">Structural · Civil · Solar</p>
+            <p className="text-[10px] font-normal tracking-[0.18em] uppercase text-white/70 mt-1.5">Solar Energy Solutions</p>
           </div>
           <span className="w-12 h-px bg-[#f5821f]/50" />
           <p className="text-sm text-white/80 leading-relaxed">
@@ -61,7 +61,7 @@ export default function Login() {
             <ExaMark size={56} />
             <div>
               <p className="font-display text-lg font-extrabold tracking-tight text-[#0b3c82] leading-none">EXA <span className="font-medium text-gray-500">Engineering</span></p>
-              <p className="text-[10px] text-gray-400 tracking-[0.18em] uppercase mt-1">Structural · Civil · Solar</p>
+              <p className="text-[10px] text-gray-400 tracking-[0.18em] uppercase mt-1">Solar Energy Solutions</p>
             </div>
           </div>
 

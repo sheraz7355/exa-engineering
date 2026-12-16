@@ -1,0 +1,511 @@
+{
+  "company": {
+    "name": "Exa Engineering (Pvt.) Ltd.",
+    "tagline": "Power Your Future With Solar Energy",
+    "footerText": "Design, installation, commissioning, and maintenance of solar energy systems for homes, businesses, industry, and agriculture across Pakistan.",
+    "phone": "+92 306 2935768",
+    "whatsapp": "923062935768",
+    "email": "info@exaengineering.org",
+    "address": "94-C J1, Phase 2, Johar Town, Lahore, Pakistan",
+    "officeHours": "Monday to Saturday\n9:00 AM to 6:00 PM",
+    "mapUrl": "https://maps.app.goo.gl/WyNG7RchrvwGPR9eA",
+    "mapSearch": "94 J1 Block J1 Phase 2 Johar Town, Lahore, Pakistan",
+    "facebook": "https://www.facebook.com/exaengineering",
+    "linkedin": "https://www.linkedin.com/company/exa-engineering",
+    "twitter": "https://twitter.com/exaengineering",
+    "instagram": "",
+    "youtube": "",
+    "tiktok": ""
+  },
+  "hero": {
+    "title": "Power Your Future\nWith Solar Energy",
+    "text": "Exa Engineering (Pvt.) Ltd. designs, installs, and maintains high-efficiency solar systems for homes, businesses, industry, and agriculture across Pakistan.",
+    "videoTitle": "Clean Power,\nLong-Term Savings",
+    "videoText": "A solar energy system can significantly reduce your electricity costs while providing reliable, sustainable power for years to come.",
+    "statText": "Trust, integrity, excellence, and unity guide every system we design, install, and look after.",
+    "statValue": "100+",
+    "statLabel": "Solar Projects\nCompleted",
+    "badgeLabel": "Dedicated\nEngineering\nTeam",
+    "exploreTitle": "Explore Our Solar Services",
+    "exploreButton": "Explore"
+  },
+  "clients": {
+    "label": "Trusted by industry across Pakistan",
+    "names": [
+      "Bashir Sons Steel",
+      "Alfatah Steel Industry",
+      "New Shalimar Steel",
+      "Hajvery Foods",
+      "Gourmet Oil & Ghee Mill",
+      "Lahore Grammar School",
+      "Hathar Industries",
+      "Aman Cold Storage",
+      "Azan Flour Mills"
+    ],
+    "logosTitle": "Our Reputable Clients",
+    "logos": [
+      { "name": "Gourmet", "logo": "/client-logos/gourmet.webp" },
+      { "name": "Askari Bank", "logo": "/bank-logos/askari-bank.png" },
+      { "name": "United Bank Limited", "logo": "/client-logos/ubl.webp" },
+      { "name": "Lahore Grammar School", "logo": "/client-logos/lahore-grammar-school.webp" },
+      { "name": "The Bank of Punjab", "logo": "/bank-logos/Bank-of-punjab-Logo.png" },
+      { "name": "Star Engineering", "logo": "/client-logos/star-engineering.webp" },
+      { "name": "Overseas Pakistanis Foundation", "logo": "/client-logos/opf.webp" },
+      { "name": "Five Star Steel", "logo": "/client-logos/five-star-steel.webp" }
+    ],
+    "approvalsTitle": "Approved Vendor",
+    "approvals": [
+      { "name": "Securities and Exchange Commission of Pakistan", "logo": "/approvals/secp.webp" },
+      { "name": "Pakistan Engineering Council", "logo": "/approvals/pec.webp" },
+      { "name": "Alternative Energy Development Board", "logo": "/approvals/aedb.webp" }
+    ]
+  },
+  "about": {
+    "homeTitle": "Powering a Sustainable\nFuture Since 2019",
+    "homeText": "EXA Engineering has been a trusted name in solar energy since 2019, delivering reliable, innovative, and cost-effective renewable energy systems across the residential, commercial, and industrial sectors.",
+    "homeImage": "/images/solar-team-install.webp",
+    "visionTitle": "Our Vision",
+    "visionText": "To make renewable energy accessible, practical, and economically viable for businesses, industries, institutions, and households across Pakistan.",
+    "missionTitle": "Our Mission",
+    "missionText": "To accelerate the move to clean energy with high-quality, customized solar solutions for homes, commerce, agriculture, and industry.",
+    "storyBadge": "The Company",
+    "storyTitle": "Solar Energy,\nDone Properly",
+    "storyText": "Exa Engineering (Pvt.) Ltd. specializes in the design, installation, commissioning, and maintenance of high-efficiency solar energy systems, tailored to the energy requirements of every client.\n\nOur solutions reduce electricity costs, improve energy efficiency, and provide greater energy independence, while contributing to a cleaner and greener environment.",
+    "storyImage": "/images/vibrant_images/hajvery.webp",
+    "statValue": "100+",
+    "statLabel": "Solar Projects Completed",
+    "statText": "Across residential, commercial, industrial, and agricultural sites.",
+    "points": [
+      {
+        "icon": "shield",
+        "title": "Trust and Integrity",
+        "desc": "Clear advice, honest sizing, and lasting relationships with the clients who rely on our systems."
+      },
+      {
+        "icon": "award",
+        "title": "Excellence",
+        "desc": "Quality workmanship, dependable technology, and disciplined execution on every project."
+      },
+      {
+        "icon": "handshake",
+        "title": "Unity",
+        "desc": "One team from system design and installation to operation, maintenance, and long-term support."
+      }
+    ]
+  },
+  "services": {
+    "badge": "Our Services",
+    "title": "Solar Solutions for Every Sector",
+    "intro": "We provide comprehensive solar energy solutions for residential, commercial, industrial, agricultural, and specialized facilities, backed by engineering expertise, quality technology, and dependable after-sales support.",
+    "stats": [
+      { "value": "100+", "label": "Projects\nCompleted" },
+      { "value": "7 MWp", "label": "Largest\nInstallation" }
+    ],
+    "items": [
+      {
+        "icon": "home",
+        "title": "Residential Solar",
+        "desc": "Customized solar systems for homes that cut electricity costs and give families greater energy independence.",
+        "features": ["Sized to your electricity use", "Lower monthly bills", "Greater energy independence"]
+      },
+      {
+        "icon": "factory",
+        "title": "Commercial & Industrial Solar",
+        "desc": "Systems engineered for offices, factories, warehouses, commercial buildings, and industrial facilities, helping organizations optimize energy use and reduce operating costs.",
+        "features": ["Offices, factories, and warehouses", "Lower operational costs", "Long-term energy security"]
+      },
+      {
+        "icon": "sprout",
+        "title": "Agricultural Solar",
+        "desc": "Solar for tube wells, irrigation systems, agricultural machinery, and farmhouses, so farmers spend less on energy and fuel.",
+        "features": ["Tube wells and irrigation", "Agricultural machinery", "Farmhouses"]
+      },
+      {
+        "icon": "snowflake",
+        "title": "Cold Storage Solar",
+        "desc": "Customized solar power for cold storage facilities, refrigeration units, and temperature-sensitive operations that need to keep running.",
+        "features": ["Refrigeration units", "Temperature-sensitive operations", "Reduced electricity expenses"]
+      },
+      {
+        "icon": "wrench",
+        "title": "Maintenance & Repair",
+        "desc": "Routine inspections, preventive maintenance, troubleshooting, and technical repairs that keep solar installations performing at their best.",
+        "features": ["Routine inspections", "Preventive maintenance", "Troubleshooting and repairs"]
+      }
+    ],
+    "pageTitle": "Built Around How You Use Power",
+    "pageIntro": "A home, a steel mill, and a cold store all use electricity differently. Choose the service that fits, and our team will design the system around your requirements, budget, and site."
+  },
+  "process": {
+    "badge": "Project Delivery Process",
+    "title": "From Site Assessment to Switch-On",
+    "intro": "Every EXA project moves through the same five steps, so each system is safe, reliable, and ready to perform from day one.",
+    "stages": [
+      {
+        "title": "Detailed Site Assessment",
+        "desc": "We study your energy requirements, budget, operational needs, and the infrastructure available on site."
+      },
+      {
+        "title": "Customized Design & Engineering",
+        "desc": "A site-specific design that optimizes system capacity, equipment selection, energy yield, and overall efficiency."
+      },
+      {
+        "title": "Procurement & Quality Assurance",
+        "desc": "Panels, inverters, structures, and protection systems from trusted suppliers, checked for quality, safety, and compatibility."
+      },
+      {
+        "title": "Professional Installation",
+        "desc": "Qualified technical teams install to the approved design, electrical safety requirements, and quality standards."
+      },
+      {
+        "title": "Commissioning & Testing",
+        "desc": "We test connections, protection, inverters, and monitoring, then formally commission the system."
+      }
+    ]
+  },
+  "why": {
+    "badge": "Why Choose EXA",
+    "title": "Engineering You Can Rely On",
+    "intro": "EXA Engineering combines engineering expertise, modern technology, and disciplined project execution to deliver solar energy solutions tailored to each client.",
+    "image": "/images/solar-farm-aerial.webp",
+    "items": [
+      {
+        "title": "Designed for Your Site",
+        "desc": "Every system is designed around your energy requirements, budget, operational needs, and available infrastructure."
+      },
+      {
+        "title": "Quality-Checked Equipment",
+        "desc": "Major components come from reputable suppliers and go through quality and technical checks before installation."
+      },
+      {
+        "title": "Responsive After-Sales Service",
+        "desc": "Maintenance, troubleshooting, and technical repairs keep your system working long after commissioning."
+      }
+    ]
+  },
+  "metrics": {
+    "badge": "By the Numbers",
+    "title": "A Track Record You Can Measure",
+    "aboutTitle": "The Record Behind the Name",
+    "items": [
+      { "value": "100+", "unit": "", "label": "Solar Projects Completed" },
+      { "value": "7", "unit": "MWp", "label": "Largest Installation" },
+      { "value": "8.5", "unit": "MWp", "label": "Currently in Progress" },
+      { "value": "5", "unit": "", "label": "Specialized Solar Services" }
+    ]
+  },
+  "portfolio": {
+    "badge": "Project Portfolio",
+    "title": "Completed Solar Projects",
+    "intro": "With gratitude to our clients, partners, and team, EXA Engineering has completed 100+ solar energy projects across diverse sectors. These are some of the largest.",
+    "completed": [
+      { "client": "Bashir Sons Steel", "capacity": "7 MWp", "structure": "Elevated & P2 structure" },
+      { "client": "Alfatah Steel Industry", "capacity": "5 MWp", "structure": "Ground P2 structure" },
+      { "client": "New Shalimar Steel", "capacity": "3.7 MWp", "structure": "P2 structure" },
+      { "client": "Hajvery Foods", "capacity": "1.2 MWp", "structure": "Elevated structure" },
+      { "client": "Hajvery Beverages", "capacity": "1.1 MWp", "structure": "P2 structure" },
+      { "client": "Gourmet Oil & Ghee Mill", "capacity": "1 MWp", "structure": "P2 structure" },
+      { "client": "Lahore Grammar School", "capacity": "500 kW", "structure": "P2 structure, multiple branches" },
+      { "client": "Hathar Industries", "capacity": "500 kW", "structure": "Elevated structure" },
+      { "client": "Aman Cold Storage", "capacity": "500 kWp", "structure": "P2 structure" },
+      { "client": "Azan Flour Mills", "capacity": "500 kWp", "structure": "P2 structure" }
+    ],
+    "progressBadge": "Projects in Progress",
+    "progressTitle": "Currently Building Across Punjab",
+    "progressIntro": "The solar power plants our teams are working on right now.",
+    "inProgress": [
+      { "client": "Five Star Steel", "scope": "Industrial solar power plant", "capacity": "3", "unit": "MWp", "location": "Sheikhupura" },
+      { "client": "Daniyal Steel", "scope": "Industrial solar power plant", "capacity": "2", "unit": "MWp", "location": "Kala Shah Kaku" },
+      { "client": "Liaqat Steel", "scope": "Industrial solar power plant", "capacity": "2.5", "unit": "MWp", "location": "Kala Shah Kaku" },
+      { "client": "BSP Foods", "scope": "Hybrid solar power plant", "capacity": "1", "unit": "MWp", "location": "Bucheki" }
+    ],
+    "listBadge": "Our Projects",
+    "listTitle": "Solar Landmarks Across Pakistan",
+    "listIntro": "From rooftop systems to megawatt-scale plants for steel, food, and industry, these are some of the projects our team has delivered."
+  },
+  "featured": {
+    "badge": "Featured Project",
+    "title": "Bashir Sons Steel",
+    "capacity": "7 MWp",
+    "image": "/images/vibrant_images/bashirsons2.webp",
+    "solarImage": "/images/vibrant_images/bashirsons4.webp",
+    "body": "Our largest completed installation: a 7 MWp solar plant on elevated and P2 structures, powering one of Pakistan's leading steel producers.",
+    "stats": [
+      { "value": "7 MWp", "label": "Installed capacity" },
+      { "value": "Elevated & P2", "label": "Structure" },
+      { "value": "Steel", "label": "Sector" },
+      { "value": "Kala Shah Kaku", "label": "Location" }
+    ],
+    "link": "/projects/bashir-sons-steel"
+  },
+  "leadership": {
+    "badge": "Leadership",
+    "title": "Meet the Executives",
+    "intro": "EXA Engineering is led by a team that brings management, finance, technical, and project delivery experience under one roof.",
+    "people": [
+      { "name": "Sardar M. Ashiq Wattoo", "role": "Managing Director", "photo": "/images/team/ashiq-wattoo.webp", "bio": "" },
+      { "name": "Anwar Saeed Kailvi", "role": "Executive Director", "photo": "", "bio": "" },
+      { "name": "Muhammad Hussnain", "role": "Director Finance", "photo": "", "bio": "" },
+      { "name": "Muhammad Rashid", "role": "Director Technical", "photo": "", "bio": "" },
+      { "name": "Muhammad Ishaq", "role": "Chief Electrical Engineer", "photo": "", "bio": "" },
+      { "name": "Ghulam Ahmed", "role": "Project Manager", "photo": "", "bio": "" }
+    ],
+    "messageBadge": "MD's Message",
+    "messageTitle": "Energy Is the Foundation of Progress",
+    "messageName": "Sardar M. Ashiq Wattoo",
+    "messageRole": "Managing Director",
+    "messagePhoto": "/images/team/ashiq-wattoo.webp",
+    "messageText": "At EXA Engineering (Pvt.) Ltd., we believe that energy is not merely a necessity. It is the foundation of progress, economic growth, and a sustainable future. As the world moves toward cleaner and more responsible sources of energy, solar power stands at the forefront of this transformation.\n\nOur vision is to make renewable energy accessible, practical, and economically viable for businesses, industries, institutions, and households across Pakistan. In an era of rising electricity costs, we are committed to helping our clients reduce their energy burden through high-quality, cost-effective, and intelligently engineered solar solutions.\n\nOur business philosophy is built upon Trust, Integrity, Excellence, Innovation, and Unity. We do not simply deliver solar systems; we build enduring relationships and create energy solutions that contribute to the financial and operational success of our clients.\n\nThank you for placing your trust in EXA Engineering. We look forward to growing together, creating lasting value, and powering a better tomorrow."
+  },
+  "milestones": {
+    "badge": "Our Journey",
+    "title": "From First Systems to Megawatt Plants",
+    "items": [
+      {
+        "title": "The foundation",
+        "desc": "EXA Engineering is founded with a clear vision: to become a trusted name in renewable energy, built on a strong structure and a skilled team."
+      },
+      {
+        "title": "First solar projects",
+        "desc": "Our first small-scale installations bring practical experience and earn the confidence of our customers."
+      },
+      {
+        "title": "Expanding our impact",
+        "desc": "We take on significant projects for leading commercial and industrial clients, including Gourmet and several steel mills."
+      },
+      {
+        "title": "100+ projects completed",
+        "desc": "More than 100 solar projects completed across diverse sectors, with new megawatt-scale plants under way."
+      }
+    ]
+  },
+  "sectors": {
+    "badge": "Sectors We Serve",
+    "title": "From Homes to Steel Mills",
+    "intro": "EXA has completed 100+ solar projects across diverse sectors, each one designed around how that site uses energy.",
+    "items": [
+      { "icon": "home", "name": "Homes" },
+      { "icon": "building", "name": "Commercial Buildings" },
+      { "icon": "factory", "name": "Steel & Heavy Industry" },
+      { "icon": "warehouse", "name": "Factories & Warehouses" },
+      { "icon": "utensils", "name": "Food & Beverage" },
+      { "icon": "wheat", "name": "Flour Mills" },
+      { "icon": "graduation", "name": "Education" },
+      { "icon": "snowflake", "name": "Cold Storage" },
+      { "icon": "sprout", "name": "Agriculture" }
+    ],
+    "locationsBadge": "Where We Work",
+    "locationsTitle": "On the Ground Across Punjab",
+    "locationsIntro": "Headquartered in Lahore, with solar plants currently being built close by.",
+    "locations": [
+      { "city": "Lahore", "role": "Head Office", "note": "94-C J1, Phase 2, Johar Town" },
+      { "city": "Kala Shah Kaku", "role": "In Progress", "note": "Daniyal Steel and Liaqat Steel" },
+      { "city": "Sheikhupura", "role": "In Progress", "note": "Five Star Steel" },
+      { "city": "Bucheki", "role": "In Progress", "note": "BSP Foods, hybrid plant" }
+    ]
+  },
+  "solar": {
+    "badge": "Solar Systems",
+    "title": "The Right System for Your Site",
+    "intro": "On-grid, hybrid, or off-grid: we recommend the setup that matches your energy use, your budget, and how much backup you need.",
+    "items": [
+      {
+        "icon": "zap",
+        "tag": "On-Grid",
+        "title": "Lower Bills With Net Metering",
+        "desc": "Runs alongside the utility grid and exports surplus energy through net metering. A cost-effective choice where the grid is reliable.",
+        "note": "Best for daytime loads"
+      },
+      {
+        "icon": "battery",
+        "tag": "Hybrid",
+        "title": "Savings Plus Backup",
+        "desc": "Combines solar, battery storage, and the grid, so you save on electricity and keep running through outages.",
+        "note": "Best where outages are common"
+      },
+      {
+        "icon": "sun",
+        "tag": "Off-Grid",
+        "title": "Independent Power",
+        "desc": "A self-contained system with battery storage for sites with no grid connection or an unreliable one.",
+        "note": "Best for remote sites"
+      }
+    ],
+    "metricsBadge": "Solar Track Record",
+    "metricsTitle": "Megawatts Already at Work"
+  },
+  "financing": {
+    "title": "Flexible Solar Financing",
+    "intro": "Going solar shouldn't wait on budget. Pay upfront and own it outright, spread the cost over monthly installments with no bank involved, or let us structure a bank-financed EMI through our partner banks. For large setups, our Power Purchase Agreement needs zero upfront investment.",
+    "options": [
+      {
+        "title": "Client Self Finance",
+        "details": [
+          "Complete ownership with one-time payment",
+          "No interest or hidden charges",
+          "Maximum long-term financial return",
+          "Access to full government incentives",
+          "Higher property valuation",
+          "No future payment obligations"
+        ]
+      },
+      {
+        "title": "Solar on Installment",
+        "details": [
+          "Easy entry with low upfront cost",
+          "Monthly payments customized to your budget",
+          "Direct installment plan with no bank involvement",
+          "Faster approval and installation process",
+          "Own the system after final installment",
+          "Ideal for households and small businesses"
+        ]
+      },
+      {
+        "title": "Bank-Financed Solar System",
+        "details": [
+          "Partnered financing through reputable banks",
+          "Structured EMI plans with transparent terms",
+          "Suitable for medium to large setups",
+          "Fast-track installations with minimal delay",
+          "Improves financial credibility through timely repayments",
+          "Available with or without collateral"
+        ]
+      },
+      {
+        "title": "Power Purchase Agreement (PPA)",
+        "details": [
+          "No initial investment required",
+          "Pay only for electricity consumed",
+          "System owned, operated, and maintained by provider",
+          "Immediate cost savings"
+        ]
+      }
+    ],
+    "banksTitle": "Bank Financing In Partnership With"
+  },
+  "faq": {
+    "title": "Everything You Need to Know",
+    "intro": "From system types and project sizes to financing and aftercare, find the key answers in one place.",
+    "items": [
+      {
+        "question": "Who do you install solar for?",
+        "answer": "Homes, offices, factories, warehouses, farms, and cold storage facilities. Our completed projects include steel mills, food producers, flour mills, and schools."
+      },
+      {
+        "question": "What project sizes do you take on?",
+        "answer": "From residential systems to megawatt-scale plants. Our largest completed installation is 7 MWp at Bashir Sons Steel."
+      },
+      {
+        "question": "How many projects has EXA Engineering completed?",
+        "answer": "More than 100 solar energy projects across diverse sectors, with further industrial plants in progress in Sheikhupura, Kala Shah Kaku, and Bucheki."
+      },
+      {
+        "question": "How does a project start?",
+        "answer": "With a site assessment. We look at your energy requirements, budget, operational needs, and available infrastructure, then design a system specifically for your site."
+      },
+      {
+        "question": "Can I finance a solar system?",
+        "answer": "Yes. We offer self-finance, monthly installments with no bank involved, bank-financed EMI plans through our partner banks, and zero-investment Power Purchase Agreements for large setups."
+      },
+      {
+        "question": "What happens after commissioning?",
+        "answer": "Our maintenance and repair team carries out routine inspections, preventive maintenance, troubleshooting, and technical repairs to keep the system at optimum performance."
+      }
+    ],
+    "cardBadge": "Have Any Other Question?",
+    "cardTitle": "Reach Out, We're Always Listening",
+    "cardText": "Call, email, or message us on WhatsApp and our team will help you plan your solar system."
+  },
+  "testimonials": {
+    "badge": "Powered by Trust and Results",
+    "title": "What Our Clients Say Matters",
+    "intro": "Our clients rely on their solar systems every day. Here is what some of them say about working with EXA Engineering.",
+    "image": "/images/solar-team-install.webp",
+    "items": [
+      {
+        "quote": "Exa Engineering delivered a massive solar solution that powers our entire steel operation. The savings and reliability have exceeded our expectations.",
+        "name": "Operations Director",
+        "role": "Bashir Sons Steel, Kala Shah Kaku"
+      },
+      {
+        "quote": "Their multi-site installation keeps our bakeries running smoothly across all locations. A game-changer for our operations.",
+        "name": "Facilities Manager",
+        "role": "Gourmet Bakeries, Pakistan"
+      },
+      {
+        "quote": "The solar system from Exa Engineering has transformed our processing facility's energy profile, with reliable power and significant savings.",
+        "name": "Plant Manager",
+        "role": "Hajvery Foods, Daska"
+      }
+    ]
+  },
+  "cta": {
+    "badge": "Start a Conversation",
+    "title": "Ready to switch to solar? Let's plan it together.",
+    "text": "Tell us about your site and your electricity use. EXA Engineering will recommend a system that fits your needs and your budget.",
+    "formTitle": "Request a Consultation"
+  },
+  "contact": {
+    "badge": "Get In Touch",
+    "title": "Let's Plan Your Solar System",
+    "intro": "Whether you need solar for a home, a farm, or a factory, EXA Engineering is ready to help you plan it.",
+    "careTitle": "Support Beyond Commissioning",
+    "careText": "Our responsibility doesn't end at handover. We provide inspections, preventive maintenance, troubleshooting, and repairs to keep your system performing.",
+    "formTitle": "Send Us a Message",
+    "formText": "Share a few details and our team will get back to you within one working day."
+  },
+  "pages": {
+    "aboutTitle": "About EXA Engineering",
+    "aboutText": "A trusted name in solar energy solutions, with 100+ projects completed across Pakistan.",
+    "solutionsTitle": "Our Solar Services",
+    "solutionsText": "Residential, commercial, industrial, agricultural, and cold storage solar, with maintenance and repair.",
+    "solarTitle": "Solar Systems",
+    "solarText": "System types, savings, financing, and answers to the questions we hear most.",
+    "projectsTitle": "Projects",
+    "projectsText": "Completed and ongoing solar projects across steel, food, education, and more.",
+    "contactTitle": "Contact",
+    "contactText": "Tell us what you're planning and our team will help you size it."
+  },
+  "calculator": {
+    "badge": "Solar Calculator",
+    "title": "See What Solar Could Save You",
+    "homeTitle": "Thinking Solar? Run the Numbers",
+    "intro": "Enter your average monthly electricity bill to get a recommended system size, its estimated cost, and how quickly it pays for itself.",
+    "defaultBill": 25000,
+    "presets": [15000, 30000, 60000, 100000],
+    "peakSunHours": 4.8,
+    "performancePercent": 75,
+    "offsetPercent": 90,
+    "lifetimeYears": 25,
+    "tariffNote": "Pakistan residential slab tariffs (2025)",
+    "tariffs": [
+      { "units": 0, "rate": 24 },
+      { "units": 100, "rate": 28 },
+      { "units": 200, "rate": 33 },
+      { "units": 300, "rate": 36 },
+      { "units": 400, "rate": 38 },
+      { "units": 500, "rate": 39.5 },
+      { "units": 600, "rate": 40 },
+      { "units": 700, "rate": 41 },
+      { "units": 1000, "rate": 44 },
+      { "units": 2000, "rate": 48 },
+      { "units": 5000, "rate": 50 }
+    ],
+    "costs": [
+      { "kw": 3, "cost": 180000 },
+      { "kw": 6, "cost": 167000 },
+      { "kw": 10, "cost": 155000 },
+      { "kw": 25, "cost": 140000 },
+      { "kw": 100, "cost": 120000 },
+      { "kw": 500, "cost": 105000 }
+    ],
+    "sizes": [
+      { "maxKw": 3, "label": "Small Home" },
+      { "maxKw": 7, "label": "Mid-Size Home" },
+      { "maxKw": 12, "label": "Large Home" },
+      { "maxKw": 30, "label": "Villa / Small Business" },
+      { "maxKw": 150, "label": "Commercial" },
+      { "maxKw": 100000, "label": "Industrial" }
+    ]
+  }
+}

@@ -1,23 +1,14 @@
-import { useRef, useEffect } from "react";
-import { whyChooseExa } from "../../data/companyData";
+import { useRef } from "react";
+import useParallax from "../../lib/useParallax";
+import useContent from "../../lib/useContent";
+
+const drift = ({ top, viewport }) => Math.min(Math.max((top - viewport) * 0.08, -60), 60);
 
 export default function Features() {
+  const { badge, title, intro, image, items } = useContent("why");
   const imgRef = useRef(null);
 
-  useEffect(() => {
-    const onScroll = () => {
-      if (!imgRef.current) return;
-      const rect = imgRef.current.getBoundingClientRect();
-      const speed = 0.08;
-      const offset = (rect.top - window.innerHeight) * speed;
-      imgRef.current.style.transform = `translate3d(0, ${Math.min(
-        Math.max(offset, -60),
-        60
-      )}px, 0)`;
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  useParallax(imgRef, drift);
 
   return (
     <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 bg-white">
@@ -32,8 +23,8 @@ export default function Features() {
           }}
         >
           <div ref={imgRef} className="absolute inset-0 will-change-transform">
-            <img
-              src="/images/solar-farm-aerial.webp"
+            <img loading="lazy" decoding="async"
+              src={image}
               alt="EXA engineered solar field"
               className="h-full w-full object-cover rounded-[2rem]"
             />
@@ -44,24 +35,21 @@ export default function Features() {
         <div className="flex flex-col">
           <div className="border border-gray-800 rounded-full px-5 py-1.5 w-max mb-6">
             <span className="text-gray-800 text-sm font-medium tracking-wide">
-              Why Choose EXA
+              {badge}
             </span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-[3.5rem] font-black text-[#050505] leading-[1.05] tracking-tight mb-6 sm:mb-8">
-            Where Precision Meets Impact
+            {title}
           </h2>
 
           <p className="text-gray-600 text-base sm:text-lg leading-relaxed mb-8 sm:mb-10 pr-0 sm:pr-6 lg:pr-10">
-            <strong className="text-black font-bold">EXA Engineering</strong> pairs
-            data-driven design with certified engineers and independent peer
-            review, so every structure and every array performs as modelled.
-            From site survey to commissioning, we own every step.
+            {intro}
           </p>
 
           {/* Cards Wrapper */}
           <div className="space-y-4 sm:space-y-5 lg:space-y-6">
-            {whyChooseExa.slice(0, 3).map((item, idx) => (
+            {items.map((item, idx) => (
               <div
                 key={idx}
                 className="relative w-full group drop-shadow-sm hover:drop-shadow-md transition-all"
@@ -91,7 +79,7 @@ export default function Features() {
                     sm:top-[12px] sm:left-[12px] sm:w-[56px] sm:h-[56px] sm:rounded-[1.15rem] sm:text-[1.3rem]
                     lg:top-[16px] lg:left-[16px] lg:w-[64px] lg:h-[64px] lg:rounded-[1.25rem] lg:text-[1.5rem]"
                 >
-                  {item.num || `0${idx + 1}`}
+                  {String(idx + 1).padStart(2, "0")}
                 </div>
 
                 {/* Content Container */}

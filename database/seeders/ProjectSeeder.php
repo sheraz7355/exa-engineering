@@ -9,31 +9,44 @@ class ProjectSeeder extends Seeder
 {
     public function run(): void
     {
-        $industrial = '/images/clients.webp';
-        $corporate = '/images/client-portrait-corporate.webp';
+        foreach (self::projects() as $data) {
+            Project::updateOrCreate(['slug' => $data['slug']], $data);
+        }
+    }
 
-        $projects = [
+    /**
+     * Completed projects EXA has site photos for. Capacities and structures
+     * come from the company profile; the full list is the "portfolio" section
+     * of resources/content/site.json.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function projects(): array
+    {
+        $industrial = '/images/clients.webp';
+
+        return [
             [
                 'slug' => 'bashir-sons-steel',
                 'img' => '/images/vibrant_images/bashirsons1.webp',
-                'title' => 'Bashir Sons Steel Industry',
-                'detail_title' => 'Bashir Sons Steel Industry 5 MWp Solar Installation',
+                'title' => 'Bashir Sons Steel',
+                'detail_title' => 'Bashir Sons Steel 7 MWp Solar Installation',
                 'location' => 'Kala Shah Kaku, Pakistan',
-                'description' => "Large-scale solar installation for one of Pakistan's leading steel mills, powering heavy industrial operations with 5 MWp of clean energy. A landmark project in Pakistan's industrial solar sector.",
+                'description' => "A 7 MWp solar plant on elevated and P2 structures for one of Pakistan's leading steel producers, and our largest completed installation.",
                 'completion_date' => 'Completed',
                 'tags' => [
-                    ['icon' => 'zap', 'text' => '5 MWp'],
-                    ['icon' => 'building', 'text' => 'Heavy Industry'],
-                    ['icon' => 'sun', 'text' => 'Grid-Tied Solar PV'],
+                    ['icon' => 'zap', 'text' => '7 MWp'],
+                    ['icon' => 'building', 'text' => 'Steel Industry'],
+                    ['icon' => 'sun', 'text' => 'Elevated & P2 Structure'],
                 ],
-                'overview' => "Large-scale solar installation for one of Pakistan's leading steel mills, powering heavy industrial operations with 5 MWp of clean energy. Designed to meet the high energy demands of steel manufacturing while significantly reducing operational costs.",
-                'objectives' => 'Offset heavy industrial energy consumption with megawatt-scale solar and reduce reliance on expensive grid electricity.',
-                'objectives_list' => ['Megawatt solar array design and installation', 'Grid-tied integration for seamless power supply', 'Load balancing for heavy machinery operations'],
-                'results' => ['Significant reduction in electricity overheads', 'Stable power supply for continuous industrial operations'],
+                'overview' => 'EXA Engineering installed a 7 MWp solar plant for Bashir Sons Steel, combining elevated and P2 mounting structures to make full use of the site. It is designed around the high, continuous energy demand of steel manufacturing.',
+                'objectives' => 'Supply a heavy industrial load with megawatt-scale solar and reduce reliance on expensive grid electricity.',
+                'objectives_list' => ['7 MWp solar array design and installation', 'Elevated and P2 mounting structures', 'Integration with the existing electrical supply'],
+                'results' => ['Lower electricity costs for steel production', 'Greater long-term energy security'],
                 'delivered' => [
-                    ['title' => '5 MWp Solar Array', 'desc' => 'High-capacity industrial-grade solar PV system.'],
+                    ['title' => '7 MWp Solar Plant', 'desc' => 'Industrial solar plant on elevated and P2 structures.'],
                 ],
-                'impact' => "Setting a new benchmark for renewable energy adoption in Pakistan's steel industry.",
+                'impact' => "Megawatt-scale clean energy at work in Pakistan's steel industry.",
                 'testimonial_quote' => 'Exa Engineering delivered a massive solar solution that powers our entire steel operation. The savings and reliability have exceeded our expectations.',
                 'testimonial_name' => 'Bashir Sons Operations Director',
                 'testimonial_role' => 'Steel Industry, Kala Shah Kaku',
@@ -47,36 +60,27 @@ class ProjectSeeder extends Seeder
                 'order' => 1,
             ],
             [
-                'slug' => 'gourmet-bakeries',
-                'img' => '/images/vibrant_images/gourmet.webp',
-                'title' => 'Gourmet Bakeries',
-                'detail_title' => 'Gourmet Bakeries 3.5 MWp Multi-Branch Solar System',
-                'location' => 'Multiple Branches, Pakistan',
-                'description' => "Multi-branch solar installation for one of Pakistan's largest bakery chains. 3.5 MWp distributed across multiple locations, ensuring consistent power for production facilities.",
+                'slug' => 'alfatah-steel',
+                'img' => '/images/vibrant_images/DJI_0288.webp',
+                'title' => 'Alfatah Steel Industry',
+                'detail_title' => 'Alfatah Steel Industry 5 MWp Solar Installation',
+                'location' => 'Daska, Sialkot',
+                'description' => 'A 5 MWp ground-mounted solar plant on P2 structure, built to offset the heavy electrical load of steel production.',
                 'completion_date' => 'Completed',
                 'tags' => [
-                    ['icon' => 'zap', 'text' => '3.5 MWp'],
-                    ['icon' => 'building', 'text' => 'Food Industry'],
-                    ['icon' => 'sun', 'text' => 'Multi-Site Solar PV'],
+                    ['icon' => 'zap', 'text' => '5 MWp'],
+                    ['icon' => 'building', 'text' => 'Steel Industry'],
+                    ['icon' => 'sun', 'text' => 'Ground P2 Structure'],
                 ],
-                'overview' => "Multi-branch solar installation across Gourmet Bakeries' production facilities. Designed to ensure uninterrupted power for baking operations and cold storage while cutting energy costs significantly.",
-                'objectives' => 'Provide reliable, cost-effective power across multiple production sites in the food industry.',
-                'objectives_list' => ['Distributed solar deployment across branches', 'Cold storage power backup integration', 'Energy monitoring and optimization'],
-                'results' => ['Substantial reduction in monthly electricity bills', 'Uninterrupted production during grid outages'],
+                'overview' => "EXA Engineering installed a 5 MWp ground-mounted solar plant on P2 structure for Alfatah Steel Industry, designed around the mill's heavy, continuous load.",
+                'objectives' => 'Offset heavy industrial energy consumption with megawatt-scale solar.',
+                'objectives_list' => ['5 MWp solar array design and installation', 'Ground-mounted P2 structure', 'Integration with the existing electrical supply'],
+                'results' => ['Reduced dependence on grid electricity', 'Lower operating costs for steel production'],
                 'delivered' => [
-                    ['title' => 'Multi-Site Solar Array', 'desc' => 'Distributed solar PV systems across branches.'],
+                    ['title' => '5 MWp Solar Plant', 'desc' => 'Ground-mounted industrial solar plant on P2 structure.'],
                 ],
-                'impact' => 'Enabling the food industry to operate sustainably with reliable clean energy.',
-                'testimonial_quote' => "EXA Engineering's multi-site installation keeps our bakeries running smoothly across all locations. A game-changer for our operations.",
-                'testimonial_name' => 'Gourmet Facilities Manager',
-                'testimonial_role' => 'Food Production, Pakistan',
-                'testimonial_img' => $corporate,
-                'gallery' => [
-                    '/images/vibrant_images/gourmet.webp',
-                    '/images/vibrant_images/gourmet1.webp',
-                    '/images/vibrant_images/gourmet4.webp',
-                    '/images/vibrant_images/gourmet6.webp',
-                ],
+                'impact' => "Extending megawatt-scale solar further into Pakistan's steel sector.",
+                'gallery' => ['/images/vibrant_images/DJI_0288.webp'],
                 'order' => 2,
             ],
             [
@@ -85,21 +89,21 @@ class ProjectSeeder extends Seeder
                 'title' => 'Hajvery Foods',
                 'detail_title' => 'Hajvery Foods 1.2 MWp Solar Installation',
                 'location' => 'Daska, Sialkot',
-                'description' => 'Solar power solution for a major food processing facility in Daska. 1.2 MWp system designed to meet the high energy demands of food processing, packaging, and cold storage operations.',
+                'description' => 'A 1.2 MWp elevated-structure solar plant for a food processing facility, supporting processing, packaging, and cold storage.',
                 'completion_date' => 'Completed',
                 'tags' => [
                     ['icon' => 'zap', 'text' => '1.2 MWp'],
                     ['icon' => 'building', 'text' => 'Food Processing'],
-                    ['icon' => 'sun', 'text' => 'Grid-Tied Solar PV'],
+                    ['icon' => 'sun', 'text' => 'Elevated Structure'],
                 ],
-                'overview' => "Large-scale solar installation for Hajvery Foods' processing facility, powering production lines, packaging units, and cold storage. Designed to ensure uninterrupted operations while cutting energy costs.",
+                'overview' => 'EXA Engineering installed a 1.2 MWp solar plant on elevated structure for Hajvery Foods, powering production lines, packaging units, and cold storage while cutting energy costs.',
                 'objectives' => 'Meet the high energy demands of food processing with reliable, cost-effective solar power.',
-                'objectives_list' => ['High-capacity solar array for processing plant', 'Cold storage power reliability', 'Grid-tied with net metering'],
-                'results' => ['Dramatic reduction in energy overheads', 'Consistent power for temperature-sensitive operations'],
+                'objectives_list' => ['1.2 MWp solar array design and installation', 'Elevated mounting structure', 'Support for temperature-sensitive operations'],
+                'results' => ['Reduced energy overheads', 'Reliable power for temperature-sensitive operations'],
                 'delivered' => [
-                    ['title' => '1.2 MWp Solar Array', 'desc' => 'Industrial solar PV system for food processing.'],
+                    ['title' => '1.2 MWp Solar Plant', 'desc' => 'Industrial solar plant on elevated structure.'],
                 ],
-                'impact' => "Driving sustainability in Pakistan's food processing industry.",
+                'impact' => "Supporting cleaner food production in Pakistan's processing industry.",
                 'testimonial_quote' => "The solar system from EXA Engineering has transformed our processing facility's energy profile. Reliable power and significant savings.",
                 'testimonial_name' => 'Hajvery Foods Plant Manager',
                 'testimonial_role' => 'Food Industry, Daska',
@@ -112,90 +116,62 @@ class ProjectSeeder extends Seeder
                 'order' => 3,
             ],
             [
-                'slug' => 'azaan-flour-mill',
-                'img' => '/images/solar-panels-closeup.webp',
-                'title' => 'Azaan Flour Mill',
-                'detail_title' => 'Azaan Flour Mill Solar Installation',
+                'slug' => 'gourmet-oil-ghee-mill',
+                'img' => '/images/vibrant_images/gourmet.webp',
+                'title' => 'Gourmet Oil & Ghee Mill',
+                'detail_title' => 'Gourmet Oil & Ghee Mill 1 MWp Solar Installation',
                 'location' => 'Pakistan',
-                'description' => 'Solar power solution for a flour milling facility, ensuring reliable energy for grinding, packaging, and storage operations.',
-                'completion_date' => 'Ongoing',
+                'description' => "A 1 MWp solar plant on P2 structure for one of Pakistan's best-known food groups.",
+                'completion_date' => 'Completed',
                 'tags' => [
-                    ['icon' => 'zap', 'text' => 'Commercial'],
-                    ['icon' => 'building', 'text' => 'Food Processing'],
-                    ['icon' => 'sun', 'text' => 'Grid-Tied Solar PV'],
+                    ['icon' => 'zap', 'text' => '1 MWp'],
+                    ['icon' => 'building', 'text' => 'Food Industry'],
+                    ['icon' => 'sun', 'text' => 'P2 Structure'],
                 ],
-                'overview' => 'Solar installation for Azaan Flour Mill, designed to power milling operations with clean, reliable energy while reducing operational costs.',
-                'objectives' => 'Provide reliable power for flour milling operations and reduce dependency on grid electricity.',
-                'objectives_list' => ['Commercial solar array design', 'Grid-tied integration', 'Load balancing for milling machinery'],
-                'results' => ['Reduced energy costs', 'Reliable power for continuous operations'],
+                'overview' => 'EXA Engineering installed a 1 MWp solar plant on P2 structure for the Gourmet Oil & Ghee Mill, reducing the cost of powering continuous production.',
+                'objectives' => 'Provide reliable, cost-effective power for edible oil and ghee production.',
+                'objectives_list' => ['1 MWp solar array design and installation', 'P2 mounting structure', 'Integration with the existing electrical supply'],
+                'results' => ['Lower electricity costs', 'Reduced dependence on grid electricity'],
                 'delivered' => [
-                    ['title' => 'Commercial Solar Array', 'desc' => 'Solar PV system for flour milling operations.'],
+                    ['title' => '1 MWp Solar Plant', 'desc' => 'Industrial solar plant on P2 structure.'],
                 ],
-                'impact' => 'Supporting the food processing industry with sustainable energy.',
-                'testimonial_quote' => "EXA Engineering's solar solution keeps our flour mill running efficiently. Reliable power and great savings.",
-                'testimonial_name' => 'Azaan Flour Mill Management',
-                'testimonial_role' => 'Food Processing, Pakistan',
-                'testimonial_img' => $industrial,
-                'gallery' => [],
+                'impact' => 'Helping the food industry operate on reliable, clean energy.',
+                'gallery' => [
+                    '/images/vibrant_images/gourmet.webp',
+                    '/images/vibrant_images/gourmet1.webp',
+                    '/images/vibrant_images/gourmet4.webp',
+                    '/images/vibrant_images/gourmet6.webp',
+                ],
                 'order' => 4,
             ],
             [
-                'slug' => 'bashir-sons-ongoing',
-                'img' => '/images/vibrant_images/ongoingB.webp',
-                'title' => 'Bashir Sons Steel Industry, Phase 2',
-                'detail_title' => 'Bashir Sons Steel Industry 10 MWp Ongoing Expansion',
-                'location' => 'Kala Shah Kaku, Pakistan',
-                'description' => 'Second phase expansion for Bashir Sons Steel Industry, adding 10 MWp of solar capacity to power growing industrial operations.',
-                'completion_date' => 'Ongoing',
+                'slug' => 'azan-flour-mills',
+                'img' => '/images/solar-panels-closeup.webp',
+                'title' => 'Azan Flour Mills',
+                'detail_title' => 'Azan Flour Mills 500 kWp Solar Installation',
+                'location' => 'Pakistan',
+                'description' => 'A 500 kWp solar system on P2 structure, powering grinding, packaging, and storage at a flour milling facility.',
+                'completion_date' => 'Completed',
                 'tags' => [
-                    ['icon' => 'zap', 'text' => '10 MWp'],
-                    ['icon' => 'building', 'text' => 'Heavy Industry'],
-                    ['icon' => 'sun', 'text' => 'Grid-Tied Solar PV'],
+                    ['icon' => 'zap', 'text' => '500 kWp'],
+                    ['icon' => 'building', 'text' => 'Flour Milling'],
+                    ['icon' => 'sun', 'text' => 'P2 Structure'],
                 ],
-                'overview' => 'Phase 2 expansion of the existing solar installation at Bashir Sons Steel Industry, doubling capacity to meet increasing energy demands.',
-                'objectives' => 'Expand solar capacity to support growing industrial operations.',
-                'objectives_list' => ['10 MWp solar array installation', 'Integration with existing system', 'Enhanced load balancing'],
-                'results' => ['Increased renewable energy capacity', 'Greater operational cost savings'],
+                'overview' => 'EXA Engineering installed a 500 kWp solar system on P2 structure for Azan Flour Mills, supplying milling operations with clean energy and reducing operating costs.',
+                'objectives' => 'Power flour milling with solar and reduce dependence on grid electricity.',
+                'objectives_list' => ['500 kWp solar array design and installation', 'P2 mounting structure', 'Integration with the existing electrical supply'],
+                'results' => ['Reduced energy costs', 'Reliable power for milling operations'],
                 'delivered' => [
-                    ['title' => '10 MWp Solar Array', 'desc' => 'Expansion of industrial solar PV system.'],
+                    ['title' => '500 kWp Solar System', 'desc' => 'Commercial solar system on P2 structure.'],
                 ],
-                'impact' => 'Setting new records in industrial solar adoption in Pakistan.',
-                'testimonial_quote' => 'The Phase 2 expansion with EXA Engineering will double our solar capacity, further reducing our operational costs.',
-                'testimonial_name' => 'Bashir Sons Operations Director',
-                'testimonial_role' => 'Steel Industry, Kala Shah Kaku',
+                'impact' => 'Supporting flour production with sustainable energy.',
+                'testimonial_quote' => "EXA Engineering's solar solution keeps our flour mill running efficiently. Reliable power and great savings.",
+                'testimonial_name' => 'Azan Flour Mills Management',
+                'testimonial_role' => 'Flour Milling, Pakistan',
                 'testimonial_img' => $industrial,
                 'gallery' => [],
                 'order' => 5,
             ],
-            [
-                'slug' => 'al-fateh-steel',
-                'img' => '/images/vibrant_images/DJI_0288.webp',
-                'title' => 'Al Fateh Steel Mill',
-                'detail_title' => 'Al Fateh Steel Mill 6 MWp Solar Installation',
-                'location' => 'Daska, Sialkot',
-                'description' => 'Megawatt-scale solar array for a major steel mill, engineered to offset heavy industrial load with grid-tied clean energy and load balancing for continuous operations.',
-                'completion_date' => 'Ongoing',
-                'tags' => [
-                    ['icon' => 'zap', 'text' => '6 MWp'],
-                    ['icon' => 'building', 'text' => 'Heavy Industry'],
-                    ['icon' => 'sun', 'text' => 'Grid-Tied Solar PV'],
-                ],
-                'overview' => 'A 6 MWp grid-tied solar installation for Al Fateh Steel Mill in Daska, Sialkot, currently under construction. The array is engineered around the mill\'s heavy, continuous load profile.',
-                'objectives' => 'Offset heavy industrial energy consumption with megawatt-scale solar while keeping the mill running without interruption.',
-                'objectives_list' => ['6 MWp solar array design and installation', 'Grid-tied integration with the existing supply', 'Load balancing for continuous steel operations'],
-                'results' => ['Lower dependence on grid electricity once energised', 'Stable supply engineered for continuous industrial operations'],
-                'delivered' => [
-                    ['title' => '6 MWp Solar Array', 'desc' => 'Industrial-grade solar PV system, under construction.'],
-                    ['title' => 'Construction Oversight', 'desc' => 'EXA field engineers on site through to commissioning.'],
-                ],
-                'impact' => 'Extending megawatt-scale solar further into Pakistan\'s steel sector.',
-                'gallery' => ['/images/vibrant_images/DJI_0288.webp'],
-                'order' => 6,
-            ],
         ];
-
-        foreach ($projects as $data) {
-            Project::updateOrCreate(['slug' => $data['slug']], $data);
-        }
     }
 }

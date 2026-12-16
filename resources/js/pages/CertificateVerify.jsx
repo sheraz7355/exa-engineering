@@ -1,5 +1,6 @@
 import { Head } from "@inertiajs/react";
 import { ShieldCheck, ShieldAlert, ShieldX, Download, Calendar, Hash, MapPin, Building2 } from "lucide-react";
+import { useCompany } from "../lib/useContent";
 import { ExaMark } from "../components/brand/ExaLogo";
 
 function Row({ icon: Icon, label, value }) {
@@ -16,6 +17,7 @@ function Row({ icon: Icon, label, value }) {
 }
 
 export default function CertificateVerify({ certificate, found }) {
+  const company = useCompany();
   const valid = found && certificate?.isValid;
   const revoked = found && !certificate?.isValid;
 
@@ -110,7 +112,7 @@ export default function CertificateVerify({ certificate, found }) {
         )}
 
         <p className="text-center text-xs text-gray-400 mt-8">
-          For queries, contact Exa Engineering (Private) Limited · info@exaengineering.com · +92 314 1444880
+          For queries, contact Exa Engineering (Private) Limited · {company.email} · {company.phone}
         </p>
       </main>
     </div>

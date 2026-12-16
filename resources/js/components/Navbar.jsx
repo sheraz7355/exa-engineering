@@ -1,6 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import usePauseOffscreen from '../lib/usePauseOffscreen';
 import { ExaMark } from './brand/ExaLogo';
 
 
@@ -17,6 +18,7 @@ const links = [
 export default function Navbar() {
     const { url } = usePage();
     const [open, setOpen] = useState(false);
+    const glowRef = usePauseOffscreen();
 
     useEffect(() => {
         setOpen(false);
@@ -55,8 +57,8 @@ export default function Navbar() {
                     </nav>
 
                     <div className="flex items-center gap-3">
-                        <div className="relative hidden xl:inline-flex group items-center justify-center rounded-full p-[2px] overflow-hidden shadow-[0_0_20px_rgba(255,169,77,0.25)] transition-shadow hover:shadow-[0_0_30px_rgba(255,169,77,0.45)]">
-                            <span className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#4c91df_30%,#ffa94d_50%,transparent_70%)] opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
+                        <div ref={glowRef} className="relative hidden xl:inline-flex group items-center justify-center rounded-full p-[2px] overflow-hidden shadow-[0_0_20px_rgba(255,169,77,0.25)] transition-shadow hover:shadow-[0_0_30px_rgba(255,169,77,0.45)]">
+                            <span className="absolute left-1/2 top-1/2 aspect-square w-[130%] -translate-x-1/2 -translate-y-1/2 animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#4c91df_30%,#ffa94d_50%,transparent_70%)] opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
                             <Link
                                 href="/contact"
                                 className="relative inline-flex h-full w-full items-center justify-center whitespace-nowrap rounded-full bg-[#072b61] px-6 py-2.5 text-base font-bold text-white transition-colors group-hover:bg-black/90 z-10 2xl:px-8 2xl:py-3 2xl:text-lg"
@@ -101,12 +103,12 @@ export default function Navbar() {
             {open && createPortal(
                 <div className="fixed inset-0 z-[100] lg:hidden">
                     <div
-                        className="absolute inset-0 bg-[#072b61]/60 backdrop-blur-md"
+                        className="absolute inset-0 bg-[#072b61]/90"
                         onClick={() => setOpen(false)}
                     />
                     <nav
                         id="mobile-nav"
-                        className="absolute top-24 left-1/2 -translate-x-1/2 w-[90%] bg-black/40 backdrop-blur-2xl backdrop-saturate-200 border border-white/20 shadow-2xl shadow-black/50 rounded-[2.5rem] p-8 animate-in fade-in zoom-in-95 duration-300"
+                        className="absolute top-24 left-1/2 -translate-x-1/2 w-[90%] bg-black/40 border border-white/20 shadow-2xl shadow-black/50 rounded-[2.5rem] p-8 animate-in fade-in zoom-in-95 duration-300"
                         aria-label="Mobile navigation"
                     >
                         <div className="flex justify-end mb-4">
@@ -135,7 +137,7 @@ export default function Navbar() {
                             ))}
                             <li className="pt-6 mt-2 border-t border-white/10">
                                 <div className="relative inline-flex w-full group items-center justify-center rounded-full p-[2px] overflow-hidden shadow-[0_0_20px_rgba(255,169,77,0.25)]">
-                                    <span className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#4c91df_30%,#ffa94d_50%,transparent_70%)]" />
+                                    <span className="absolute left-1/2 top-1/2 aspect-square w-[130%] -translate-x-1/2 -translate-y-1/2 animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#4c91df_30%,#ffa94d_50%,transparent_70%)]" />
                                     <Link
                                         href="/contact"
                                         onClick={() => setOpen(false)}

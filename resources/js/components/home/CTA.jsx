@@ -1,14 +1,11 @@
 import { Link } from '@inertiajs/react';
 import { ArrowUpRight } from 'lucide-react';
+import useContent from '../../lib/useContent';
 import useScrollAnimation from '../../lib/useScrollAnimation';
 import InquiryForm from '../contact/InquiryForm';
 
-export default function CTA({
-  compact = false,
-  source = 'home-cta',
-  badge = 'Start a Conversation',
-  title = "Planning a build? Let's engineer it together.",
-}) {
+export default function CTA({ compact = false, source = 'home-cta' }) {
+  const { badge, title, text, formTitle } = useContent('cta');
   const [sectionRef, isVisible] = useScrollAnimation();
 
   return (
@@ -42,9 +39,7 @@ export default function CTA({
           <p
             className={`text-gray-300 text-sm ${compact ? "mb-5 max-w-sm" : `mb-8 ${isVisible ? 'animate-fade-in-up-delay-1' : 'animate-fade-in-up-init'}`}`}
           >
-            With <strong className="text-white">EXA Engineering</strong>, every
-            structure and every array is modelled, peer-reviewed, and overseen
-            on site. Let's build something that holds, together.
+            {text}
           </p>
           <Link
             href="/projects"
@@ -66,7 +61,7 @@ export default function CTA({
               compact ? "text-lg mb-4" : "text-2xl mb-6"
             }`}
           >
-            Request a Consultation
+            {formTitle}
           </h3>
 <InquiryForm source={source} size="compact" submitLabel="Request Consultation" />
         </div>

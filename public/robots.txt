@@ -1,5 +1,5 @@
 # robots.txt for https://exaengineering.org
-# Exa Engineering (Private) Limited — Structural, civil & solar engineering in Pakistan
+# Exa Engineering (Pvt.) Ltd. — Solar energy solutions in Pakistan
 
 User-agent: *
 Allow: /

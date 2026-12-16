@@ -1,9 +1,11 @@
 import Navbar from '../Navbar';
 import HeroCards from './HeroCards';
 import useSiteMedia from '../../lib/useSiteMedia';
+import useContent from '../../lib/useContent';
 
 export default function HeroSection() {
     const { heroImage } = useSiteMedia();
+    const { title, text } = useContent('hero');
 
     return (
         <section
@@ -39,22 +41,18 @@ export default function HeroSection() {
                         <div className="flex flex-1 max-w-[900px] flex-col items-start justify-center px-6 sm:px-10 md:px-16 lg:px-20 pb-12 pt-[10%] sm:pt-[5%] lg:pt-[4%] lg:pb-[280px] xl:pb-[320px]">
                             <div>
                                 {/* overflow-hidden clips the slide-in animation so it doesn't cause horizontal scroll */}
-                                <div className="overflow-hidden">
+                                <div className="overflow-hidden pb-2">
                                     <h1
-                                        className="max-w-[819px] text-3xl leading-[0.95] font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[68px] xl:text-[80px] slide-from-left"
+                                        className="max-w-[819px] whitespace-pre-line text-3xl leading-[1.02] font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-[68px] xl:text-[80px] slide-from-left"
                                     >
-                                        EXA Engineers
-                                        <br />a Stronger Future
+                                        {title}
                                     </h1>
                                 </div>
 
                                 <p
                                     className="mt-4 max-w-[819px] text-sm leading-snug font-semibold tracking-tight text-white/95 sm:text-lg md:text-xl lg:max-w-[600px] xl:max-w-[819px] animate-fade-in-up-delay-2"
                                 >
-                                    Exa Engineering (Private) Limited delivers
-                                    structural, civil-construction, and utility-scale
-                                    solar engineering across Pakistan, from roads and
-                                    bridges to megawatt solar arrays, engineered to spec.
+                                    {text}
                                 </p>
                             </div>
                         </div>

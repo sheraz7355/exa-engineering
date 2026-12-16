@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
-import { faqItems } from "./faqData";
 
-export default function FAQAccordion({ items = faqItems }) {
+export default function FAQAccordion({ items }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
@@ -11,7 +10,7 @@ export default function FAQAccordion({ items = faqItems }) {
         const isOpen = openIndex === index;
         return (
           <div
-            key={item.question}
+            key={`${item.question}-${index}`}
             className="bg-primary/15 border border-primary/20 rounded-2xl overflow-hidden"
           >
             <button
@@ -28,7 +27,7 @@ export default function FAQAccordion({ items = faqItems }) {
               </span>
             </button>
             {isOpen && (
-              <div className="px-5 pb-5 pt-4 text-sm text-gray-600 leading-relaxed border-t border-primary/10">
+              <div className="px-5 pb-5 pt-4 whitespace-pre-line text-sm text-gray-600 leading-relaxed border-t border-primary/10">
                 {item.answer}
               </div>
             )}

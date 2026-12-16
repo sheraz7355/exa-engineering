@@ -70,7 +70,7 @@
     </table>
 
     <div class="footer">
-        Exa Engineering (Private) Limited — Structural, Civil &amp; Solar Engineering &nbsp;|&nbsp; WhatsApp: 0314-1444880
+        {{ $company['name'] }} — Solar Energy Solutions &nbsp;|&nbsp; WhatsApp: {{ $company['phone'] }}
     </div>
 </body>
 </html>

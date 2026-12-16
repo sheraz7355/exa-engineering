@@ -37,7 +37,7 @@ function Block({ block, onImageClick }) {
             className="relative group cursor-zoom-in"
             onClick={() => onImageClick(block.src)}
           >
-            <img
+            <img decoding="async"
               src={block.src}
               alt={block.caption || ""}
               loading="lazy"
@@ -125,7 +125,7 @@ export default function BlogDetail({ slug }) {
         </div>
 
         {/* Hero image */}
-        <img
+        <img decoding="async"
           src={post.img}
           alt={post.title}
           className="mb-4 h-[280px] w-full rounded-[1.75rem] object-cover shadow-xl sm:h-[420px]"
@@ -151,11 +151,11 @@ export default function BlogDetail({ slug }) {
           >
             <button
               onClick={() => setLightbox(null)}
-              className="absolute top-4 right-4 w-10 h-10 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all"
+              className="absolute top-4 right-4 w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-all"
             >
               <X className="w-5 h-5" />
             </button>
-            <img
+            <img decoding="async"
               src={lightbox}
               alt="Full size"
               className="max-w-[90vw] max-h-[90vh] object-contain rounded-2xl"
@@ -167,9 +167,9 @@ export default function BlogDetail({ slug }) {
         {/* CTA */}
         <div className="mt-14 flex flex-col items-start gap-5 rounded-[2rem] bg-dark-bg p-8 text-white sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-xl font-bold sm:text-2xl">Planning your next project?</h3>
+            <h3 className="text-xl font-bold sm:text-2xl">Thinking about solar?</h3>
             <p className="mt-1 text-sm text-gray-300">
-              Talk to our engineers about the right design, delivery, and financing for you.
+              Talk to our team about the right system, savings, and financing for you.
             </p>
           </div>
           <Link
@@ -194,7 +194,7 @@ export default function BlogDetail({ slug }) {
                 href={`/blog/${p.slug}`}
                 className="group flex gap-4 rounded-[1.5rem] border border-gray-100 bg-white p-4 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
               >
-                <img
+                <img decoding="async"
                   src={p.img}
                   alt={p.title}
                   loading="lazy"

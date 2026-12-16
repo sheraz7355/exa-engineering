@@ -2,36 +2,37 @@ import { Link } from "@inertiajs/react";
 import { ArrowUpRight } from "lucide-react";
 import { useProjects, getOtherProjects } from "../../data/projectsData";
 import ProjectCard from "./ProjectCard";
+import useContent from "../../lib/useContent";
 import useScrollAnimation from '../../lib/useScrollAnimation';
 
 export default function OtherProjects({ currentSlug }) {
   const others = getOtherProjects(useProjects(), currentSlug);
+  const { listTitle, listIntro } = useContent("portfolio");
   const [sectionRef, isVisible] = useScrollAnimation();
 
   return (
     <section className="py-20 text-white relative overflow-hidden">
       {/* Background Image + Dark Overlay */}
       <div className="absolute inset-0 z-0">
-        <img src="/background.webp" alt="" loading="lazy" className="w-full h-full object-cover" />
+        <img decoding="async" src="/background.webp" alt="" loading="lazy" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-[#0b3c82]/80" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div ref={sectionRef} className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 overflow-hidden">
           <div>
-            <span className="border border-[#f5821f]/50 rounded-full px-4 py-1 text-sm text-[#f5821f] backdrop-blur-sm bg-white/5">
+            <span className="border border-[#f5821f]/50 rounded-full px-4 py-1 text-sm text-[#f5821f] bg-white/5">
               Other Projects
             </span>
             <h2
               className={`text-4xl md:text-5xl font-bold mt-6 mb-4 leading-tight max-w-2xl ${isVisible ? 'slide-from-left' : 'slide-from-left-init'}`}
             >
-              Engineering Landmarks Across Pakistan
+              {listTitle}
             </h2>
             <p
               className={`max-w-xl text-sm text-gray-400 ${isVisible ? 'animate-fade-in-up-delay-1' : 'animate-fade-in-up-init'}`}
             >
-              Explore more engineering work across pharmaceuticals, steel, food,
-              education, and agricultural sectors throughout Pakistan.
+              {listIntro}
             </p>
           </div>
           <Link

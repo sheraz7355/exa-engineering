@@ -1,21 +1,14 @@
 import { useEffect } from "react";
 import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
+import useContent from "../../lib/useContent";
 import useInquiryForm from "../../lib/useInquiryForm";
-
-const SUBJECTS = [
-  "Structural Engineering",
-  "Civil Construction",
-  "Solar & Renewable Energy",
-  "Engineering Consulting",
-  "Something else",
-];
 
 /**
  * The site's one inquiry form (saved to the admin "Inquiries" inbox).
  *
  * size="default" — full contact-page form (with subject).
  * size="compact" — tighter spacing for the CTA panels.
- * `source` tags where the message came from; `defaultSubject` preselects a practice.
+ * `source` tags where the message came from; `defaultSubject` preselects a service.
  */
 export default function InquiryForm({
   source = "contact",
@@ -25,9 +18,11 @@ export default function InquiryForm({
   idPrefix = source,
 }) {
   const form = useInquiryForm(source);
+  const { items: services } = useContent("services");
+  const subjects = [...services.map((item) => item.title), "Something else"];
   const compact = size === "compact";
 
-  // Preselect the practice when the form sits on a practice page.
+  // Preselect the service when the form sits on a service page.
   useEffect(() => {
     if (defaultSubject && form.status === "idle" && !form.values.subject) {
       form.setField("subject", defaultSubject);
@@ -62,7 +57,7 @@ export default function InquiryForm({
         </span>
         <h3 className="text-2xl font-bold text-dark-bg">Message received</h3>
         <p className="mt-2 max-w-sm text-sm leading-relaxed text-gray-600">
-          Thank you for reaching out to EXA Engineering. One of our engineers will get
+          Thank you for reaching out to EXA Engineering. Our team will get
           back to you within one working day.
         </p>
         <button
@@ -138,9 +133,9 @@ export default function InquiryForm({
             value={form.values.subject}
             onChange={(e) => form.setField("subject", e.target.value)}
           >
-            <option value="">Select a practice</option>
-            {SUBJECTS.map((s) => (
-              <option key={s} value={s}>{s}</option>
+            <option value="">Select a service</option>
+            {subjects.map((s, i) => (
+              <option key={`${s}-${i}`} value={s}>{s}</option>
             ))}
           </select>
         </div>
@@ -151,7 +146,7 @@ export default function InquiryForm({
         <textarea
           id={id("message")}
           rows={compact ? 3 : 4}
-          placeholder="Tell us about your project: location, scale, and timeline."
+          placeholder="Tell us about your site, your monthly bill, and your timeline."
           required
           className={`${field} resize-none ${border("message")}`}
           {...aria("message")}

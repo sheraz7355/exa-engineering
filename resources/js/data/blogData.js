@@ -170,7 +170,7 @@ export const blogPosts = [
       { type: "heading", text: "Matching the system to the sector" },
       {
         type: "paragraph",
-        text: "With 700+ installations across Pakistan, EXA Engineering has learned that the right system depends heavily on the setting. We design and maintain solar across:",
+        text: "With 100+ solar projects completed, EXA Engineering has learned that the right system depends heavily on the setting. We design and maintain solar across:",
       },
       {
         type: "list",
@@ -184,7 +184,7 @@ export const blogPosts = [
       { type: "heading", text: "How to choose" },
       {
         type: "paragraph",
-        text: "Reliable grid and want the cheapest bills? Go on-grid. Off the grid or plagued by outages? Off-grid. Want savings and backup together? Hybrid. Whichever fits, our certified engineers handle the survey, design, installation, and after-sales support.",
+        text: "Reliable grid and want the cheapest bills? Go on-grid. Off the grid or plagued by outages? Off-grid. Want savings and backup together? Hybrid. Whichever fits, our engineers handle the survey, design, installation, and after-sales support.",
       },
     ],
   },

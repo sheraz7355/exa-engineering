@@ -55,7 +55,6 @@
         <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
         <link href="https://fonts.googleapis.com" rel="preconnect"/>
        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-       <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 
         {{-- Google Analytics — set GA_MEASUREMENT_ID in .env to EXA's own property --}}
         @if (config('services.google_analytics.id'))
@@ -67,8 +66,6 @@
             gtag('config', @json(config('services.google_analytics.id')));
         </script>
         @endif
-
-        @fonts
 
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.jsx'])

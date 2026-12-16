@@ -60,6 +60,13 @@ php artisan queue:restart
   and `ADMIN_PASSWORD` in `.env` (see `config/admin.php`) on first setup. To
   change the password later, run `php artisan tinker` and then
   `App\Models\User::where('name', 'admin')->first()->update(['password' => 'new-password']);`
+- **Website Pages** edits the page text, photos, video, logos, contact details and
+  the solar calculator's rates and prices, laid out page by page with a search
+  box. The built-in text is in `resources/content/site.json`; only what the admin
+  changed is stored, in the `settings` table as `content.<section>`. The form is
+  described in `resources/js/data/contentSchema.js`.
+- **Store Settings** holds the store's default images, WhatsApp numbers and
+  announcements.
 - Website inquiries (contact forms) appear under **Inquiries** in the admin.
 - Client portal: `/portal/login` (credentials are issued from the admin CRM).
 
