@@ -546,15 +546,15 @@ class Seo
      */
     public static function absoluteImage(?string $img): string
     {
-        if (! $img) {
-            return static::SITE_URL.static::DEFAULT_IMG;
-        }
-
-        if (Str::startsWith($img, ['http://', 'https://'])) {
+        if (Str::startsWith((string) $img, ['http://', 'https://'])) {
             return $img;
         }
 
-        return static::SITE_URL.'/'.ltrim($img, '/');
+        // Images are served by whichever address the page was opened on, so a
+        // link shared before the domain points here still shows its picture.
+        $base = app()->runningInConsole() ? static::SITE_URL : request()->getSchemeAndHttpHost();
+
+        return $base.'/'.ltrim($img ?: static::DEFAULT_IMG, '/');
     }
 
     /** Contact details as edited in Admin > Website Pages. */
