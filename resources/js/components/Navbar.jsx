@@ -57,11 +57,11 @@ export default function Navbar() {
                     </nav>
 
                     <div className="flex items-center gap-3">
-                        <div ref={glowRef} className="relative hidden xl:inline-flex group items-center justify-center rounded-full p-[2px] overflow-hidden shadow-[0_0_20px_color-mix(in_srgb,var(--color-primary-light)_25%,transparent)] transition-shadow hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-primary-light)_45%,transparent)]">
-                            <span className="absolute left-1/2 top-1/2 aspect-square w-[130%] -translate-x-1/2 -translate-y-1/2 animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,var(--color-emerald-400)_30%,var(--color-primary-light)_50%,transparent_70%)] opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
+                        <div ref={glowRef} className="relative hidden xl:inline-flex group items-center justify-center rounded-full p-[2px] overflow-hidden shadow-[0_0_20px_color-mix(in_srgb,var(--color-primary)_30%,transparent)] transition-shadow hover:shadow-[0_0_30px_color-mix(in_srgb,var(--color-primary)_50%,transparent)]">
+                            <span className="absolute left-1/2 top-1/2 aspect-square w-[130%] -translate-x-1/2 -translate-y-1/2 animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,var(--color-emerald-400)_30%,var(--color-primary)_50%,transparent_70%)] opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
                             <Link
                                 href="/contact"
-                                className="relative inline-flex h-full w-full items-center justify-center whitespace-nowrap rounded-full bg-dark-hover px-6 py-2.5 text-base font-bold text-white transition-colors group-hover:bg-black/90 z-10 2xl:px-8 2xl:py-3 2xl:text-lg"
+                                className="relative inline-flex h-full w-full items-center justify-center whitespace-nowrap rounded-full bg-black/90 px-6 py-2.5 text-base font-bold text-white transition-colors group-hover:bg-black z-10 2xl:px-8 2xl:py-3 2xl:text-lg"
                             >
                                 Request Consultation
                             </Link>
@@ -136,12 +136,12 @@ export default function Navbar() {
                                 </li>
                             ))}
                             <li className="pt-6 mt-2 border-t border-white/10">
-                                <div className="relative inline-flex w-full group items-center justify-center rounded-full p-[2px] overflow-hidden shadow-[0_0_20px_color-mix(in_srgb,var(--color-primary-light)_25%,transparent)]">
-                                    <span className="absolute left-1/2 top-1/2 aspect-square w-[130%] -translate-x-1/2 -translate-y-1/2 animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,var(--color-emerald-400)_30%,var(--color-primary-light)_50%,transparent_70%)]" />
+                                <div className="relative inline-flex w-full group items-center justify-center rounded-full p-[2px] overflow-hidden shadow-[0_0_20px_color-mix(in_srgb,var(--color-primary)_30%,transparent)]">
+                                    <span className="absolute left-1/2 top-1/2 aspect-square w-[130%] -translate-x-1/2 -translate-y-1/2 animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,var(--color-emerald-400)_30%,var(--color-primary)_50%,transparent_70%)]" />
                                     <Link
                                         href="/contact"
                                         onClick={() => setOpen(false)}
-                                        className="relative inline-flex w-full justify-center items-center bg-dark-hover text-white px-8 py-4 rounded-full text-lg font-bold z-10"
+                                        className="relative inline-flex w-full justify-center items-center bg-black/90 text-white px-8 py-4 rounded-full text-lg font-bold z-10"
                                     >
                                         Request Consultation
                                     </Link>
