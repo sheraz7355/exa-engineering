@@ -15,13 +15,13 @@ export default function OtherProjects({ currentSlug }) {
       {/* Background Image + Dark Overlay */}
       <div className="absolute inset-0 z-0">
         <img decoding="async" src="/background.webp" alt="" loading="lazy" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-[#064e83]/80" />
+        <div className="absolute inset-0 bg-[#0850a1]/80" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         <div ref={sectionRef} className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 overflow-hidden">
           <div>
-            <span className="border border-[#f17e20]/50 rounded-full px-4 py-1 text-sm text-[#f17e20] bg-white/5">
+            <span className="border border-[#f5821f]/50 rounded-full px-4 py-1 text-sm text-[#f5821f] bg-white/5">
               Other Projects
             </span>
             <h2
@@ -37,7 +37,7 @@ export default function OtherProjects({ currentSlug }) {
           </div>
           <Link
             href="/projects"
-            className="bg-[#ffa94d] text-[#064e83] px-6 py-2.5 rounded-full font-bold flex items-center gap-2 hover:bg-white transition shrink-0"
+            className="bg-[#ffa94d] text-[#0850a1] px-6 py-2.5 rounded-full font-bold flex items-center gap-2 hover:bg-white transition shrink-0"
           >
             More Projects <ArrowUpRight className="w-4 h-4" />
           </Link>

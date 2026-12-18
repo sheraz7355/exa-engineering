@@ -18,7 +18,7 @@ export default function HeroSection() {
                     
                     {/* Background Mask & Static Hero Image */}
                     <div
-                        className="absolute inset-0 z-0 overflow-hidden bg-[#064e83] hero-mask"
+                        className="absolute inset-0 z-0 overflow-hidden bg-[#0850a1] hero-mask"
                     >
                         <img
                             src={heroImage}

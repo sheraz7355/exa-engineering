@@ -4,7 +4,7 @@ import axios from "axios";
 import { Loader2, CheckCircle2, Download, ExternalLink, ArrowLeft, Check, X } from "lucide-react";
 
 const inputCls =
-  "w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-[#f17e20] focus:ring-2 focus:ring-[#f17e20]/20 outline-none";
+  "w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-[#f5821f] focus:ring-2 focus:ring-[#f5821f]/20 outline-none";
 
 export default function CertificateEditor() {
   const navigate = useNavigate();
@@ -86,7 +86,7 @@ export default function CertificateEditor() {
           <div className="w-14 h-14 rounded-full bg-green-50 flex items-center justify-center mx-auto mb-4">
             <CheckCircle2 className="w-8 h-8 text-green-600" />
           </div>
-          <h1 className="text-2xl font-black text-[#064e83]">Certificate Issued</h1>
+          <h1 className="text-2xl font-black text-[#0850a1]">Certificate Issued</h1>
           <p className="text-gray-500 text-sm mt-1">
             {issued.reference} · {issued.client_name}
           </p>
@@ -97,7 +97,7 @@ export default function CertificateEditor() {
           <div className="flex flex-col sm:flex-row gap-3 mt-6">
             <a
               href={`/verify/${issued.uuid}/download`}
-              className="flex-1 flex items-center justify-center gap-2 bg-[#f17e20] text-[#064e83] font-bold py-3 rounded-xl text-sm hover:bg-[#d96a0d] transition-colors"
+              className="flex-1 flex items-center justify-center gap-2 bg-[#f5821f] text-[#0850a1] font-bold py-3 rounded-xl text-sm hover:bg-[#dd6f0e] transition-colors"
             >
               <Download className="w-4 h-4" /> Download PDF
             </a>
@@ -117,7 +117,7 @@ export default function CertificateEditor() {
                 setIssued(null);
                 setForm({ certificate_type: "Building Fitness Certificate", reference: "", issue_date: today, client_name: "", address: "", valid_years: 2 });
               }}
-              className="flex-1 text-sm font-bold text-[#064e83] py-2 hover:underline"
+              className="flex-1 text-sm font-bold text-[#0850a1] py-2 hover:underline"
             >
               Issue Another
             </button>
@@ -133,10 +133,10 @@ export default function CertificateEditor() {
   // ---- Form ----
   return (
     <div>
-      <button onClick={() => navigate("/certificates")} className="flex items-center gap-1.5 text-sm font-bold text-gray-500 hover:text-[#064e83] mb-4">
+      <button onClick={() => navigate("/certificates")} className="flex items-center gap-1.5 text-sm font-bold text-gray-500 hover:text-[#0850a1] mb-4">
         <ArrowLeft className="w-4 h-4" /> Certificates
       </button>
-      <h1 className="text-2xl font-black text-[#064e83] mb-6">Issue Certificate</h1>
+      <h1 className="text-2xl font-black text-[#0850a1] mb-6">Issue Certificate</h1>
 
       <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl">
         <div className="bg-white rounded-2xl border border-gray-100 p-6 space-y-4">
@@ -199,14 +199,14 @@ export default function CertificateEditor() {
           </div>
         </div>
 
-        <div className="bg-[#064e83]/[0.03] border border-[#064e83]/10 rounded-2xl p-4 text-xs text-gray-500 leading-relaxed">
+        <div className="bg-[#0850a1]/[0.03] border border-[#0850a1]/10 rounded-2xl p-4 text-xs text-gray-500 leading-relaxed">
           The header, certified body text, engineer details, signature, stamp and footer are fixed.
           A unique QR code linking to a public verification page is generated automatically on issue.
         </div>
 
         <div className="flex items-center gap-3 pb-8">
           <button type="submit" disabled={saving || refStatus === "taken" || refStatus === "checking"}
-            className="flex items-center gap-2 bg-[#f17e20] text-[#064e83] px-6 py-3 rounded-xl font-bold hover:bg-[#d96a0d] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+            className="flex items-center gap-2 bg-[#f5821f] text-[#0850a1] px-6 py-3 rounded-xl font-bold hover:bg-[#dd6f0e] transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
             {saving && <Loader2 className="w-4 h-4 animate-spin" />}
             {saving ? "Issuing..." : "Issue Certificate"}
           </button>

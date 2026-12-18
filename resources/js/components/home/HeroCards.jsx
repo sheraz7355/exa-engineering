@@ -131,7 +131,7 @@ export default function HeroCards({ overlay = false }) {
 
               {/* Left: Text */}
               <div className="flex flex-col justify-start flex-1 py-0.5">
-                <h3 className="whitespace-pre-line font-bold text-[20px] lg:text-[22px] xl:text-[34px] leading-tight tracking-[-0.02em] text-[#064e83]">
+                <h3 className="whitespace-pre-line font-bold text-[20px] lg:text-[22px] xl:text-[34px] leading-tight tracking-[-0.02em] text-[#0850a1]">
                   {copy.videoTitle}
                 </h3>
                 <p className="text-[11px] lg:text-[12px] xl:text-[14px] leading-snug font-medium tracking-[-0.02em] text-black mt-3 xl:mt-4 overflow-hidden text-ellipsis line-clamp-4 xl:line-clamp-none">
@@ -182,7 +182,7 @@ export default function HeroCards({ overlay = false }) {
                 {/* Sound toggle — always visible, bottom-left */}
                 <button
                   onClick={toggleMute}
-                  className="absolute bottom-2 left-2 xl:bottom-3 xl:left-3 z-20 w-7 h-7 xl:w-9 xl:h-9 bg-black/60 rounded-full flex items-center justify-center text-white hover:bg-[#f17e20] hover:text-[#064e83] transition-all duration-200 shadow-md"
+                  className="absolute bottom-2 left-2 xl:bottom-3 xl:left-3 z-20 w-7 h-7 xl:w-9 xl:h-9 bg-black/60 rounded-full flex items-center justify-center text-white hover:bg-[#f5821f] hover:text-[#0850a1] transition-all duration-200 shadow-md"
                   aria-label={isMuted ? "Unmute video" : "Mute video"}
                 >
                   {isMuted ? (
@@ -233,7 +233,7 @@ export default function HeroCards({ overlay = false }) {
 
             <button
               onClick={toggleMute}
-              className="absolute bottom-3 left-3 z-20 w-9 h-9 bg-black/60 rounded-full flex items-center justify-center text-white hover:bg-[#f17e20] hover:text-[#064e83] transition-all duration-200 shadow-md"
+              className="absolute bottom-3 left-3 z-20 w-9 h-9 bg-black/60 rounded-full flex items-center justify-center text-white hover:bg-[#f5821f] hover:text-[#0850a1] transition-all duration-200 shadow-md"
               aria-label={isMuted ? "Unmute video" : "Mute video"}
             >
               {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
@@ -254,8 +254,8 @@ export default function HeroCards({ overlay = false }) {
               <p className="whitespace-pre-line text-[12px] md:text-[13px] lg:text-[11px] xl:text-[14px] font-bold text-black leading-tight">{copy.statLabel}</p>
             </div>
             <div className="flex-1">
-              <div className="w-10 h-10 md:w-12 md:h-12 lg:w-9 lg:h-9 xl:w-12 xl:h-12 bg-[#f17e20] rounded-[0.8rem] xl:rounded-[1rem] flex items-center justify-center mb-2 xl:mb-3">
-                <User className="w-5 h-5 md:w-6 md:h-6 lg:w-4 lg:h-4 xl:w-6 xl:h-6 text-[#064e83]" />
+              <div className="w-10 h-10 md:w-12 md:h-12 lg:w-9 lg:h-9 xl:w-12 xl:h-12 bg-[#f5821f] rounded-[0.8rem] xl:rounded-[1rem] flex items-center justify-center mb-2 xl:mb-3">
+                <User className="w-5 h-5 md:w-6 md:h-6 lg:w-4 lg:h-4 xl:w-6 xl:h-6 text-[#0850a1]" />
               </div>
               <p className="whitespace-pre-line text-[12px] md:text-[13px] lg:text-[11px] xl:text-[14px] font-bold text-black leading-tight">{copy.badgeLabel}</p>
             </div>
@@ -263,11 +263,11 @@ export default function HeroCards({ overlay = false }) {
         </div>
 
         {/* Card 3: Signal-orange highlight CTA */}
-        <div className={`bg-[#f17e20] p-6 md:p-8 rounded-[24px] xl:rounded-[2rem] flex flex-col justify-between shadow-[0_4px_6px_2px_rgba(0,0,0,0.1),0_2px_4px_2px_rgba(0,0,0,0.06)] ${overlay ? 'h-full' : 'h-auto min-h-[220px] md:min-h-[240px]'}`}>
+        <div className={`bg-[#f5821f] p-6 md:p-8 rounded-[24px] xl:rounded-[2rem] flex flex-col justify-between shadow-[0_4px_6px_2px_rgba(0,0,0,0.1),0_2px_4px_2px_rgba(0,0,0,0.06)] ${overlay ? 'h-full' : 'h-auto min-h-[220px] md:min-h-[240px]'}`}>
           <h3 className="font-black text-[1.8rem] md:text-[2rem] lg:text-[1.6rem] xl:text-[2.2rem] text-black tracking-tight leading-[1.05] mb-6">
             {copy.exploreTitle}
           </h3>
-          <Link href = "/solutions"className="bg-[#064e83] text-white w-max px-6 lg:px-5 xl:px-7 py-3 lg:py-2.5 xl:py-3.5 rounded-full text-[13px] md:text-[14px] lg:text-[12px] xl:text-[14px] font-bold hover:bg-white hover:text-black transition-colors shadow-lg flex items-center gap-2 mt-auto">
+          <Link href = "/solutions"className="bg-[#0850a1] text-white w-max px-6 lg:px-5 xl:px-7 py-3 lg:py-2.5 xl:py-3.5 rounded-full text-[13px] md:text-[14px] lg:text-[12px] xl:text-[14px] font-bold hover:bg-white hover:text-black transition-colors shadow-lg flex items-center gap-2 mt-auto">
             {copy.exploreButton} <ArrowUpRight className="w-4 h-4 lg:w-3 lg:h-3 xl:w-4 xl:h-4" />
           </Link>
         </div>
@@ -282,7 +282,7 @@ export default function HeroCards({ overlay = false }) {
         >
           <button
             onClick={closeFullscreen}
-            className="absolute top-4 right-4 md:top-6 md:right-6 z-10 w-11 h-11 md:w-12 md:h-12 bg-white/10 hover:bg-[#f17e20] hover:text-[#064e83] rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-lg border border-white/20"
+            className="absolute top-4 right-4 md:top-6 md:right-6 z-10 w-11 h-11 md:w-12 md:h-12 bg-white/10 hover:bg-[#f5821f] hover:text-[#0850a1] rounded-full flex items-center justify-center text-white transition-all duration-200 shadow-lg border border-white/20"
             aria-label="Close video"
           >
             <X className="w-5 h-5 md:w-6 md:h-6" />

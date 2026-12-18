@@ -36,7 +36,7 @@ class Seo
     public const GEO_LAT     = '31.4697';
     public const GEO_LNG     = '74.2728';
     public const LOCALE      = 'en_PK';
-    public const THEME_COLOR = '#064e83';
+    public const THEME_COLOR = '#0850a1';
 
     /**
      * A broad, coherent keyword universe covering every service, system type,

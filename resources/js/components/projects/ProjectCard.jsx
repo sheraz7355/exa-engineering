@@ -73,7 +73,7 @@ export default function ProjectCard({
         {status && (
           <span
             className={`absolute right-4 top-4 z-20 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-wide shadow-md ${
-              status === "Ongoing" ? "bg-[#f17e20] text-[#072b61]" : "bg-white text-[#072b61]"
+              status === "Ongoing" ? "bg-[#f5821f] text-[#072b61]" : "bg-white text-[#072b61]"
             }`}
           >
             <span className={`h-1.5 w-1.5 rounded-full bg-[#072b61] ${status === "Ongoing" ? "animate-pulse" : ""}`} />

@@ -28,7 +28,7 @@ function RowFields({ row, index, updateRow, allCategoryOptions, allBrandOptions 
         <input
           value={row.data.name}
           onChange={(e) => updateRow(index, "name", e.target.value)}
-          className="w-full px-2 py-1.5 rounded-lg border border-transparent hover:border-gray-200 focus:border-[#f17e20] text-sm font-medium outline-none bg-transparent"
+          className="w-full px-2 py-1.5 rounded-lg border border-transparent hover:border-gray-200 focus:border-[#f5821f] text-sm font-medium outline-none bg-transparent"
         />
         <span className={`inline-block text-[10px] font-bold px-1.5 py-0.5 rounded-full mt-0.5 ${
           row.action === "delete" ? "bg-red-50 text-red-700"
@@ -73,7 +73,7 @@ function RowFields({ row, index, updateRow, allCategoryOptions, allBrandOptions 
           step="0.01"
           value={row.data.price ?? ""}
           onChange={(e) => updateRow(index, "price", e.target.value === "" ? null : Number(e.target.value))}
-          className="w-28 px-2 py-1.5 rounded-lg border border-gray-200 text-sm outline-none focus:border-[#f17e20]"
+          className="w-28 px-2 py-1.5 rounded-lg border border-gray-200 text-sm outline-none focus:border-[#f5821f]"
         />
         {row.status === "price-change" && (
           <p className="text-[11px] text-amber-600 mt-0.5 whitespace-nowrap">
@@ -89,7 +89,7 @@ function RowFields({ row, index, updateRow, allCategoryOptions, allBrandOptions 
           onChange={(e) => updateRow(index, "internal_price", e.target.value === "" ? null : Number(e.target.value))}
           placeholder="—"
           title="Internal price — hidden from store, used for dealer margin"
-          className="w-28 px-2 py-1.5 rounded-lg border border-gray-200 text-sm text-gray-600 outline-none focus:border-[#f17e20]"
+          className="w-28 px-2 py-1.5 rounded-lg border border-gray-200 text-sm text-gray-600 outline-none focus:border-[#f5821f]"
         />
       </td>
       <td className="px-3 py-2">
@@ -97,7 +97,7 @@ function RowFields({ row, index, updateRow, allCategoryOptions, allBrandOptions 
           type="date"
           value={row.data.price_date ?? ""}
           onChange={(e) => updateRow(index, "price_date", e.target.value || null)}
-          className="px-2 py-1.5 rounded-lg border border-gray-200 text-sm outline-none focus:border-[#f17e20]"
+          className="px-2 py-1.5 rounded-lg border border-gray-200 text-sm outline-none focus:border-[#f5821f]"
         />
       </td>
       <td className="px-3 py-2 text-xs text-gray-400">
@@ -112,7 +112,7 @@ function SectionTable({ title, count, accentColor, rows, rowIndices, updateRow, 
     <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
       <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
         <span className={`w-2.5 h-2.5 rounded-full ${accentColor}`} />
-        <h3 className="text-sm font-black text-[#064e83]">{title}</h3>
+        <h3 className="text-sm font-black text-[#0850a1]">{title}</h3>
         <span className="text-xs font-bold text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">{count}</span>
       </div>
       {count === 0 ? (
@@ -137,7 +137,7 @@ function SectionTable({ title, count, accentColor, rows, rowIndices, updateRow, 
                         type="checkbox"
                         checked={row.include}
                         onChange={() => toggleInclude(idx)}
-                        className="w-4 h-4 accent-[#064e83]"
+                        className="w-4 h-4 accent-[#0850a1]"
                       />
                     </td>
                     <RowFields
@@ -154,7 +154,7 @@ function SectionTable({ title, count, accentColor, rows, rowIndices, updateRow, 
                         className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
                           row.action === "delete"
                             ? "bg-red-50 hover:bg-red-100 text-red-500 hover:text-red-700"
-                            : "bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-[#064e83]"
+                            : "bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-[#0850a1]"
                         }`}
                       >
                         {row.action === "delete" ? <Trash2 className="w-3.5 h-3.5" /> : <ArrowRightLeft className="w-3.5 h-3.5" />}
@@ -331,7 +331,7 @@ export default function ImportManager() {
           <ArrowLeft className="w-4 h-4" />
         </Link>
         <div>
-          <h1 className="text-2xl font-black text-[#064e83]">Batch Import</h1>
+          <h1 className="text-2xl font-black text-[#0850a1]">Batch Import</h1>
           <p className="text-sm text-gray-500">
             Upload a filled template — review every row before anything is saved.
           </p>
@@ -343,7 +343,7 @@ export default function ImportManager() {
         <div className="bg-white rounded-2xl border border-gray-100 p-8">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 justify-between mb-6">
             <div>
-              <h2 className="font-black text-[#064e83]">1 · Get a template</h2>
+              <h2 className="font-black text-[#0850a1]">1 · Get a template</h2>
               <p className="text-xs text-gray-400 mt-1">
                 Each template has the right columns for that product type. Row 2 explains what to enter in every column.
               </p>
@@ -372,13 +372,13 @@ export default function ImportManager() {
             </div>
           </div>
 
-          <h2 className="font-black text-[#064e83] mb-1">2 · Upload the filled file</h2>
+          <h2 className="font-black text-[#0850a1] mb-1">2 · Upload the filled file</h2>
           <p className="text-xs text-gray-400 mb-4">
             Works for both jobs: adding new products and batch-updating rates of existing ones
             (rows are matched to products by name + specs). Accepts .xlsx and .csv.
           </p>
 
-          <label className="border-2 border-dashed border-gray-200 hover:border-[#f17e20] rounded-2xl p-10 flex flex-col items-center justify-center cursor-pointer transition-colors">
+          <label className="border-2 border-dashed border-gray-200 hover:border-[#f5821f] rounded-2xl p-10 flex flex-col items-center justify-center cursor-pointer transition-colors">
             <input
               ref={fileRef}
               type="file"
@@ -406,7 +406,7 @@ export default function ImportManager() {
           {/* Summary */}
           <div className="bg-white rounded-2xl border border-gray-100 p-5">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-sm font-black text-[#064e83]">
+              <span className="text-sm font-black text-[#0850a1]">
                 {preview.summary.total} rows read
               </span>
               <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${STATUS_STYLE["new"]}`}>
@@ -545,7 +545,7 @@ export default function ImportManager() {
 
           <div className="flex items-center justify-between gap-4 pb-6">
             <p className="text-sm text-gray-500">
-              <span className="font-black text-[#064e83]">{includedRows.length}</span> of {rows.length} rows selected
+              <span className="font-black text-[#0850a1]">{includedRows.length}</span> of {rows.length} rows selected
               {unapprovedCategories.length > 0 && (
                 <span className="text-amber-600 font-bold"> · approve or remap new categories first</span>
               )}
@@ -553,7 +553,7 @@ export default function ImportManager() {
             <button
               onClick={commit}
               disabled={committing || includedRows.length === 0 || unapprovedCategories.length > 0}
-              className="flex items-center gap-2 bg-[#f17e20] text-[#064e83] px-6 py-3 rounded-xl text-sm font-bold hover:bg-[#d96a0d] disabled:opacity-50"
+              className="flex items-center gap-2 bg-[#f5821f] text-[#0850a1] px-6 py-3 rounded-xl text-sm font-bold hover:bg-[#dd6f0e] disabled:opacity-50"
             >
               {committing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
               Apply Import
@@ -565,8 +565,8 @@ export default function ImportManager() {
       {/* Step 3: result */}
       {result && (
         <div className="bg-white rounded-2xl border border-gray-100 p-8 text-center">
-          <Sparkles className="w-10 h-10 text-[#d96a0d] mx-auto mb-3" />
-          <h2 className="text-xl font-black text-[#064e83] mb-2">Import complete</h2>
+          <Sparkles className="w-10 h-10 text-[#dd6f0e] mx-auto mb-3" />
+          <h2 className="text-xl font-black text-[#0850a1] mb-2">Import complete</h2>
           <p className="text-sm text-gray-500 mb-5">
             <span className="font-bold text-blue-700">{result.created} created</span> ·{" "}
             <span className="font-bold text-amber-700">{result.updated} updated</span> ·{" "}
@@ -589,7 +589,7 @@ export default function ImportManager() {
             </button>
             <Link
               to="/store"
-              className="bg-[#f17e20] text-[#064e83] px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-[#d96a0d]"
+              className="bg-[#f5821f] text-[#0850a1] px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-[#dd6f0e]"
             >
               Go to Products
             </Link>

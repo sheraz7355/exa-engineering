@@ -9,12 +9,12 @@
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary: #f17e20;
+  --color-primary: #f5821f;
   /* Profile orange */
-  --color-primary-hover: #d96a0d;
-  --color-dark-bg: #064e83;
+  --color-primary-hover: #dd6f0e;
+  --color-dark-bg: #0850a1;
   /* Deep royal blue */
-  --color-dark-card: #0a5d99;
+  --color-dark-card: #0b5fbd;
   --color-light-bg: #f1f6fc;
   --color-text-main: #14243d;
   --color-text-muted: #64748b;
@@ -68,10 +68,10 @@ body {
 
 /* Custom utility for the liquid glass effect if you prefer a class */
 .glass-nav {
-  background: rgba(6, 78, 131, 0.75);
+  background: rgba(8, 80, 161, 0.75);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(241, 126, 32, 0.15);
+  border: 1px solid rgba(245, 130, 31, 0.15);
 }
 
 @keyframes logo-marquee {
