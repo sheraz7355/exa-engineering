@@ -6,10 +6,10 @@
         * { font-family: DejaVu Sans, sans-serif; }
         body { font-size: 9px; color: #1a1a1a; margin: 24px; }
         .header { border-bottom: 3px solid #f5821f; padding-bottom: 8px; margin-bottom: 12px; }
-        .header h1 { margin: 0; font-size: 16px; color: #0850a1; }
+        .header h1 { margin: 0; font-size: 16px; color: #0b3c82; }
         .header p { margin: 2px 0 0; color: #555; }
         table { width: 100%; border-collapse: collapse; }
-        th { background: #0850a1; color: #f5821f; text-align: left; padding: 5px 6px; font-size: 8px; text-transform: uppercase; }
+        th { background: #0b3c82; color: #f5821f; text-align: left; padding: 5px 6px; font-size: 8px; text-transform: uppercase; }
         td { padding: 4px 6px; border-bottom: 1px solid #e5e5e5; }
         tr:nth-child(even) td { background: #f7f8f6; }
         .price { text-align: right; white-space: nowrap; font-weight: bold; }

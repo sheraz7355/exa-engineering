@@ -9,7 +9,7 @@
      Taken from the EXA company profile PDF. Every other brand shade below
      is worked out from them automatically. */
   --color-primary: #f5821f;   /* brand orange */
-  --color-dark-bg: #0850a1;   /* brand blue */
+  --color-dark-bg: #0b3c82;   /* brand blue (deep royal, client choice) */
 
   --color-primary-hover: color-mix(in oklab, var(--color-primary) 86%, black);
   --color-primary-light: color-mix(in oklab, var(--color-primary) 72%, white);
