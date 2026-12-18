@@ -13,16 +13,16 @@ export default function Financing() {
           <Landmark className="h-7 w-7 sm:h-8 sm:w-8 shrink-0 text-primary" />
           <h2 className="text-2xl sm:text-3xl font-bold">{title}</h2>
         </div>
-        <p className="mb-8 max-w-3xl text-sm sm:text-base text-gray-300 leading-relaxed">
+        <p className="mb-8 max-w-3xl text-sm sm:text-base text-white leading-relaxed">
           {intro}
         </p>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {options.map((opt, i) => (
             <div key={`${opt.title}-${i}`} className="space-y-4">
-              <h3 className="text-lg font-bold text-primary">{opt.title}</h3>
+              <h3 className="text-lg font-bold text-white">{opt.title}</h3>
               <ul className="space-y-2">
                 {opt.details.map((d) => (
-                  <li key={d} className="flex items-start gap-2 text-sm text-gray-400">
+                  <li key={d} className="flex items-start gap-2 text-sm text-white">
                     <div className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                     {d}
                   </li>
@@ -34,7 +34,7 @@ export default function Financing() {
 
         {/* Financing Partners */}
         <div className="mt-12 border-t border-white/10 pt-8">
-          <p className="mb-6 text-center text-xs font-bold uppercase tracking-[0.2em] text-gray-400">
+          <p className="mb-6 text-center text-xs font-bold uppercase tracking-[0.2em] text-white">
             {banksTitle}
           </p>
           <div className="flex flex-wrap justify-center gap-3 sm:gap-4">

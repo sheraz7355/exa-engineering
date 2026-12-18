@@ -166,7 +166,7 @@ export default function InquiryForm({
         disabled={sending}
         className={`inline-flex items-center justify-center gap-2 font-bold transition disabled:cursor-not-allowed disabled:opacity-70 ${
           compact
-            ? "mt-1 w-full rounded-lg bg-primary py-2.5 text-sm text-dark-bg hover:bg-primary-hover"
+            ? "mt-1 w-full rounded-lg bg-primary py-2.5 text-sm text-white hover:bg-primary-hover"
             : "rounded-full bg-dark-bg px-8 py-3 text-white hover:bg-primary hover:text-dark-bg"
         }`}
       >

@@ -45,10 +45,10 @@ export default function Certificates() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-black text-[#0850a1]">Certificates</h1>
+        <h1 className="text-2xl font-black text-dark-bg">Certificates</h1>
         <Link
           to="/certificates/new"
-          className="flex items-center gap-2 bg-[#f5821f] text-[#0850a1] px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-[#dd6f0e] transition-colors"
+          className="flex items-center gap-2 bg-primary text-dark-bg px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-primary-hover transition-colors"
         >
           <Plus className="w-4 h-4" />
           Issue Certificate
@@ -82,7 +82,7 @@ export default function Certificates() {
               {certificates.map((c) => (
                 <tr key={c.id} className="border-b border-gray-50 hover:bg-gray-50/50 transition-colors">
                   <td className="px-5 py-4">
-                    <p className="font-bold text-[#0850a1] text-sm">{c.reference}</p>
+                    <p className="font-bold text-dark-bg text-sm">{c.reference}</p>
                     <p className="text-xs text-gray-400 mt-0.5">{c.certificate_type}</p>
                   </td>
                   <td className="px-5 py-4">
@@ -112,7 +112,7 @@ export default function Certificates() {
                         <ExternalLink className="w-4 h-4" />
                       </a>
                       <a href={`/verify/${c.uuid}/download`} title="Download PDF"
-                        className="w-8 h-8 rounded-lg bg-[#f5821f]/20 hover:bg-[#f5821f]/40 flex items-center justify-center text-[#0850a1] transition-colors">
+                        className="w-8 h-8 rounded-lg bg-primary/20 hover:bg-primary/40 flex items-center justify-center text-dark-bg transition-colors">
                         <Download className="w-4 h-4" />
                       </a>
                       <button onClick={() => toggleRevoke(c.id)} title={c.status === "valid" ? "Revoke" : "Restore"}
@@ -137,13 +137,13 @@ export default function Certificates() {
       {qrView && (
         <div className="fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4" onClick={() => setQrView(null)}>
           <div className="bg-white rounded-3xl p-8 max-w-sm w-full text-center" onClick={(e) => e.stopPropagation()}>
-            <h3 className="font-bold text-[#0850a1] mb-1">{qrView.reference}</h3>
+            <h3 className="font-bold text-dark-bg mb-1">{qrView.reference}</h3>
             <p className="text-sm text-gray-500 mb-4">{qrView.client_name}</p>
             <img src={qrView.qr} alt="QR" className="w-56 h-56 mx-auto" />
             <p className="text-xs text-gray-400 mt-3 break-all">{qrView.verify_url}</p>
             <div className="flex gap-2 mt-5">
               <a href={`/verify/${qrView.uuid}/download`}
-                className="flex-1 bg-[#f5821f] text-[#0850a1] font-bold py-2.5 rounded-xl text-sm hover:bg-[#dd6f0e] transition-colors">
+                className="flex-1 bg-primary text-dark-bg font-bold py-2.5 rounded-xl text-sm hover:bg-primary-hover transition-colors">
                 Download PDF
               </a>
               <button onClick={() => setQrView(null)}

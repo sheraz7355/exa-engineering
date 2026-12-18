@@ -62,7 +62,7 @@ export default function Footprint({ showLocations = true }) {
                 <li
                   key={`${loc.city}-${i}`}
                   className={`relative overflow-hidden rounded-[1.5rem] p-6 ${
-                    i === 0 ? "bg-primary text-dark-bg" : "border border-gray-200 bg-white text-dark-bg"
+                    i === 0 ? "bg-primary text-white" : "border border-gray-200 bg-white text-dark-bg"
                   }`}
                 >
                   <div className="mb-6 flex items-center justify-between">

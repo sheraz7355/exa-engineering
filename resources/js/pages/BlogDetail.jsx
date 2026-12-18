@@ -100,7 +100,7 @@ export default function BlogDetail({ slug }) {
         </Link>
 
         {/* Category */}
-        <span className="mb-5 inline-block rounded-full bg-primary px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-widest text-dark-bg">
+        <span className="mb-5 inline-block rounded-full bg-primary px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-widest text-white">
           {post.category}
         </span>
 
@@ -174,7 +174,7 @@ export default function BlogDetail({ slug }) {
           </div>
           <Link
             href="/contact"
-            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-7 py-3 font-bold text-dark-bg transition-colors hover:bg-white"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-7 py-3 font-bold text-white transition-colors hover:bg-white hover:text-dark-bg"
           >
             Get a Free Consultation <ArrowRight className="h-4 w-4" />
           </Link>

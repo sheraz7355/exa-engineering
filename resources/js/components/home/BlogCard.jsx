@@ -11,7 +11,7 @@ export default function BlogCard({ title, img, category, date, readTime, excerpt
       {/* Zoomable Image Container */}
       <div className="relative w-full h-52 overflow-hidden">
         {/* Floating Category Badge */}
-        <span className="absolute top-4 left-4 z-10 bg-primary text-dark-bg font-extrabold text-[10px] uppercase tracking-widest px-3 py-1.5 rounded-full shadow-md">
+        <span className="absolute top-4 left-4 z-10 bg-primary text-white font-extrabold text-[10px] uppercase tracking-widest px-3 py-1.5 rounded-full shadow-md">
           {category}
         </span>
         

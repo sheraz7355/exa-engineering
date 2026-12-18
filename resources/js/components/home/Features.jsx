@@ -55,14 +55,14 @@ export default function Features() {
                 className="relative w-full group drop-shadow-sm hover:drop-shadow-md transition-all"
               >
                 {/* Background Box 1: Right Side (Cutout minus 64px/80px/96px) */}
-                <div className="absolute top-0 right-0 w-[calc(100%-64px)] sm:w-[calc(100%-80px)] lg:w-[calc(100%-96px)] h-full bg-[#0850a1] transition-colors group-hover:bg-[#0b5fbd] rounded-[1.5rem] rounded-bl-none z-0"></div>
+                <div className="absolute top-0 right-0 w-[calc(100%-64px)] sm:w-[calc(100%-80px)] lg:w-[calc(100%-96px)] h-full bg-dark-bg transition-colors group-hover:bg-dark-card rounded-[1.5rem] rounded-bl-none z-0"></div>
 
                 {/* Background Box 2: Bottom Side */}
-                <div className="absolute bottom-0 left-0 w-full h-[calc(100%-64px)] sm:h-[calc(100%-80px)] lg:h-[calc(100%-96px)] bg-[#0850a1] transition-colors group-hover:bg-[#0b5fbd] rounded-[1.5rem] rounded-tr-none z-0"></div>
+                <div className="absolute bottom-0 left-0 w-full h-[calc(100%-64px)] sm:h-[calc(100%-80px)] lg:h-[calc(100%-96px)] bg-dark-bg transition-colors group-hover:bg-dark-card rounded-[1.5rem] rounded-tr-none z-0"></div>
 
                 {/* Inner Corner Inverted SVG */}
                 <svg
-                  className="absolute z-0 text-[#0850a1] group-hover:text-[#0b5fbd] transition-colors 
+                  className="absolute z-0 text-dark-bg group-hover:text-dark-card transition-colors 
                     top-[40px] left-[40px] w-[24px] h-[24px] 
                     sm:top-[56px] sm:left-[56px] sm:w-[24px] sm:h-[24px] 
                     lg:top-[64px] lg:left-[64px] lg:w-[32px] lg:h-[32px]"
@@ -74,7 +74,7 @@ export default function Features() {
 
                 {/* Floating Number Box */}
                 <div
-                  className="absolute z-20 flex items-center justify-center bg-[#f5821f] text-[#0850a1] font-black
+                  className="absolute z-20 flex items-center justify-center bg-primary text-white font-black
                     top-[8px] left-[8px] w-[48px] h-[48px] rounded-[1rem] text-[1.1rem]
                     sm:top-[12px] sm:left-[12px] sm:w-[56px] sm:h-[56px] sm:rounded-[1.15rem] sm:text-[1.3rem]
                     lg:top-[16px] lg:left-[16px] lg:w-[64px] lg:h-[64px] lg:rounded-[1.25rem] lg:text-[1.5rem]"
@@ -90,13 +90,13 @@ export default function Features() {
                     lg:min-h-[140px] lg:py-8 lg:pr-8 lg:pl-[116px]"
                 >
                   <h3
-                    className="text-[#f5821f] font-bold mb-1 sm:mb-1.5
+                    className="text-white font-bold mb-1 sm:mb-1.5
                     text-[1rem] sm:text-[1.15rem] lg:text-[1.3rem]"
                   >
                     {item.title}
                   </h3>
                   <p
-                    className="font-light text-gray-300 leading-relaxed
+                    className="font-normal text-white leading-relaxed
                     text-[12px] sm:text-[13px] lg:text-[14px]"
                   >
                     {item.desc}

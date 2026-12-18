@@ -31,15 +31,15 @@ export default function Projects() {
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img loading="lazy" decoding="async" src="/background.webp" alt="" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-[#0850a1]/70" />
+        <div className="absolute inset-0 bg-dark-bg/70" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
         
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16">
           <div ref={headingRef} className="max-w-3xl overflow-hidden">
-            <div className="border border-[#f5821f]/50 rounded-full px-5 py-1.5 w-max mb-6 bg-white/5">
-              <span className="text-[#f5821f] text-sm font-bold tracking-wide">{listBadge}</span>
+            <div className="border border-primary/50 rounded-full px-5 py-1.5 w-max mb-6 bg-white/5">
+              <span className="text-primary text-sm font-bold tracking-wide">{listBadge}</span>
             </div>
             <h2
               className={`text-4xl md:text-[3.5rem] font-black mb-6 leading-[1.05] tracking-tight text-white ${
@@ -50,7 +50,7 @@ export default function Projects() {
             </h2>
           </div>
           <div>
-            <Link href="/projects" className="bg-[#f5821f] text-[#0850a1] px-8 py-4 rounded-full font-bold flex items-center gap-2 hover:bg-white transition-colors shrink-0 shadow-lg">
+            <Link href="/projects" className="bg-primary text-white px-8 py-4 rounded-full font-bold flex items-center gap-2 hover:bg-white hover:text-dark-bg transition-colors shrink-0 shadow-lg">
               More Projects <ArrowUpRight className="w-5 h-5" />
             </Link>
           </div>
@@ -67,7 +67,7 @@ export default function Projects() {
                   <img decoding="async" src={project.img} alt={project.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   
                   {/* SIGNAL-ORANGE FOLDER TAB */}
-                  <div className="absolute bottom-0 left-0 bg-[#f5821f] text-[#0850a1] rounded-tr-[1.5rem] pl-5 pr-6 py-3 z-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold shadow-md">
+                  <div className="absolute bottom-0 left-0 bg-primary text-white rounded-tr-[1.5rem] pl-5 pr-6 py-3 z-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold shadow-md">
                     
                     {project.tags.map((tag, i) => {
                       const Icon = tag.icon;
@@ -82,13 +82,13 @@ export default function Projects() {
                 </div>
 
                 <div className="p-6 flex flex-col flex-1">
-                  <h3 className="text-[1.7rem] font-black mb-3 text-white group-hover:text-[#f5821f] transition-colors tracking-tight">
-                    {project.title} <span className="text-gray-400 font-light mx-2 text-xl">|</span> <span className="text-[#f5821f] text-sm font-medium tracking-wide">Location: {project.loc}</span>
+                  <h3 className="text-[1.7rem] font-black mb-3 text-white group-hover:text-primary transition-colors tracking-tight">
+                    {project.title} <span className="text-gray-400 font-light mx-2 text-xl">|</span> <span className="text-primary text-sm font-medium tracking-wide">Location: {project.loc}</span>
                   </h3>
                   <p className="text-gray-300 text-[15px] font-light leading-relaxed mb-6 flex-1">
                     {project.desc}
                   </p>
-                  <Link href={`/projects/${project.slug}`} className="bg-[#f5821f] text-[#0850a1] px-6 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 w-max hover:bg-white transition-colors mt-auto">
+                  <Link href={`/projects/${project.slug}`} className="bg-primary text-white px-6 py-2.5 rounded-full font-bold text-sm flex items-center gap-2 w-max hover:bg-white hover:text-dark-bg transition-colors mt-auto">
                     More Detail <ArrowUpRight className="w-4 h-4" />
                   </Link>
                 </div>

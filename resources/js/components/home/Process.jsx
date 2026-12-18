@@ -40,7 +40,7 @@ export default function Process() {
             className="group relative flex flex-col rounded-[2rem] border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-dark-bg hover:bg-dark-bg hover:shadow-xl"
           >
             <div className="mb-8 flex items-center justify-between">
-              <span className="flex h-14 w-14 items-center justify-center rounded-[1.1rem] bg-primary font-display text-xl font-bold text-dark-bg">
+              <span className="flex h-14 w-14 items-center justify-center rounded-[1.1rem] bg-primary font-display text-xl font-bold text-white">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-text-muted transition-colors group-hover:text-white/50">

@@ -23,7 +23,7 @@ const SOCIALS = [
 ];
 
 const linkClass =
-  "text-gray-400 hover:text-primary transition-colors text-sm flex items-center gap-2";
+  "text-white hover:text-primary transition-colors text-sm flex items-center gap-2";
 
 export default function Footer() {
   const company = useCompany();
@@ -35,7 +35,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#0850a1] text-white pt-24 pb-8 mt-20 relative overflow-hidden">
+    <footer className="bg-dark-bg text-white pt-24 pb-8 mt-20 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-1 bg-primary"></div>
       <div aria-hidden className="blueprint-grid pointer-events-none absolute inset-0 opacity-[0.05]" />
       <div className="relative max-w-7xl mx-auto px-6">
@@ -45,12 +45,12 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-6" aria-label="EXA Engineering — home">
               <ExaMark size={64} tone="light" />
-              <span className="font-display text-2xl font-bold tracking-tight">EXA <span className="font-medium text-white/60">Engineering</span></span>
+              <span className="font-display text-2xl font-bold tracking-tight">EXA <span className="font-medium text-white">Engineering</span></span>
             </Link>
-            <p className="text-sm leading-relaxed mb-2 font-medium text-primary">
+            <p className="text-sm leading-relaxed mb-2 font-medium text-white">
               {company.tagline}
             </p>
-            <p className="text-gray-400 text-sm leading-relaxed mb-6">
+            <p className="text-white text-sm leading-relaxed mb-6">
               {company.footerText}
             </p>
             <div className="flex flex-wrap gap-4">
@@ -106,8 +106,8 @@ export default function Footer() {
                   <MapPin className="text-primary w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400 font-semibold mb-1">Head Office</p>
-                  <a href={company.mapUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-gray-300 hover:text-primary transition-colors">
+                  <p className="text-sm text-white font-semibold mb-1">Head Office</p>
+                  <a href={company.mapUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-white hover:text-primary transition-colors">
                     {company.address}
                   </a>
                 </div>
@@ -117,8 +117,8 @@ export default function Footer() {
                   <Mail className="text-primary w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400 font-semibold mb-1">Email</p>
-                  <a href={company.emailHref} className="text-sm text-gray-300 hover:text-primary transition-colors">
+                  <p className="text-sm text-white font-semibold mb-1">Email</p>
+                  <a href={company.emailHref} className="text-sm text-white hover:text-primary transition-colors">
                     {company.email}
                   </a>
                 </div>
@@ -128,8 +128,8 @@ export default function Footer() {
                   <Phone className="text-primary w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400 font-semibold mb-1">Phone &amp; WhatsApp</p>
-                  <a href={company.phoneHref} className="text-sm text-gray-300 hover:text-primary transition-colors">
+                  <p className="text-sm text-white font-semibold mb-1">Phone &amp; WhatsApp</p>
+                  <a href={company.phoneHref} className="text-sm text-white hover:text-primary transition-colors">
                     {company.phone}
                   </a>
                 </div>
@@ -139,9 +139,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white">
           <p>&copy; {new Date().getFullYear()} {company.name.replace(/\.$/, "")}. All Rights Reserved.</p>
-          <Link href="/contact" className="inline-flex items-center gap-1.5 font-medium text-gray-400 hover:text-primary transition-colors">
+          <Link href="/contact" className="inline-flex items-center gap-1.5 font-medium text-white hover:text-primary transition-colors">
             Request a consultation <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>

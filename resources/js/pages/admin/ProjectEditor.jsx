@@ -37,7 +37,7 @@ const emptyForm = {
 };
 
 const inputCls =
-  "w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-[#f5821f] focus:ring-2 focus:ring-[#f5821f]/20 outline-none";
+  "w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none";
 
 export default function ProjectEditor() {
   const { id } = useParams();
@@ -130,7 +130,7 @@ export default function ProjectEditor() {
 
   return (
     <div>
-      <h1 className="text-2xl font-black text-[#0850a1] mb-6">
+      <h1 className="text-2xl font-black text-dark-bg mb-6">
         {isEditing ? "Edit Project" : "New Project"}
       </h1>
 
@@ -173,7 +173,7 @@ export default function ProjectEditor() {
             <div className="flex items-end pb-1">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" name="is_published" checked={form.is_published} onChange={handleChange}
-                  className="w-5 h-5 rounded border-gray-300 text-[#f5821f] focus:ring-[#f5821f]" />
+                  className="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary" />
                 <span className="text-sm font-bold text-gray-700">Published</span>
               </label>
             </div>
@@ -201,7 +201,7 @@ export default function ProjectEditor() {
               </div>
             ) : (
               <button type="button" onClick={() => setPickerFor("hero")}
-                className="flex items-center gap-2 px-4 py-3 rounded-xl border-2 border-dashed border-gray-300 text-gray-400 text-sm hover:border-[#f5821f] hover:text-[#0850a1] transition-colors">
+                className="flex items-center gap-2 px-4 py-3 rounded-xl border-2 border-dashed border-gray-300 text-gray-400 text-sm hover:border-primary hover:text-dark-bg transition-colors">
                 <ImagePlus className="w-4 h-4" /> Select Hero Image
               </button>
             )}
@@ -224,7 +224,7 @@ export default function ProjectEditor() {
                 </div>
               ))}
             </div>
-            <button type="button" onClick={addTag} className="mt-2 flex items-center gap-1.5 text-sm font-bold text-[#0850a1] hover:text-[#0850a1]">
+            <button type="button" onClick={addTag} className="mt-2 flex items-center gap-1.5 text-sm font-bold text-dark-bg hover:text-dark-bg">
               <Plus className="w-4 h-4" /> Add Tag
             </button>
           </div>
@@ -245,7 +245,7 @@ export default function ProjectEditor() {
             ))}
           </div>
           <button type="button" onClick={() => setPickerFor("gallery")}
-            className="flex items-center gap-2 px-4 py-3 rounded-xl border-2 border-dashed border-gray-300 text-gray-400 text-sm hover:border-[#f5821f] hover:text-[#0850a1] transition-colors">
+            className="flex items-center gap-2 px-4 py-3 rounded-xl border-2 border-dashed border-gray-300 text-gray-400 text-sm hover:border-primary hover:text-dark-bg transition-colors">
             <ImagePlus className="w-4 h-4" /> Add Gallery Images
           </button>
         </div>
@@ -289,7 +289,7 @@ export default function ProjectEditor() {
                 </div>
               ))}
             </div>
-            <button type="button" onClick={addDelivered} className="mt-2 flex items-center gap-1.5 text-sm font-bold text-[#0850a1] hover:text-[#0850a1]">
+            <button type="button" onClick={addDelivered} className="mt-2 flex items-center gap-1.5 text-sm font-bold text-dark-bg hover:text-dark-bg">
               <Plus className="w-4 h-4" /> Add Delivered Item
             </button>
           </div>
@@ -325,7 +325,7 @@ export default function ProjectEditor() {
               </div>
             ) : (
               <button type="button" onClick={() => setPickerFor("testimonial")}
-                className="flex items-center gap-2 px-4 py-3 rounded-xl border-2 border-dashed border-gray-300 text-gray-400 text-sm hover:border-[#f5821f] hover:text-[#0850a1] transition-colors">
+                className="flex items-center gap-2 px-4 py-3 rounded-xl border-2 border-dashed border-gray-300 text-gray-400 text-sm hover:border-primary hover:text-dark-bg transition-colors">
                 <ImagePlus className="w-4 h-4" /> Select Testimonial Image
               </button>
             )}
@@ -335,7 +335,7 @@ export default function ProjectEditor() {
         {/* Actions */}
         <div className="flex items-center gap-3 pb-8">
           <button type="submit" disabled={saving}
-            className="flex items-center gap-2 bg-[#f5821f] text-[#0850a1] px-6 py-3 rounded-xl font-bold hover:bg-[#dd6f0e] transition-colors disabled:opacity-50">
+            className="flex items-center gap-2 bg-primary text-dark-bg px-6 py-3 rounded-xl font-bold hover:bg-primary-hover transition-colors disabled:opacity-50">
             {saving && <Loader2 className="w-4 h-4 animate-spin" />}
             {saving ? "Saving..." : isEditing ? "Update Project" : "Create Project"}
           </button>

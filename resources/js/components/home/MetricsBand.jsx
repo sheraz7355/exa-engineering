@@ -34,10 +34,10 @@ export default function MetricsBand(props) {
                 key={`${m.label}-${i}`}
                 className={`flex flex-col gap-2 ${i > 0 ? "lg:border-l lg:border-white/15 lg:pl-8" : ""} lg:pr-6`}
               >
-                <dt className="order-2 text-sm font-medium leading-snug text-white/75">{m.label}</dt>
-                <dd className="order-1 flex items-baseline gap-2 whitespace-nowrap font-display text-4xl font-bold leading-none tracking-tight text-primary sm:text-5xl">
+                <dt className="order-2 text-sm font-medium leading-snug text-white">{m.label}</dt>
+                <dd className="order-1 flex items-baseline gap-2 whitespace-nowrap font-display text-4xl font-bold leading-none tracking-tight text-white sm:text-5xl">
                   <AnimatedCounter value={m.value} enabled={visible} />
-                  {m.unit && <span className="text-xl font-bold text-white/80 sm:text-2xl">{m.unit}</span>}
+                  {m.unit && <span className="text-xl font-bold text-white sm:text-2xl">{m.unit}</span>}
                 </dd>
               </div>
             ))}

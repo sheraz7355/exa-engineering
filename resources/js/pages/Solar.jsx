@@ -64,13 +64,13 @@ export default function Solar() {
                     )}
                   </div>
                   <h3 className="mb-3 text-2xl font-extrabold leading-tight tracking-tight">{item.title}</h3>
-                  <p className={`mb-8 text-sm leading-relaxed ${dark ? "text-gray-200" : "font-medium text-dark-bg/90"}`}>
+                  <p className={`mb-8 text-sm leading-relaxed ${dark ? "text-white" : "font-medium text-dark-bg/90"}`}>
                     {item.desc}
                   </p>
                   {item.note && (
                     <p
                       className={`mt-auto flex items-center gap-2 border-t pt-5 text-sm font-bold ${
-                        dark ? "border-white/15 text-primary" : "border-dark-bg/20 text-dark-bg"
+                        dark ? "border-white/15 text-white" : "border-dark-bg/20 text-dark-bg"
                       }`}
                     >
                       <CheckCircle2 className="h-4 w-4 shrink-0" /> {item.note}

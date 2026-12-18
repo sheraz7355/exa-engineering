@@ -32,7 +32,7 @@ export default function ProjectsList() {
         <div className="mb-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <SectionBadge className="mb-6 !border-gray-300 !text-gray-500">{listBadge}</SectionBadge>
-            <h2 className="text-4xl md:text-5xl font-extrabold text-[#072b61] leading-tight max-w-2xl mb-5 tracking-tight slide-from-left">
+            <h2 className="text-4xl md:text-5xl font-extrabold text-dark-bg leading-tight max-w-2xl mb-5 tracking-tight slide-from-left">
               {listTitle}
             </h2>
             <p className="max-w-3xl text-base leading-relaxed text-gray-500 animate-fade-in-up-delay-1">

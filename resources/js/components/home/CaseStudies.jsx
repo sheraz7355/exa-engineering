@@ -35,11 +35,11 @@ export default function CaseStudies() {
             className="rounded-2xl border border-gray-200 bg-white p-6 shadow-md transition-all duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:shadow-xl"
           >
             <div className="mb-4 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-dark-bg px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-primary">
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-dark-bg px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-white">
                 <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
                 In progress
               </span>
-              <span className="inline-flex items-baseline gap-1 rounded-lg bg-primary px-2.5 py-1 text-dark-bg">
+              <span className="inline-flex items-baseline gap-1 rounded-lg bg-primary px-2.5 py-1 text-white">
                 <span className="text-lg font-black">{p.capacity}</span>
                 <span className="text-xs font-bold text-dark-bg/70">{p.unit}</span>
               </span>

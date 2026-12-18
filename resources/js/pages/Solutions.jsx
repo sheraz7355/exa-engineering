@@ -63,7 +63,7 @@ export default function Solutions() {
         <div className="mt-10 flex flex-wrap gap-3">
           <Link
             href="/solar#calculator"
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-bold text-dark-bg transition-colors hover:bg-primary-hover"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-primary-hover"
           >
             Estimate your savings <ArrowUpRight className="h-4 w-4" />
           </Link>

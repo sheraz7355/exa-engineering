@@ -18,7 +18,7 @@ export default function SpecTable({ columns, rows, caption }) {
               <th
                 key={col.key}
                 scope="col"
-                className="px-7 py-5 text-xs font-bold uppercase tracking-[0.16em] text-primary"
+                className="px-7 py-5 text-xs font-bold uppercase tracking-[0.16em] text-white"
               >
                 {col.label}
               </th>

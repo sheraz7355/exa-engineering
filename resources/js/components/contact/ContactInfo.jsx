@@ -44,17 +44,17 @@ export default function ContactInfo() {
         })}
       </div>
 
-      <div className="bg-[#0850a1] rounded-3xl p-8 text-white shadow-2xl relative overflow-hidden">
+      <div className="bg-dark-bg rounded-3xl p-8 text-white shadow-2xl relative overflow-hidden">
         <div aria-hidden className="blueprint-grid pointer-events-none absolute inset-0 opacity-[0.1]" />
         <div className="absolute -right-10 -top-10 w-32 h-32 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-primary)_28%,transparent),transparent)] rounded-full"></div>
         <h3 className="text-2xl font-bold mb-3 relative z-10">{careTitle}</h3>
-        <p className="relative z-10 mb-6 max-w-md text-sm leading-relaxed text-gray-300">
+        <p className="relative z-10 mb-6 max-w-md text-sm leading-relaxed text-white">
           {careText}
         </p>
         <div className="relative z-10 flex flex-wrap gap-3">
           <a
             href={company.phoneHref}
-            className="inline-flex items-center gap-2 bg-primary text-dark-bg font-bold px-6 py-3 rounded-full hover:bg-primary-hover transition-colors"
+            className="inline-flex items-center gap-2 bg-primary text-white font-bold px-6 py-3 rounded-full hover:bg-primary-hover transition-colors"
           >
             <Phone className="w-4 h-4" /> {company.phone}
           </a>

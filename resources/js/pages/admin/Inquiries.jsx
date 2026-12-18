@@ -13,7 +13,7 @@ function StatCard({ icon: Icon, tile, value, label, sub }) {
       </span>
       <span className="min-w-0">
         <span className="block text-xs text-gray-500 font-medium">{label}</span>
-        <span className="block text-2xl font-black text-[#0850a1] leading-tight">{value}</span>
+        <span className="block text-2xl font-black text-dark-bg leading-tight">{value}</span>
         <span className="block text-[11px] text-gray-400 mt-0.5">{sub}</span>
       </span>
     </div>
@@ -91,7 +91,7 @@ export default function Inquiries() {
           <p className="text-xs font-bold text-gray-400 mb-1">
             <span className="text-emerald-600">Inquiries</span> › Website Inquiries
           </p>
-          <h1 className="text-2xl font-black text-[#0850a1]">Website Inquiries</h1>
+          <h1 className="text-2xl font-black text-dark-bg">Website Inquiries</h1>
           <p className="text-sm text-gray-500 mt-0.5">
             Every message sent through a contact form on the website lands here.
           </p>
@@ -116,7 +116,7 @@ export default function Inquiries() {
           />
           <StatCard
             icon={Mail}
-            tile="bg-[#f5821f]/10 text-[#f5821f]"
+            tile="bg-primary/10 text-primary"
             label="Unread"
             value={stats.unread}
             sub={stats.unread ? "Waiting for a reply" : "All caught up"}
@@ -196,7 +196,7 @@ export default function Inquiries() {
                       <tr
                         key={inquiry.id}
                         className={`border-b border-gray-50 transition-colors align-top ${
-                          unread ? "bg-[#f5821f]/[0.04] hover:bg-[#f5821f]/[0.07]" : "hover:bg-emerald-50/30"
+                          unread ? "bg-primary/[0.04] hover:bg-primary/[0.07]" : "hover:bg-emerald-50/30"
                         }`}
                       >
                         <td className="px-4 py-3 whitespace-nowrap">
@@ -217,9 +217,9 @@ export default function Inquiries() {
                         <td className="px-4 py-3">
                           <span className="flex items-center gap-2">
                             {unread && (
-                              <span className="w-2 h-2 rounded-full bg-[#f5821f] shrink-0" title="Unread" />
+                              <span className="w-2 h-2 rounded-full bg-primary shrink-0" title="Unread" />
                             )}
-                            <span className={`text-sm text-[#0850a1] ${unread ? "font-black" : "font-bold"}`}>
+                            <span className={`text-sm text-dark-bg ${unread ? "font-black" : "font-bold"}`}>
                               {inquiry.name}
                             </span>
                           </span>
@@ -246,7 +246,7 @@ export default function Inquiries() {
                         </td>
                         <td className="px-4 py-3 min-w-[16rem] max-w-md">
                           {inquiry.subject && (
-                            <span className={`block text-sm text-[#0850a1] mb-0.5 ${unread ? "font-black" : "font-bold"}`}>
+                            <span className={`block text-sm text-dark-bg mb-0.5 ${unread ? "font-black" : "font-bold"}`}>
                               {inquiry.subject}
                             </span>
                           )}

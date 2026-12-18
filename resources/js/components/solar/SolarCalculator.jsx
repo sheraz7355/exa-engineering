@@ -154,31 +154,31 @@ export default function SolarCalculator({ brand, whatsappNumber, onHome = false 
             className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-primary)_28%,transparent),transparent)]"
           />
           <div className="relative z-10 flex h-full flex-col">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-primary">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-white">
               Recommended system
             </p>
             <p className="mt-3 font-display text-6xl font-black leading-none tracking-tight sm:text-7xl">
               {result ? formatSystemSize(result.systemKw) : "—"}
             </p>
-            <p className="mt-3 text-lg text-white/60">
+            <p className="mt-3 text-lg text-white">
               {result ? result.label : "Enter your monthly bill"}
             </p>
 
             <dl className="mt-8 space-y-6">
               <div>
-                <dt className="text-base text-white/70">Monthly Savings</dt>
-                <dd className="font-display text-3xl font-bold text-primary sm:text-4xl">
+                <dt className="text-base text-white">Monthly Savings</dt>
+                <dd className="font-display text-3xl font-bold text-white sm:text-4xl">
                   {result ? formatRupees(result.monthlySavings) : "—"}
                 </dd>
               </div>
               <div>
-                <dt className="text-base text-white/70">Est. System Cost</dt>
+                <dt className="text-base text-white">Est. System Cost</dt>
                 <dd className="font-display text-3xl font-bold sm:text-4xl">
                   {result ? formatRupees(result.systemCost) : "—"}
                 </dd>
               </div>
               <div>
-                <dt className="text-base text-white/70">{assumptions.lifetimeYears}-Year Savings</dt>
+                <dt className="text-base text-white">{assumptions.lifetimeYears}-Year Savings</dt>
                 <dd className="font-display text-2xl font-bold sm:text-3xl">
                   {result ? formatRupees(result.lifetimeSavings) : "—"}
                 </dd>
@@ -189,7 +189,7 @@ export default function SolarCalculator({ brand, whatsappNumber, onHome = false 
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-10 inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-6 py-4 text-base font-bold text-dark-bg transition-colors hover:bg-white lg:mt-auto"
+              className="mt-10 inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-6 py-4 text-base font-bold text-white transition-colors hover:bg-white hover:text-dark-bg lg:mt-auto"
             >
               <MessageCircle className="h-5 w-5" /> Get Quote on WhatsApp
             </a>

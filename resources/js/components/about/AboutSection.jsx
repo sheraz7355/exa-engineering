@@ -40,11 +40,11 @@ export default function AboutSection() {
 
           {/* Glass Badge */}
           <div ref={badgeRef} className="absolute -bottom-8 right-3 sm:-bottom-10 sm:-right-8 z-20 bg-dark-bg/90 border border-primary/20 text-white p-6 sm:p-8 rounded-3xl shadow-xl max-w-[240px] sm:max-w-[280px]">
-            <div className="text-primary font-bold text-4xl sm:text-5xl mb-2">
+            <div className="text-white font-bold text-4xl sm:text-5xl mb-2">
               <AnimatedCounter value={copy.statValue} enabled={badgeVisible} />
             </div>
-            <div className="text-sm font-medium tracking-wide uppercase text-gray-300">{copy.statLabel}</div>
-            <p className="text-xs text-gray-400 mt-2">{copy.statText}</p>
+            <div className="text-sm font-medium tracking-wide uppercase text-white">{copy.statLabel}</div>
+            <p className="text-xs text-white mt-2">{copy.statText}</p>
           </div>
           
           <div className="absolute top-10 -left-10 w-full h-full bg-primary/15 shadow-[0_0_40px_20px_color-mix(in_srgb,var(--color-primary)_15%,transparent)] rounded-3xl -z-10"></div>
@@ -53,7 +53,7 @@ export default function AboutSection() {
         {/* Text Side */}
         <div className="flex flex-col gap-6 lg:pl-10 mt-16 lg:mt-0">
           <div>
-            <span className="mb-4 inline-block bg-primary px-2 py-0.5 text-sm font-bold uppercase tracking-widest text-dark-bg">{copy.storyBadge}</span>
+            <span className="mb-4 inline-block bg-primary px-2 py-0.5 text-sm font-bold uppercase tracking-widest text-white">{copy.storyBadge}</span>
             <h2 className="whitespace-pre-line text-4xl md:text-5xl font-extrabold text-dark-bg leading-tight mb-6 slide-from-left">
               {copy.storyTitle}
             </h2>

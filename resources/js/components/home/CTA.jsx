@@ -24,7 +24,7 @@ export default function CTA({ compact = false, source = 'home-cta' }) {
           ref={sectionRef}
           className={`max-w-lg relative z-10 ${compact ? "md:max-w-md" : ""} mb-0 overflow-hidden`}
         >
-          <span className="border border-gray-600 rounded-full px-4 py-1 text-xs text-primary">
+          <span className="border border-gray-600 rounded-full px-4 py-1 text-xs text-white">
             {badge}
           </span>
           <h2
@@ -37,7 +37,7 @@ export default function CTA({ compact = false, source = 'home-cta' }) {
             {title}
           </h2>
           <p
-            className={`text-gray-300 text-sm ${compact ? "mb-5 max-w-sm" : `mb-8 ${isVisible ? 'animate-fade-in-up-delay-1' : 'animate-fade-in-up-init'}`}`}
+            className={`text-white text-sm ${compact ? "mb-5 max-w-sm" : `mb-8 ${isVisible ? 'animate-fade-in-up-delay-1' : 'animate-fade-in-up-init'}`}`}
           >
             {text}
           </p>

@@ -4,17 +4,21 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
 @theme {
-  /* EXA Engineering palette, taken from the company profile: warm orange,
-     royal blue and sky-blue accents on light, airy surfaces. */
+  /* ── BRAND COLOURS ─────────────────────────────────────────────────────
+     Change these two to recolour the whole site (and the admin accents).
+     Taken from the EXA company profile PDF. Every other brand shade below
+     is worked out from them automatically. */
+  --color-primary: #f5821f;   /* brand orange */
+  --color-dark-bg: #0850a1;   /* brand blue */
+
+  --color-primary-hover: color-mix(in oklab, var(--color-primary) 86%, black);
+  --color-primary-light: color-mix(in oklab, var(--color-primary) 72%, white);
+  --color-dark-card: color-mix(in oklab, var(--color-dark-bg) 92%, white);
+  --color-dark-hover: color-mix(in oklab, var(--color-dark-bg) 80%, black);
+
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary: #f5821f;
-  /* Profile orange */
-  --color-primary-hover: #dd6f0e;
-  --color-dark-bg: #0850a1;
-  /* Deep royal blue */
-  --color-dark-card: #0b5fbd;
   --color-light-bg: #f1f6fc;
   --color-text-main: #14243d;
   --color-text-muted: #64748b;
@@ -34,23 +38,20 @@
   --color-emerald-300: #84b5ed;
   --color-emerald-400: #4c91df;
   --color-emerald-500: #1c6ccb;
-  --color-emerald-600: #0850a1;
+  --color-emerald-600: var(--color-dark-bg);
   --color-emerald-700: #07438a;
   --color-emerald-800: #083872;
   --color-emerald-900: #0a2f5c;
   --color-emerald-950: #071e3d;
 }
 
-/* Text on the orange brand colour uses a deeper ink: royal blue vibrates
-   against orange and is hard to read at small sizes. */
+/* Text on the orange and blue brand colours is always white (client request:
+   it reads best). Covers older markup that still asks for blue text on orange. */
 .bg-primary.text-dark-bg,
-.bg-primary .text-dark-bg {
-  color: var(--color-ink);
-}
-
+.bg-primary .text-dark-bg,
 .bg-primary[class*="text-dark-bg/"],
 .bg-primary [class*="text-dark-bg/"] {
-  color: color-mix(in srgb, var(--color-ink) 85%, transparent);
+  color: #fff;
 }
 
 h1, h2, h3, h4 {
@@ -68,10 +69,10 @@ body {
 
 /* Custom utility for the liquid glass effect if you prefer a class */
 .glass-nav {
-  background: rgba(8, 80, 161, 0.75);
+  background: color-mix(in srgb,var(--color-dark-bg) 75%,transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(245, 130, 31, 0.15);
+  border: 1px solid color-mix(in srgb,var(--color-primary) 15%,transparent);
 }
 
 @keyframes logo-marquee {

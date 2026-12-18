@@ -24,8 +24,8 @@ export default function Services() {
         {/* Top Header & Stats */}
         <div className="flex flex-col lg:flex-row justify-between  gap-10 sm:gap-12 mb-13">
           <div className="max-w-2xl overflow-hidden">
-            <div className="border border-[#0850a1] rounded-full px-5 py-1.5 w-max mb-6">
-              <span className="text-[#0850a1] text-sm font-medium tracking-wide">{badge}</span>
+            <div className="border border-dark-bg rounded-full px-5 py-1.5 w-max mb-6">
+              <span className="text-dark-bg text-sm font-medium tracking-wide">{badge}</span>
             </div>
             <h2
               className={`text-4xl md:text-5xl lg:text-[48px] font-bold text-text-main leading-[1.1] tracking-tight ${isVisible ? 'slide-from-left' : 'slide-from-left-init'}`}
@@ -77,7 +77,7 @@ export default function Services() {
                 </div>
                 <div>
                   <h3 className="text-[1.35rem] font-extrabold mb-4 leading-tight tracking-tight">{service.title}</h3>
-                  <p className={`text-sm leading-relaxed ${isDark ? 'text-gray-300' : 'text-dark-bg/90 font-medium'}`}>
+                  <p className={`text-sm leading-relaxed ${isDark ? 'text-white' : 'text-dark-bg/90 font-medium'}`}>
                     {service.desc}
                   </p>
                 </div>

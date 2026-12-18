@@ -48,21 +48,21 @@ export default function Team() {
                   ) : (
                     <span
                       aria-hidden
-                      className="flex h-20 w-20 items-center justify-center rounded-[1.25rem] bg-primary font-display text-3xl font-bold tracking-tight text-dark-bg"
+                      className="flex h-20 w-20 items-center justify-center rounded-[1.25rem] bg-primary font-display text-3xl font-bold tracking-tight text-white"
                     >
                       {initials(person.name)}
                     </span>
                   )}
-                  <span className="font-display text-sm font-medium text-white/40">
+                  <span className="font-display text-sm font-medium text-white">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
                 <h3 className="text-2xl font-bold tracking-tight">{person.name}</h3>
-                <p className="mt-1 text-sm font-bold uppercase tracking-[0.14em] text-primary">
+                <p className="mt-1 text-sm font-bold uppercase tracking-[0.14em] text-white">
                   {person.role}
                 </p>
                 {person.bio && (
-                  <p className="mt-4 text-sm leading-relaxed text-gray-300">{person.bio}</p>
+                  <p className="mt-4 text-sm leading-relaxed text-white">{person.bio}</p>
                 )}
               </div>
             </article>

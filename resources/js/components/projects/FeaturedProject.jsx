@@ -20,7 +20,7 @@ export default function FeaturedProject({ onSolarPage = false }) {
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute bottom-0 left-0 rounded-tr-[1.5rem] bg-primary px-6 py-3 font-display text-lg font-bold text-dark-bg">
+            <div className="absolute bottom-0 left-0 rounded-tr-[1.5rem] bg-primary px-6 py-3 font-display text-lg font-bold text-white">
               {p.capacity}
             </div>
           </div>

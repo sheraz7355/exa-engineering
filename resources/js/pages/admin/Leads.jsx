@@ -16,7 +16,7 @@ function StatCard({ icon: Icon, tile, value, label, sub }) {
       </span>
       <span className="min-w-0">
         <span className="block text-xs text-gray-500 font-medium">{label}</span>
-        <span className="block text-2xl font-black text-[#0850a1] leading-tight">{value}</span>
+        <span className="block text-2xl font-black text-dark-bg leading-tight">{value}</span>
         <span className="block text-[11px] text-gray-400 mt-0.5">{sub}</span>
       </span>
     </div>
@@ -105,7 +105,7 @@ export default function Leads() {
           <p className="text-xs font-bold text-gray-400 mb-1">
             <span className="text-emerald-600">Leads</span> › Customer Leads
           </p>
-          <h1 className="text-2xl font-black text-[#0850a1]">Customer Leads</h1>
+          <h1 className="text-2xl font-black text-dark-bg">Customer Leads</h1>
           <p className="text-sm text-gray-500 mt-0.5">
             Every WhatsApp or call tap on a store product lands here with the product link.
           </p>
@@ -148,7 +148,7 @@ export default function Leads() {
             </span>
             <span className="min-w-0">
               <span className="block text-xs text-gray-500 font-medium">Today&apos;s Leads</span>
-              <span className="block text-2xl font-black text-[#0850a1] leading-tight">{stats.today}</span>
+              <span className="block text-2xl font-black text-dark-bg leading-tight">{stats.today}</span>
               <span className={`flex items-center gap-1 text-[11px] font-bold mt-0.5 ${
                 todayPct > 0 ? "text-emerald-600" : todayPct < 0 ? "text-red-500" : "text-gray-400"
               }`}>
@@ -261,7 +261,7 @@ export default function Leads() {
                               )}
                             </span>
                             <span className="min-w-0">
-                              <span className="block font-bold text-[#0850a1] text-sm truncate">{lead.product_name}</span>
+                              <span className="block font-bold text-dark-bg text-sm truncate">{lead.product_name}</span>
                               {lead.product && (
                                 <span className="block text-xs text-gray-400 mt-0.5 truncate">
                                   {lead.product.category} · {formatRs(lead.product.price, lead.product.unit)}

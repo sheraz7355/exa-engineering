@@ -510,7 +510,7 @@ function ProductModal({ product, defaults, onClose }) {
                     </div>
                   </div>
                 </div>
-                <p className="text-xs text-gray-400 mt-2 px-1">
+                <p className="text-xs text-white mt-2 px-1">
                   Prices are updated daily based on distributor quotations.
                 </p>
               </div>
