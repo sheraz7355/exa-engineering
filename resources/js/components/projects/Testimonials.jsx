@@ -53,16 +53,16 @@ export default function Testimonials() {
             onBlur={() => setPaused(false)}
           >
             <div className="absolute inset-0 drop-shadow-[0_20px_25px_rgba(0,0,0,0.15)] transition-all">
-              <div className="absolute top-0 right-0 w-[calc(100%-84px)] h-full bg-[#0b3c82] rounded-[2rem] transition-colors group-hover:bg-[#0f4c9f]"></div>
-              <div className="absolute bottom-0 left-0 w-full h-[calc(100%-84px)] bg-[#0b3c82] rounded-[2rem] transition-colors group-hover:bg-[#0f4c9f]"></div>
-              <div className="absolute bottom-0 right-0 w-[calc(100%-84px)] h-[calc(100%-84px)] bg-[#0b3c82] rounded-br-[2rem] transition-colors group-hover:bg-[#0f4c9f]"></div>
-              <svg className="absolute top-[60px] left-[60px] w-[24px] h-[24px] text-[#0b3c82] transition-colors group-hover:text-[#0f4c9f] z-0" viewBox="0 0 24 24" fill="currentColor">
+              <div className="absolute top-0 right-0 w-[calc(100%-84px)] h-full bg-[#064e83] rounded-[2rem] transition-colors group-hover:bg-[#0a5d99]"></div>
+              <div className="absolute bottom-0 left-0 w-full h-[calc(100%-84px)] bg-[#064e83] rounded-[2rem] transition-colors group-hover:bg-[#0a5d99]"></div>
+              <div className="absolute bottom-0 right-0 w-[calc(100%-84px)] h-[calc(100%-84px)] bg-[#064e83] rounded-br-[2rem] transition-colors group-hover:bg-[#0a5d99]"></div>
+              <svg className="absolute top-[60px] left-[60px] w-[24px] h-[24px] text-[#064e83] transition-colors group-hover:text-[#0a5d99] z-0" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M 24 0 C 24 13.25 13.25 24 0 24 L 24 24 Z" />
               </svg>
             </div>
 
-            <div className="absolute top-[4px] left-[4px] w-[72px] h-[72px] bg-[#f5821f] rounded-[1.5rem] flex items-center justify-center z-20">
-              <Quote className="w-8 h-8 text-[#0b3c82] fill-[#0b3c82] rotate-180" />
+            <div className="absolute top-[4px] left-[4px] w-[72px] h-[72px] bg-[#f17e20] rounded-[1.5rem] flex items-center justify-center z-20">
+              <Quote className="w-8 h-8 text-[#064e83] fill-[#064e83] rotate-180" />
             </div>
 
             <figure
@@ -74,12 +74,12 @@ export default function Testimonials() {
                 "{current.quote}"
               </blockquote>
               <figcaption className="mt-auto flex items-center gap-4">
-                <span className="flex w-[50px] h-[50px] shrink-0 items-center justify-center rounded-full border-2 border-[#f5821f] bg-white/5">
-                  <Building2 className="h-5 w-5 text-[#f5821f]" />
+                <span className="flex w-[50px] h-[50px] shrink-0 items-center justify-center rounded-full border-2 border-[#f17e20] bg-white/5">
+                  <Building2 className="h-5 w-5 text-[#f17e20]" />
                 </span>
                 <div>
                   <p className="text-white font-bold text-base">{current.name}</p>
-                  <p className="text-[#f5821f] text-sm font-medium">{current.role}</p>
+                  <p className="text-[#f17e20] text-sm font-medium">{current.role}</p>
                 </div>
               </figcaption>
             </figure>
@@ -97,7 +97,7 @@ export default function Testimonials() {
                   aria-label={`Testimonial ${i + 1}: ${t.role}`}
                   onClick={() => setIndex(i)}
                   className={`h-2.5 rounded-full transition-all duration-300 ${
-                    i === index ? "w-10 bg-[#f5821f]" : "w-2.5 bg-[#0b3c82]/20 hover:bg-[#0b3c82]/40"
+                    i === index ? "w-10 bg-[#f17e20]" : "w-2.5 bg-[#064e83]/20 hover:bg-[#064e83]/40"
                   }`}
                 />
               ))}
@@ -107,7 +107,7 @@ export default function Testimonials() {
                 type="button"
                 onClick={() => go(-1)}
                 aria-label="Previous testimonial"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#0b3c82]/20 text-[#0b3c82] transition-colors hover:bg-[#0b3c82] hover:text-white"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-[#064e83]/20 text-[#064e83] transition-colors hover:bg-[#064e83] hover:text-white"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -115,7 +115,7 @@ export default function Testimonials() {
                 type="button"
                 onClick={() => go(1)}
                 aria-label="Next testimonial"
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0b3c82] text-white transition-colors hover:bg-[#f5821f] hover:text-[#0b3c82]"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-[#064e83] text-white transition-colors hover:bg-[#f17e20] hover:text-[#064e83]"
               >
                 <ArrowRight className="h-4 w-4" />
               </button>

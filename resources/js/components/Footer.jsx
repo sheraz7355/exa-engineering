@@ -35,7 +35,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#0b3c82] text-white pt-24 pb-8 mt-20 relative overflow-hidden">
+    <footer className="bg-[#064e83] text-white pt-24 pb-8 mt-20 relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-1 bg-primary"></div>
       <div aria-hidden className="blueprint-grid pointer-events-none absolute inset-0 opacity-[0.05]" />
       <div className="relative max-w-7xl mx-auto px-6">

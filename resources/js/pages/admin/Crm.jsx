@@ -33,7 +33,7 @@ function CardTitle({ icon, tint, title, sub, right }) {
       <div className="flex items-center gap-3.5 min-w-0">
         <IconTile icon={icon} tint={tint} size="lg" />
         <div className="min-w-0">
-          <h3 className="font-black text-[#0b3c82] text-[15px]">{title}</h3>
+          <h3 className="font-black text-[#064e83] text-[15px]">{title}</h3>
           {sub && <p className="text-xs text-gray-400 mt-0.5">{sub}</p>}
         </div>
       </div>
@@ -44,7 +44,7 @@ function CardTitle({ icon, tint, title, sub, right }) {
 
 function IconInput({ icon: Icon, textarea = false, className = "", ...props }) {
   const cls =
-    "w-full pl-10 pr-3 py-3 rounded-xl border border-gray-200 text-sm focus:border-[#f5821f] focus:ring-2 focus:ring-[#f5821f]/20 outline-none bg-white " + className;
+    "w-full pl-10 pr-3 py-3 rounded-xl border border-gray-200 text-sm focus:border-[#f17e20] focus:ring-2 focus:ring-[#f17e20]/20 outline-none bg-white " + className;
   return (
     <div className="relative">
       <Icon className={`absolute left-3.5 ${textarea ? "top-3.5" : "top-1/2 -translate-y-1/2"} w-4 h-4 text-gray-400 pointer-events-none`} />
@@ -95,9 +95,9 @@ function ProgressBar({ value, className = "" }) {
   return (
     <div className={`flex items-center gap-2 ${className}`}>
       <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden min-w-[70px]">
-        <div className="h-full bg-[#0b3c82] rounded-full transition-all" style={{ width: `${Math.min(value ?? 0, 100)}%` }} />
+        <div className="h-full bg-[#064e83] rounded-full transition-all" style={{ width: `${Math.min(value ?? 0, 100)}%` }} />
       </div>
-      <span className="text-xs font-bold text-[#0b3c82] w-9 text-right">{value ?? 0}%</span>
+      <span className="text-xs font-bold text-[#064e83] w-9 text-right">{value ?? 0}%</span>
     </div>
   );
 }
@@ -108,7 +108,7 @@ function EmptyState({ icon: Icon, tint = "emerald", title, sub }) {
       <span className={`w-16 h-16 rounded-full ${TINTS[tint]} flex items-center justify-center mb-4`}>
         <Icon className="w-7 h-7" />
       </span>
-      <p className="text-sm font-bold text-[#0b3c82]">{title}</p>
+      <p className="text-sm font-bold text-[#064e83]">{title}</p>
       {sub && <p className="text-xs text-gray-400 mt-1">{sub}</p>}
     </div>
   );
@@ -132,7 +132,7 @@ function KpiTile({ icon, tint, value, label, chip }) {
       <div className="flex items-center gap-3.5">
         <IconTile icon={icon} tint={tint} size="lg" />
         <div className="min-w-0">
-          <div className="text-2xl font-black text-[#0b3c82] leading-none">{value}</div>
+          <div className="text-2xl font-black text-[#064e83] leading-none">{value}</div>
           <p className="text-xs text-gray-500 font-medium mt-1 truncate">{label}</p>
         </div>
       </div>
@@ -184,7 +184,7 @@ function ClientModal({ client, onClose, onSaved }) {
           <div className="flex items-center gap-3.5">
             <IconTile icon={User} tint="emerald" size="lg" />
             <div>
-              <h3 className="text-lg font-black text-[#0b3c82]">{editing ? "Edit Client" : "New Client"}</h3>
+              <h3 className="text-lg font-black text-[#064e83]">{editing ? "Edit Client" : "New Client"}</h3>
               <p className="text-xs text-gray-400 mt-0.5">
                 {editing ? "Update details or reset the portal password." : "Add a new client and share portal access."}
               </p>
@@ -197,17 +197,17 @@ function ClientModal({ client, onClose, onSaved }) {
 
         <div className="p-6 space-y-4">
           <div>
-            <label className="block text-sm font-bold text-[#0b3c82] mb-1.5">Name *</label>
+            <label className="block text-sm font-bold text-[#064e83] mb-1.5">Name *</label>
             <IconInput icon={User} value={form.name} onChange={set("name")} placeholder="e.g. Ahmad Raza" />
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-bold text-[#0b3c82] mb-1.5">Email (login) *</label>
+              <label className="block text-sm font-bold text-[#064e83] mb-1.5">Email (login) *</label>
               <IconInput icon={Mail} type="email" value={form.email} onChange={set("email")} placeholder="client@email.com" />
               <p className="text-[11px] text-gray-400 mt-1.5">The client signs in to the portal with this email.</p>
             </div>
             <div>
-              <label className="block text-sm font-bold text-[#0b3c82] mb-1.5">Password {editing ? "" : "*"}</label>
+              <label className="block text-sm font-bold text-[#064e83] mb-1.5">Password {editing ? "" : "*"}</label>
               <IconInput icon={Lock} type="text" value={form.password} onChange={set("password")}
                 placeholder={editing ? "Leave blank to keep current" : "Min 6 characters"} />
               <p className="text-[11px] text-gray-400 mt-1.5">
@@ -217,16 +217,16 @@ function ClientModal({ client, onClose, onSaved }) {
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-bold text-[#0b3c82] mb-1.5">Phone</label>
+              <label className="block text-sm font-bold text-[#064e83] mb-1.5">Phone</label>
               <IconInput icon={Phone} value={form.phone || ""} onChange={set("phone")} placeholder="03xx XXXXXXX" />
             </div>
             <div>
-              <label className="block text-sm font-bold text-[#0b3c82] mb-1.5">Company</label>
+              <label className="block text-sm font-bold text-[#064e83] mb-1.5">Company</label>
               <IconInput icon={Building2} value={form.company || ""} onChange={set("company")} placeholder="Optional" />
             </div>
           </div>
           <div>
-            <label className="block text-sm font-bold text-[#0b3c82] mb-1.5">Notes</label>
+            <label className="block text-sm font-bold text-[#064e83] mb-1.5">Notes</label>
             <IconInput icon={FileText} textarea rows={2} value={form.notes || ""} onChange={set("notes")}
               placeholder="Internal notes — the client never sees these" />
           </div>
@@ -234,7 +234,7 @@ function ClientModal({ client, onClose, onSaved }) {
           <div className="flex items-center gap-3.5 rounded-2xl border border-gray-200 p-4">
             <Toggle checked={form.is_active} onChange={(v) => setForm((prev) => ({ ...prev, is_active: v }))} />
             <div>
-              <p className="text-sm font-bold text-[#0b3c82]">
+              <p className="text-sm font-bold text-[#064e83]">
                 Active <span className="font-medium text-gray-500">— client can sign in to the portal</span>
               </p>
               <p className="text-[11px] text-gray-400 mt-0.5">You can change this later at any time.</p>
@@ -246,13 +246,13 @@ function ClientModal({ client, onClose, onSaved }) {
 
         {/* Footer */}
         <div className="flex justify-end gap-2.5 p-6 pt-5 border-t border-gray-100">
-          <button onClick={onClose} className="px-5 py-3 rounded-xl text-sm font-bold text-[#0b3c82] border border-gray-200 hover:bg-gray-50">
+          <button onClick={onClose} className="px-5 py-3 rounded-xl text-sm font-bold text-[#064e83] border border-gray-200 hover:bg-gray-50">
             Cancel
           </button>
           <button
             onClick={save}
             disabled={saving || !form.name || !form.email || (!editing && form.password.length < 6)}
-            className="flex items-center gap-2 bg-[#0b3c82] hover:bg-[#114a96] text-white px-6 py-3 rounded-xl text-sm font-bold disabled:opacity-40"
+            className="flex items-center gap-2 bg-[#064e83] hover:bg-[#114a96] text-white px-6 py-3 rounded-xl text-sm font-bold disabled:opacity-40"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
             {editing ? "Save Changes" : "Create Client"}
@@ -296,7 +296,7 @@ function InsightsSection({ stats }) {
 
       {/* Status distribution — labeled chips, color never alone */}
       <div className="bg-white rounded-2xl border border-gray-100 p-5">
-        <h3 className="text-sm font-black text-[#0b3c82] mb-3">All projects by status</h3>
+        <h3 className="text-sm font-black text-[#064e83] mb-3">All projects by status</h3>
         <div className="flex flex-wrap gap-2">
           {CRM_STATUSES.map((s) => (
             <span key={s.id} className={`inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full ${s.chip}`}>
@@ -310,7 +310,7 @@ function InsightsSection({ stats }) {
       {/* Continuing projects progress */}
       <div className="bg-white rounded-2xl border border-gray-100 overflow-hidden">
         <div className="px-5 py-4 border-b border-gray-100">
-          <h3 className="text-sm font-black text-[#0b3c82]">Continuing projects progress</h3>
+          <h3 className="text-sm font-black text-[#064e83]">Continuing projects progress</h3>
         </div>
         {stats.continuing_projects.length === 0 ? (
           <EmptyState icon={FolderKanban} title="No projects are currently in progress."
@@ -321,7 +321,7 @@ function InsightsSection({ stats }) {
               <Link key={p.id} to={`/crm/projects/${p.id}/edit`}
                 className="flex flex-wrap items-center gap-3 px-5 py-3.5 hover:bg-gray-50/60 transition-colors">
                 <div className="min-w-[200px] flex-1">
-                  <p className="text-sm font-bold text-[#0b3c82]">{p.title}</p>
+                  <p className="text-sm font-bold text-[#064e83]">{p.title}</p>
                   <p className="text-xs text-gray-400">
                     {p.client || "No client assigned"}
                     {p.expected_end_date ? ` · due ${formatDateFull(p.expected_end_date)}` : ""}
@@ -340,7 +340,7 @@ function InsightsSection({ stats }) {
         <div className="bg-white rounded-2xl border border-gray-100 p-5">
           <div className="flex items-center gap-3 mb-4">
             <IconTile icon={Calendar} tint="blue" />
-            <h3 className="text-sm font-black text-[#0b3c82]">Starting soon</h3>
+            <h3 className="text-sm font-black text-[#064e83]">Starting soon</h3>
           </div>
           {stats.upcoming_projects.length === 0 ? (
             <EmptyState icon={Calendar} tint="blue" title="Nothing queued up."
@@ -349,10 +349,10 @@ function InsightsSection({ stats }) {
             <div className="space-y-2.5">
               {stats.upcoming_projects.map((p) => (
                 <Link key={p.id} to={`/crm/projects/${p.id}/edit`}
-                  className="flex items-center gap-3 rounded-2xl border border-gray-100 hover:border-[#f5821f] p-3.5 transition-colors">
+                  className="flex items-center gap-3 rounded-2xl border border-gray-100 hover:border-[#f17e20] p-3.5 transition-colors">
                   <IconTile icon={Sun} tint="blue" />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold text-[#0b3c82] truncate">{p.title}</p>
+                    <p className="text-sm font-bold text-[#064e83] truncate">{p.title}</p>
                     <p className="text-xs text-gray-400">{p.client || "No client assigned"}</p>
                   </div>
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 bg-blue-50 px-2.5 py-1.5 rounded-lg whitespace-nowrap">
@@ -370,7 +370,7 @@ function InsightsSection({ stats }) {
         <div className="bg-white rounded-2xl border border-gray-100 p-5">
           <div className="flex items-center gap-3 mb-4">
             <IconTile icon={CircleCheck} tint="emerald" />
-            <h3 className="text-sm font-black text-[#0b3c82]">Recently completed</h3>
+            <h3 className="text-sm font-black text-[#064e83]">Recently completed</h3>
           </div>
           {stats.recently_completed.length === 0 ? (
             <EmptyState icon={Check} title="No completed projects yet."
@@ -379,10 +379,10 @@ function InsightsSection({ stats }) {
             <div className="space-y-2.5">
               {stats.recently_completed.map((p) => (
                 <Link key={p.id} to={`/crm/projects/${p.id}/edit`}
-                  className="flex items-center gap-3 rounded-2xl border border-gray-100 hover:border-[#f5821f] p-3.5 transition-colors">
+                  className="flex items-center gap-3 rounded-2xl border border-gray-100 hover:border-[#f17e20] p-3.5 transition-colors">
                   <IconTile icon={CircleCheck} tint="emerald" />
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold text-[#0b3c82] truncate">{p.title}</p>
+                    <p className="text-sm font-bold text-[#064e83] truncate">{p.title}</p>
                     <p className="text-xs text-gray-400">{p.client || "No client assigned"}</p>
                   </div>
                   <ChevronRight className="w-4 h-4 text-gray-300 shrink-0" />
@@ -439,7 +439,7 @@ export default function Crm() {
       {/* Header + tabs */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-[#0b3c82]">CRM</h1>
+          <h1 className="text-2xl font-black text-[#064e83]">CRM</h1>
           <p className="text-sm text-gray-400">Client portal accounts, their projects, and progress insights.</p>
         </div>
         <div className="flex gap-1 bg-white border border-gray-200 rounded-xl p-1">
@@ -448,7 +448,7 @@ export default function Crm() {
               key={id}
               onClick={() => setTab(id)}
               className={`flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-bold transition-colors ${
-                tab === id ? "bg-[#0b3c82] text-white" : "text-gray-500 hover:text-[#0b3c82]"
+                tab === id ? "bg-[#064e83] text-white" : "text-gray-500 hover:text-[#064e83]"
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -473,7 +473,7 @@ export default function Crm() {
                 right={
                   <button
                     onClick={() => setClientModal({})}
-                    className="flex items-center gap-1.5 bg-[#0b3c82] hover:bg-[#114a96] text-white px-4 py-2.5 rounded-xl text-sm font-bold"
+                    className="flex items-center gap-1.5 bg-[#064e83] hover:bg-[#114a96] text-white px-4 py-2.5 rounded-xl text-sm font-bold"
                   >
                     <Plus className="w-4 h-4" /> Add Client
                   </button>
@@ -502,14 +502,14 @@ export default function Crm() {
                           <div className="flex items-center gap-3">
                             <Avatar name={c.name} />
                             <div>
-                              <p className="text-sm font-bold text-[#0b3c82]">{c.name}</p>
+                              <p className="text-sm font-bold text-[#064e83]">{c.name}</p>
                               {c.company && <p className="text-xs text-gray-400">{c.company}</p>}
                             </div>
                           </div>
                         </td>
                         <td className="px-4 py-3 text-sm text-gray-600">{c.email}</td>
                         <td className="px-4 py-3 text-sm text-gray-500 whitespace-nowrap">{c.phone || "—"}</td>
-                        <td className="px-4 py-3 text-sm font-bold text-[#0b3c82]">{c.crm_projects_count}</td>
+                        <td className="px-4 py-3 text-sm font-bold text-[#064e83]">{c.crm_projects_count}</td>
                         <td className="px-4 py-3">
                           {c.is_active ? (
                             <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">
@@ -552,7 +552,7 @@ export default function Crm() {
                 right={
                   <Link
                     to="/crm/projects/new"
-                    className="flex items-center gap-1.5 bg-[#f5821f] hover:bg-[#dd6f0e] text-[#0b3c82] px-4 py-2.5 rounded-xl text-sm font-bold"
+                    className="flex items-center gap-1.5 bg-[#f17e20] hover:bg-[#d96a0d] text-[#064e83] px-4 py-2.5 rounded-xl text-sm font-bold"
                   >
                     <Plus className="w-4 h-4" /> Add Project
                   </Link>
@@ -578,7 +578,7 @@ export default function Crm() {
                     {projects.map((p) => (
                       <tr key={p.id} className="border-b border-gray-50 last:border-0 hover:bg-gray-50/50">
                         <td className="px-4 py-3">
-                          <Link to={`/crm/projects/${p.id}/edit`} className="text-sm font-bold text-[#0b3c82] hover:underline">
+                          <Link to={`/crm/projects/${p.id}/edit`} className="text-sm font-bold text-[#064e83] hover:underline">
                             {p.title}
                           </Link>
                           {p.location && <p className="text-xs text-gray-400">{p.location}</p>}
@@ -624,13 +624,13 @@ export default function Crm() {
               <KeyRound className="w-5 h-5 text-emerald-600" />
             </span>
             <div className="flex-1 min-w-[220px]">
-              <p className="text-sm font-black text-[#0b3c82]">Client portal link</p>
+              <p className="text-sm font-black text-[#064e83]">Client portal link</p>
               <p className="text-xs text-gray-500 mt-0.5">
                 Not shown anywhere on the website — share it directly with clients along with their credentials.
               </p>
             </div>
             <a href="/portal/login" target="_blank" rel="noreferrer"
-              className="flex items-center gap-1.5 text-sm font-bold text-[#0b3c82] bg-white border border-emerald-200 hover:border-emerald-400 px-4 py-2.5 rounded-xl">
+              className="flex items-center gap-1.5 text-sm font-bold text-[#064e83] bg-white border border-emerald-200 hover:border-emerald-400 px-4 py-2.5 rounded-xl">
               /portal/login <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>

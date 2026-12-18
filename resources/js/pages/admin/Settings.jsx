@@ -48,7 +48,7 @@ function SectionCard({ id, icon: Icon, title, subtitle, children, innerRef }) {
           <Icon className="w-4.5 h-4.5 text-emerald-600" />
         </span>
         <div>
-          <h2 className="font-black text-[15px] text-[#0b3c82]">{title}</h2>
+          <h2 className="font-black text-[15px] text-[#064e83]">{title}</h2>
           <p className="text-xs text-gray-400 mt-0.5">{subtitle}</p>
         </div>
       </div>
@@ -102,7 +102,7 @@ export default function Settings() {
       <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
         <div>
           <p className="text-xs font-bold text-gray-400 mb-1">Settings</p>
-          <h1 className="text-2xl font-black text-[#0b3c82]">Store Settings</h1>
+          <h1 className="text-2xl font-black text-[#064e83]">Store Settings</h1>
           <p className="text-sm text-gray-500 mt-0.5 max-w-2xl">
             Store and client portal options. Website text, photos, video and logos are
             under Website Pages.

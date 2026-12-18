@@ -12,9 +12,9 @@ export default function PageHero({ title, subtitle, crumb, image }) {
   useParallax(imgRef, drift);
 
   return (
-    <section className="relative w-full min-h-[360px] md:min-h-[440px] overflow-hidden bg-[#0b3c82]">
+    <section className="relative w-full min-h-[360px] md:min-h-[440px] overflow-hidden bg-[#064e83]">
 
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0850a1] via-[#0f4c9f] to-[#0b3c82] pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#0850a1] via-[#0a5d99] to-[#064e83] pointer-events-none" />
       {/* Blueprint grid — EXA's engineering-drawing signature */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.18]"
@@ -114,7 +114,7 @@ export default function PageHero({ title, subtitle, crumb, image }) {
           <div className="max-w-3xl text-center">
             <nav aria-label="Breadcrumb" className="mb-5 flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-white/60 animate-fade-in-up">
               <Link href="/" className="transition-colors hover:text-[#ffa94d]">Home</Link>
-              <span aria-hidden className="h-1 w-1 rounded-full bg-[#f5821f]" />
+              <span aria-hidden className="h-1 w-1 rounded-full bg-[#f17e20]" />
               <span className="text-[#ffa94d]">{crumb ?? title}</span>
             </nav>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight drop-shadow-lg animate-fade-in-up">

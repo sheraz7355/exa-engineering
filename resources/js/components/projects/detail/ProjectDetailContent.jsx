@@ -34,7 +34,7 @@ export default function ProjectDetailContent({ project }) {
               {project.delivered.map((item) => (
                 <div
                   key={item.title}
-                  className="bg-[#0b3c82]/5 border border-[#0b3c82]/10 rounded-2xl p-6 shadow-sm"
+                  className="bg-[#064e83]/5 border border-[#064e83]/10 rounded-2xl p-6 shadow-sm"
                 >
                   <h3 className="font-bold text-dark-bg mb-2">{item.title}</h3>
                   <p className="text-sm text-gray-600">{item.desc}</p>
@@ -99,7 +99,7 @@ export default function ProjectDetailContent({ project }) {
               <span className="flex w-20 h-20 shrink-0 items-center justify-center rounded-2xl bg-dark-bg">
                 <Building2 className="h-8 w-8 text-primary" />
               </span>
-              <div className="bg-[#0b3c82]/5 border border-[#0b3c82]/10 rounded-2xl p-6 flex-1 relative shadow-sm">
+              <div className="bg-[#064e83]/5 border border-[#064e83]/10 rounded-2xl p-6 flex-1 relative shadow-sm">
                 <p className="text-dark-bg font-medium italic mb-4">
                   "{project.testimonial.quote}"
                 </p>
@@ -121,7 +121,7 @@ export default function ProjectDetailContent({ project }) {
         </div>
 
         <aside className="space-y-6">
-          <div className="bg-[#0b3c82]/5 border border-[#0b3c82]/10 rounded-3xl p-8 shadow-sm">
+          <div className="bg-[#064e83]/5 border border-[#064e83]/10 rounded-3xl p-8 shadow-sm">
             <h3 className="text-xl font-bold text-dark-bg mb-4">Key Results & Benefits</h3>
             <ul className="space-y-4 mb-6">
               {project.results.map((result) => (

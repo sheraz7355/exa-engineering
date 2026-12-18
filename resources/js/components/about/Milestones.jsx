@@ -29,7 +29,7 @@ export default function Milestones() {
           />
           {milestones.map((m, i) => (
             <li key={`${m.title}-${i}`} className="relative flex gap-6 lg:flex-col lg:gap-7">
-              <span className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.1rem] bg-primary font-display text-lg font-bold text-dark-bg shadow-[0_0_0_6px_#0b3c82]">
+              <span className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-[1.1rem] bg-primary font-display text-lg font-bold text-dark-bg shadow-[0_0_0_6px_#064e83]">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div>

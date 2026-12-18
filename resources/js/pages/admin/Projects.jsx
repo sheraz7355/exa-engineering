@@ -36,10 +36,10 @@ export default function Projects() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-black text-[#0b3c82]">Projects</h1>
+        <h1 className="text-2xl font-black text-[#064e83]">Projects</h1>
         <Link
           to="/projects/new"
-          className="flex items-center gap-2 bg-[#f5821f] text-[#0b3c82] px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-[#dd6f0e] transition-colors"
+          className="flex items-center gap-2 bg-[#f17e20] text-[#064e83] px-4 py-2.5 rounded-xl text-sm font-bold hover:bg-[#d96a0d] transition-colors"
         >
           <Plus className="w-4 h-4" />
           New Project
@@ -71,7 +71,7 @@ export default function Projects() {
               {projects.map((project) => (
                 <tr key={project.id} className="border-b border-gray-50 hover:bg-gray-50/50 transition-colors">
                   <td className="px-5 py-4">
-                    <p className="font-bold text-[#0b3c82] text-sm">{project.title}</p>
+                    <p className="font-bold text-[#064e83] text-sm">{project.title}</p>
                     <p className="text-xs text-gray-400 mt-0.5">
                       {project.img ? "Has hero image" : "No hero image"}
                     </p>

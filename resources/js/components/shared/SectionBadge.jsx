@@ -1,7 +1,7 @@
 /** Pill label that opens every section. `tone="dark"` is for navy panels. */
 export default function SectionBadge({ children, tone = "light", className = "" }) {
   const tones = {
-    light: "border-[#0b3c82] text-[#0b3c82]",
+    light: "border-[#064e83] text-[#064e83]",
     dark: "border-primary/50 bg-white/5 text-primary",
   };
   return (
